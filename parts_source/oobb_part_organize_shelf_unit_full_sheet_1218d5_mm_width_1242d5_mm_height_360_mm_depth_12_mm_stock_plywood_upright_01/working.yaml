@@ -1,0 +1,50 @@
+assembly_id: oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_30_mm_grip_assembly
+board:
+  cap: true
+  circles: []
+  code: upright_01
+  depth: 360
+  holes: []
+  length: 1218.5
+  origin:
+  - 0.0
+  - 12
+  outline:
+  - - 0
+    - 0
+  - - 1218.5
+    - 0
+  - - 1218.5
+    - 360
+  - - 0
+    - 360
+  plywood: true
+  role: side
+  thickness: 12
+id: oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_upright_01
+oobb_details:
+  oobb_type: shelf_unit_side
+  pitch_mm: 15
+  run_dxf: true
+  run_scad: false
+  run_solidcraft: false
+  unit_oobb:
+    depth: 24.0
+    height: 82.833333
+    width: 81.233333
+oobb_type: shelf_unit_side
+taxonomy_1: oobb
+taxonomy_10: 12_mm_stock
+taxonomy_11: plywood
+taxonomy_12: upright_01
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: organize
+taxonomy_4: shelf
+taxonomy_5: unit
+taxonomy_6: full_sheet
+taxonomy_7: 1218d5_mm_width
+taxonomy_8: 1242d5_mm_height
+taxonomy_9: 360_mm_depth

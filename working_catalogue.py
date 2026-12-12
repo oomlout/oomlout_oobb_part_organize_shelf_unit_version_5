@@ -1,8 +1,10 @@
 """Individual download links, cut list, packing record and active assembly index."""
 from pathlib import Path
+from working_oomp_populate import revision
 from html import escape
 import csv
 import json
+import yaml
 
 from working_dxf import main as build_dxf
 
@@ -13,27 +15,30 @@ def main(**kwargs):
     if builds is None:
         builds = build_dxf(root=root)
     ddict_index = []
-    catalogue = ["# Shelf units", "", "Open a design for its panel files and cut list.", ""]
+    catalogue = ["# Shelf units", "", "[Open planner](https://oomlout.github.io/oomlout_oobb_part_organize_shelf_unit_version_5/) · [Standalone HTML](shelf_planner.html) · [Plywood brackets](brackets.md)", ""]
+    cutting = kwargs.get("cutting")
+    if cutting:
+        catalogue.extend(["[Print 1.5 × 1 inch labels](pdf/labels.pdf) at actual size, in cut order.",""])
+        catalogue.extend(["[Cutting book](pdf/cutting.pdf) · [B&Q list](cutting/store.csv) · [Panel labels](cutting/pieces.csv) · [CNC register](cutting/cnc.csv)",""])
+        for blank in cutting["blanks"]:
+            catalogue.append(f'[{blank["id"]} CNC outlines](cutting/{blank["id"]}.dxf)')
     for build in builds:
         folder, plan, sheet = build["folder"], build["plan"], build["sheet"]
         unit = plan["unit"]
         name = escape(unit["name"]).replace("[", "&#91;").replace("]", "&#93;")
+        included = cutting and build.get("plywood") and not build["plywood"].get("stock_error")
         ddict_index.append(dict(id=unit["id"], name=unit["name"], folder=build["id"], sheet=sheet,
-                                panels=[p["id"] for p in build["panels"]]))
+                                revision=revision(root=root),
+                                panels=[p["id"] for p in build["panels"]],
+                                plywood=build.get("plywood"),plywood_error=build.get("plywood_error"),
+                                cutting=[v["id"] for v in cutting["blanks"]] if included else None))
         catalogue.extend([f'## [{name}](../parts/{build["id"]}/)', "",
-                          f'[![Assembly](../parts/{build["id"]}/image_400.png)](../parts/{build["id"]}/laser_flat.dxf)', ""])
-        lines = [f"# {name}", "", "![Assembled shelf](image_400.png)", "",
-                 f'{unit["width_mm"]} × {unit["height_mm"]} × {unit["depth_mm"]} mm, {unit["thickness_mm"]} mm stock.',
-                 f'Layout size {sheet["width_mm"]:g} × {sheet["height_mm"]:g} mm before margins. '
-                 f'{sheet["contours"]} contours checked. Cut inside features first. Apply kerf in CAM.', "",
-                 "[Combined DXF](laser_flat.dxf) · [SVG](laser_flat.svg) · [Assembly SCAD](assembly.scad) · "
-                 "[Cut list](cut_list.csv) · [Packing](packing.json)", ""]
-        if plan["bolt_count"]:
-            lines.append(f'{plan["bolt_count"]} × M6 × {plan["bolt_length_mm"]} mm bolts with matching hex nuts. '
-                         'Check fit, nut projection and access on scrap first.')
-        else:
-            lines.append("Glue the tabs into the matching slots.")
-        lines.extend(["", "Panel | Length × depth (mm) | Profile | Drawing", "---|---|---|---"])
+                          f'[![Assembly](../parts/{build["id"]}/image_400.png)](../parts/{build["id"]}/)',
+                          f'[Laser assembly PDF](../parts/{build["id"]}/assembly/assembly_instructions.pdf) · [DXF](../parts/{build["id"]}/laser_flat.dxf)',""])
+        if build.get("plywood"):
+            kit=build["plywood"]["folder"]
+            catalogue.extend([f'[![Plywood](../parts/{kit}/image_400.png)](../parts/{kit}/)',""])
+            catalogue.extend([f'[Plywood assembly PDF](../parts/{kit}/assembly/assembly_instructions.pdf) · [Print clamps](../parts/{kit}/3dpr.stl)',""])
         with (folder/"cut_list.csv").open("w", newline="", encoding="utf-8") as out:
             writer = csv.writer(out)
             writer.writerow(["panel", "length_mm", "depth_mm", "thickness_mm", "layout_x_mm", "layout_y_mm", "oomp_id"])
@@ -41,15 +46,11 @@ def main(**kwargs):
                 p = placement["panel"]
                 pid = p["id"]
                 writer.writerow([p["code"], p["length"], p["depth"], p["thickness"], placement["x"], placement["y"], pid])
-                lines.append(f'[{p["code"]}](../{pid}/) | {p["length"]:g} × {p["depth"]:g} | '
-                             f'[DXF](../{pid}/laser_flat.dxf) | [SVG](../{pid}/laser_flat.svg)')
-                (root/"parts"/pid/"README.md").write_text(
-                    f'# {p["code"].replace("_"," ").title()}\n\n![Panel](image.png)\n\n'
-                    f'{p["length"]:g} × {p["depth"]:g} × {p["thickness"]:g} mm. Cut one.\n\n'
-                    f'[DXF](laser_flat.dxf) · [SVG](laser_flat.svg) · [SCAD](laser_flat.scad) · '
-                    f'[Assembly](../{build["id"]}/)\n', encoding="utf-8")
-        (folder/"README.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
         (folder/"packing.json").write_text(json.dumps(plan, indent=2)+"\n", encoding="utf-8")
+        ddict_export = []
+        ddict_export.append(unit)
+        (folder/"shelf.yaml").write_text(yaml.safe_dump({"units": ddict_export}, sort_keys=False,
+                                                        allow_unicode=True), encoding="utf-8")
     output = root/"output"
     output.mkdir(exist_ok=True)
     (output/"README.md").write_text("\n".join(catalogue), encoding="utf-8")

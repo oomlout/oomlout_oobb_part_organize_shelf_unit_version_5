@@ -7,11 +7,12 @@
 <header>
   <div class="brand"><svg viewBox="0 0 36 38" width="35" aria-hidden="true"><path fill="#00B1B7" d="M1 9 18 0 35 9 18 18Z"/><path fill="#17272b" d="M1 12 16.5 20 16.5 37 1 29Z"/><path fill="#008588" d="M19.5 20 35 12 35 29 19.5 37Z"/><ellipse cx="18" cy="9" rx="5" ry="2.8" fill="white"/></svg>OOBB<span>Shelf planner</span></div>
   <select id="units" aria-label="Current design"></select>
-  <nav><button id="new">＋ New</button><button id="save">Save &amp; build</button><button id="download" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export DXF</button></nav>
+  <nav><button id="library">Library</button><button id="new">＋ New</button><button id="yaml">Download YAML</button><button id="save">Save &amp; build</button><button id="download" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export DXF</button></nav>
 </header>
 <main>
 <aside class="left">
-<section><div class="heading"><h2>Dimensions</h2><span class="muted">mm</span></div>
+<section><div class="segment" id="mode"><button id="laserMode">Laser cut</button><button id="plyMode">Plywood only</button></div>
+<div class="heading"><h2>Dimensions</h2><span class="muted">mm</span></div>
 <div class="fields triple">
 <label>Width<input type="number" id="width_mm" step="any"></label>
 <label>Height<input type="number" id="height_mm" step="any"></label>
@@ -19,11 +20,13 @@
 </div>
 <div id="pitch"></div>
 <div class="fields"><label>Sheet thickness<input type="number" id="thickness_mm" min="3" step=".1"></label>
-<label>Slot clearance<input type="number" id="clearance_mm" min="0" step=".05"></label></div></section>
-<section><h2>Joinery</h2>
+<label>Slot clearance<input type="number" id="clearance_mm" min="0" step=".05"></label>
+<label>Plywood thickness<input type="number" id="plywood_thickness_mm" min="9" max="18" step=".1" value="12"></label></div></section>
+<section id="laserJoints"><h2>Joinery</h2>
 <div class="switchrow"><label for="m6_t_slots">M6 bolt &amp; nut traps</label><input type="checkbox" id="m6_t_slots" role="switch"></div>
 <div class="switchrow"><label for="open_m6_holes">Open M6 holes</label><input type="checkbox" role="switch" id="open_m6_holes"></div>
 <p id="joinery"></p></section>
+<section hidden id="plyJoints"><h2>Front brackets</h2><div class="switchrow"><label for="long_clamps">Long clamps · 30 mm grip</label><input type="checkbox" role="switch" id="long_clamps"></div><p id="bracketInfo"></p><p id="gripInfo"></p></section>
 <section><div class="heading"><h2>Shelves</h2><button class="add" id="addShelf">＋ Add</button></div>
 <p>Centre heights from the base, in mm</p><div id="shelves"></div></section>
 <section><div class="heading"><h2>Vertical dividers</h2><button class="add" id="addDivider">＋ Add</button></div>
@@ -50,4 +53,17 @@
 </main>
 <dialog id="modal"><form id="form"><div class="heading"><h2 id="modalTitle"></h2><button type="button" id="cancel" aria-label="Close">×</button></div>
 <div id="inputs"></div><div class="actions"><button type="button" id="remove">Remove</button><button class="primary" id="confirm">Apply</button></div></form></dialog>
+<dialog id="browser">
+<div class="heading"><h2>Design library</h2><button id="closeLibrary" aria-label="Close library">×</button></div>
+<div class="segment"><button id="browse">Saved designs</button><button id="upload">Upload YAML</button></div>
+<div id="gallery"></div>
+<div id="importer" hidden>
+  <p>Choose a single design exported by the planner. If its ID is taken, a new copy is added.</p>
+  <input type="file" accept=".yml,.yaml" id="file" aria-label="Shelf YAML">
+  <button class="primary" id="importFile">Add &amp; build</button>
+  <p id="importStatus" role="status"></p>
+</div>
+<p id="offlineLink"><a href="/standalone">Download standalone HTML</a> to design offline and share YAML files.</p>
+</dialog>
+<script src="/assets/vendor/js-yaml.min.js"></script>
 <script type="module" src="/assets/planner.js"></script></body></html>

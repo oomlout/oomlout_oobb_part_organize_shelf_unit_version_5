@@ -5,6 +5,8 @@ units:
     height_mm: 250
     depth_mm: 150
     thickness_mm: 3
+    plywood_only: false
+    plywood_thickness_mm: 12
     clearance_mm: 0.15
     m6_t_slots: true
     open_m6_holes: false
@@ -13,7 +15,7 @@ units:
     dividers:
       - {row: 2, x_mm: 195}
     items:
-      - {name: Hand tools, width_mm: 140, height_mm: 63, depth_mm: 138}
+      - {name: Hand tools, width_mm: 140, height_mm: 63, depth_mm: 135}
       - {name: Cable ties, width_mm: 82, height_mm: 54, depth_mm: 130}
       - {name: M6 bolts, width_mm: 62, height_mm: 44, depth_mm: 130}
       - {name: Washers, cube_mm: 46}

@@ -3,7 +3,15 @@ from math import isfinite
 import re
 
 PITCH = 15
+GUIDE_DEPTH = 15
+GUIDE_WALL = 1.5
+GUIDE_CLEARANCE = 0.2  # Total allowance across the plywood thickness.
 AXES = ("width", "height", "depth")
+
+
+def laser_only(unit):
+    """The laser thickness is inactive when plywood is explicitly selected."""
+    return not unit.get("plywood_only", False) and unit.get("thickness_mm", 3) == 3
 
 
 def number(value, field, low, high):
@@ -37,6 +45,13 @@ def normalise(**kwargs):
     h = number(unit.get("height_mm"), "Height", 90, 5000)
     d = number(unit.get("depth_mm"), "Depth", 90, 2500)
     t = number(unit.get("thickness_mm", thickness), "Stock thickness", 3, 15)
+    plywood = unit.get("plywood_only", False)
+    long_clamps = unit.get("long_clamps", False)
+    if type(long_clamps) is not bool:
+        raise ValueError("long_clamps must be true or false.")
+    if type(plywood) is not bool:
+        raise ValueError("plywood_only must be true or false.")
+    ply = number(unit.get("plywood_thickness_mm", 12), "Plywood thickness", 9, 18)
     c = number(unit.get("clearance_mm", clearance), "Total slot clearance", 0, 1)
     m6 = unit.get("m6_t_slots", True)
     holes = unit.get("open_m6_holes", False)
@@ -47,8 +62,8 @@ def normalise(**kwargs):
     levels = unit.get("shelf_heights_mm", [])
     if not isinstance(levels, list) or len(levels) > 100:
         raise ValueError("Use an array of up to 100 shelf heights.")
-    levels = sorted(number(y, "Shelf centre", PITCH, h-PITCH) for y in levels)
-    edges = [PITCH, *levels, h-PITCH]
+    levels = sorted(number(y, "Shelf centre", t, h-t) for y in levels)
+    edges = [t/2, *levels, h-t/2]
     if any(b-a < t+12 for a, b in zip(edges, edges[1:])):
         raise ValueError("Leave at least 12 mm clear between shelf faces, including the caps.")
     ddict_dividers = []
@@ -80,6 +95,7 @@ def normalise(**kwargs):
         ddict_items.append(data)
     return dict(id=unit["id"], name=label(unit.get("name"), "unit name"),
                 width_mm=w, height_mm=h, depth_mm=d, thickness_mm=t, clearance_mm=c,
+                plywood_only=plywood, plywood_thickness_mm=ply, long_clamps=long_clamps,
                 m6_t_slots=m6, open_m6_holes=holes, shelf_heights_mm=levels, full_height_dividers_mm=full,
                 dividers=ddict_dividers, items=ddict_items)
 
@@ -128,12 +144,15 @@ def pack(**kwargs):
 
 def layout(**kwargs):
     unit = normalise(**kwargs)
+    plywood = kwargs.get("plywood", False)
+    reach = 2*GUIDE_DEPTH if unit["long_clamps"] else GUIDE_DEPTH
     w, h, d = (unit[a+"_mm"] for a in AXES)
-    t = unit["thickness_mm"]
+    t = unit["plywood_thickness_mm"] if plywood else unit["thickness_mm"]
     # Allow a 12 mm envelope across a centred M6 hex nut. Keep boxes on
     # the stock surface and exclude the fastener strips at the two ends.
-    inset = (37 if t > 10 else 32) if unit["m6_t_slots"] and t < 12 else t
-    levels = [PITCH, *unit["shelf_heights_mm"], h-PITCH]
+    bolts = not plywood and unit["m6_t_slots"] and unit["shelf_heights_mm"]
+    inset = (37 if t > 10 else 32) if bolts and t < 12 else t
+    levels = [t/2, *unit["shelf_heights_mm"], h-t/2]
     ddict_cells = []
     for row, (base, top) in enumerate(zip(levels, levels[1:]), 1):
         centres = sorted(unit["full_height_dividers_mm"] +
@@ -145,8 +164,11 @@ def layout(**kwargs):
             start = inset if column == 1 else left+t/2
             end = w-inset if column == len(boundaries)-1 else right-t/2
             ddict_cells.append(dict(id=f"{row}.{column}", x=start, y=base+t/2,
-                                    w=end-start, h=top-base-t, d=d))
+                                    w=end-start, h=top-base-t, d=d-reach if plywood else d))
     placed, unplaced = pack(items=unit["items"], cells=ddict_cells)
+    if plywood:
+        for item in placed:
+            item["z"] += reach
     units = {a: round(unit[a+"_mm"]/PITCH, 6) for a in AXES}
     return dict(unit=unit, oobb=units, pitch_mm=PITCH, levels=levels, hardware_inset_mm=inset-t,
                 cells=ddict_cells, placed=placed, unplaced=unplaced)

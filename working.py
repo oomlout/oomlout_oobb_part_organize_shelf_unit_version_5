@@ -56,10 +56,19 @@ def run(**kwargs):
         if shelf_ids:
             import working_dxf
             import working_preview
+            import working_plywood
+            import working_cutting
             import working_catalogue
+            import working_standalone
+            import working_navigation
             builds = working_dxf.main(**kwargs_2)
             working_preview.main(builds=builds, **kwargs_2)
-            return working_catalogue.main(builds=builds, **kwargs_2)
+            working_plywood.main(builds=builds, **kwargs_2)
+            cutting = working_cutting.main(builds=builds, **kwargs_2)
+            index = working_catalogue.main(builds=builds, cutting=cutting, **kwargs_2)
+            working_standalone.main(**kwargs_2)
+            working_navigation.main(**kwargs_2)
+            return index
 
     if kwargs.get("run_scad", False):        
         kwargs2 = copy.deepcopy(kwargs_2)

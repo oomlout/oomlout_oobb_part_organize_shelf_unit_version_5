@@ -1,0 +1,2 @@
+step,stage,stock_mm,source,source_w_mm,source_h_mm,datum,keep_mm,kerf_mm,a,a_w_mm,a_h_mm,b,b_w_mm,b_h_mm,pass,sheet,cut_span_mm,a_next_step,b_next_step
+1,B&Q,12,S01,2440.0,1220,left,1680.0,3,B01,1680.0,1220,K02,757.0,1220,1,S01,1220,2,

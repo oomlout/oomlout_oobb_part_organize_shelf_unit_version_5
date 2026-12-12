@@ -1,0 +1,31 @@
+units:
+- clearance_mm: 0.15
+  depth_mm: 360
+  dividers: []
+  full_height_dividers_mm:
+  - 510
+  height_mm: 1242.5
+  id: full_sheet
+  items:
+  - depth_mm: 320
+    height_mm: 340
+    name: Archive box
+    width_mm: 460
+  - depth_mm: 330
+    height_mm: 440
+    name: Storage bin
+    width_mm: 650
+  - depth_mm: 300
+    height_mm: 300
+    name: Cube
+    width_mm: 300
+  long_clamps: true
+  m6_t_slots: false
+  name: Full sheet cubbies
+  open_m6_holes: false
+  plywood_only: true
+  plywood_thickness_mm: 12
+  shelf_heights_mm:
+  - 615
+  thickness_mm: 12
+  width_mm: 1218.5

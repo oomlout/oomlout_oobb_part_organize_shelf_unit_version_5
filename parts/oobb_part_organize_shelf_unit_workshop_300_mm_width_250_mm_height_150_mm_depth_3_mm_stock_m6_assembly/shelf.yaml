@@ -1,0 +1,46 @@
+units:
+- clearance_mm: 0.15
+  depth_mm: 150
+  dividers:
+  - row: 2
+    x_mm: 195
+  full_height_dividers_mm:
+  - 105
+  height_mm: 250
+  id: workshop
+  items:
+  - depth_mm: 135
+    height_mm: 63
+    name: Hand tools
+    width_mm: 140
+  - depth_mm: 130
+    height_mm: 54
+    name: Cable ties
+    width_mm: 82
+  - depth_mm: 130
+    height_mm: 44
+    name: M6 bolts
+    width_mm: 62
+  - depth_mm: 46
+    height_mm: 46
+    name: Washers
+    width_mm: 46
+  - depth_mm: 120
+    height_mm: 42
+    name: Bearings
+    width_mm: 61
+  - depth_mm: 132
+    height_mm: 48
+    name: Test leads
+    width_mm: 155
+  long_clamps: false
+  m6_t_slots: true
+  name: Workshop organiser
+  open_m6_holes: false
+  plywood_only: false
+  plywood_thickness_mm: 12
+  shelf_heights_mm:
+  - 105
+  - 165
+  thickness_mm: 3
+  width_mm: 300

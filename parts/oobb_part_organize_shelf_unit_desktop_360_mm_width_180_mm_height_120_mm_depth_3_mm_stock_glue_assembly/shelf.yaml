@@ -1,0 +1,32 @@
+units:
+- clearance_mm: 0.15
+  depth_mm: 120
+  dividers: []
+  full_height_dividers_mm:
+  - 120
+  - 240
+  height_mm: 180
+  id: desktop
+  items:
+  - depth_mm: 105
+    height_mm: 70
+    name: Fasteners
+    width_mm: 100
+  - depth_mm: 75
+    height_mm: 75
+    name: Tape
+    width_mm: 75
+  - depth_mm: 105
+    height_mm: 58
+    name: Markers
+    width_mm: 104
+  long_clamps: false
+  m6_t_slots: false
+  name: Desktop cubbies
+  open_m6_holes: false
+  plywood_only: true
+  plywood_thickness_mm: 12
+  shelf_heights_mm:
+  - 90
+  thickness_mm: 3
+  width_mm: 360

@@ -1,0 +1,118 @@
+assembly_id: oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_assembly
+id: oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_shelf_03
+oobb_details:
+  oobb_type: shelf_unit_shelf
+  pitch_mm: 15
+  run_dxf: true
+  run_scad: false
+  run_solidcraft: false
+  unit_oobb:
+    depth: 8.0
+    height: 12.0
+    width: 24.0
+oobb_type: shelf_unit_shelf
+panel:
+  cap: true
+  circles: []
+  code: shelf_03
+  depth: 120
+  holes:
+  - - - 118.425
+      - 18.0
+    - - 118.425
+      - 12.0
+    - - 121.575
+      - 12.0
+    - - 121.575
+      - 18.0
+  - - - 238.425
+      - 18.0
+    - - 238.425
+      - 12.0
+    - - 241.575
+      - 12.0
+    - - 241.575
+      - 18.0
+  - - - 118.425
+      - 108.0
+    - - 118.425
+      - 102.0
+    - - 121.575
+      - 102.0
+    - - 121.575
+      - 108.0
+  - - - 238.425
+      - 108.0
+    - - 238.425
+      - 102.0
+    - - 241.575
+      - 102.0
+    - - 241.575
+      - 108.0
+  length: 360
+  origin:
+  - 0
+  - 177.0
+  outline:
+  - - 360.0
+    - 0.0
+  - - 0.0
+    - 0.0
+  - - 0.0
+    - 12.0
+  - - 3.075
+    - 12.0
+  - - 3.075
+    - 18.0
+  - - 0.0
+    - 18.0
+  - - 0.0
+    - 102.0
+  - - 3.075
+    - 102.0
+  - - 3.075
+    - 108.0
+  - - 0.0
+    - 108.0
+  - - 0.0
+    - 120.0
+  - - 360.0
+    - 120.0
+  - - 360.0
+    - 108.0
+  - - 356.925
+    - 108.0
+  - - 356.925
+    - 102.0
+  - - 360.0
+    - 102.0
+  - - 360.0
+    - 18.0
+  - - 356.925
+    - 18.0
+  - - 356.925
+    - 12.0
+  - - 360.0
+    - 12.0
+  role: shelf
+  thickness: 3
+taxonomy_1: oobb
+taxonomy_10: 3_mm_stock
+taxonomy_11: glue
+taxonomy_12: shelf_03
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: organize
+taxonomy_4: shelf
+taxonomy_5: unit
+taxonomy_6: desktop
+taxonomy_7: 360_mm_width
+taxonomy_8: 180_mm_height
+taxonomy_9: 120_mm_depth
+name: oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_shelf_03
+name_proper: Oobb Part Organize Shelf Unit Desktop 360 Mm Width 180 Mm Height 120
+  Mm Depth 3 Mm Stock Glue Shelf 03
+directory: parts/oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_shelf_03
+oomp_id: oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_shelf_03

@@ -35,14 +35,22 @@ def panel(**kwargs):
     tab_width = kwargs.get("tab_width_mm", 6)
     crossings = kwargs.get("crossings", [])
     open_holes = kwargs.get("open_m6_holes", False)
+    cap = kwargs.get("cap", False)
     nut_width = kwargs.get("nut_width_mm", 10.5)
     nut_depth = kwargs.get("nut_depth_mm", 5.6)
 
     t, d, r = thickness, depth, hole_diameter/2
     ddict_circles = []
     cuts = []
-    if role == "side":
+    if cap:
         body = box(0, 0, length, d)
+        # The side tongues reach the outer face. Open the matching slots
+        # to the ends of the caps, keeping every outer face flush.
+        if not open_holes:
+            for v in tab_positions(depth_mm=d):
+                for edge, sign in ((0, 1), (length, -1)):
+                    cuts.append(box(edge, v-tab_width/2,
+                                    edge+sign*(t+clearance/2), v+tab_width/2))
     else:
         body = box(t, 0, length-t, d)
         if not open_holes:
@@ -76,7 +84,7 @@ def panel(**kwargs):
     expected = 0 if open_holes else 2*len(slots)
     if not isinstance(shape, Polygon) or not shape.is_valid or len(shape.interiors) != expected:
         raise ValueError(f"Conflicting cuts on {code}. Adjust shelf or divider spacing.")
-    if open_holes and role != "side":
+    if open_holes and not cap:
         from shapely.affinity import translate
         shape = translate(shape, xoff=-t)
         length -= 2*t
@@ -85,7 +93,7 @@ def panel(**kwargs):
             circle["x"] -= t
     def loop(ring):
         return [[round(u, 6), round(v, 6)] for u, v in ring.coords[:-1]]
-    return dict(code=code, role=role, origin=origin, length=length, depth=d, thickness=t,
+    return dict(code=code, role=role, cap=cap, origin=origin, length=length, depth=d, thickness=t,
                 outline=loop(shape.exterior), holes=[loop(v) for v in shape.interiors],
                 circles=ddict_circles)
 
@@ -102,13 +110,13 @@ def design(**kwargs):
     unit = plan["unit"]
     w, h, d, t = (unit[k+"_mm"] for k in ("width", "height", "depth", "thickness"))
     levels = plan["levels"]
-    bolt = (30 if t <= 10 else 35) if unit["m6_t_slots"] else 0
+    bolt = (30 if t <= 10 else 35) if unit["m6_t_slots"] and len(levels)>2 else 0
     common = dict(depth_mm=d, thickness_mm=t, clearance_mm=unit["clearance_mm"],
                   bolt_length_mm=bolt, open_m6_holes=unit["open_m6_holes"])
     ddict_panels = []
     for code, x in (("left", 0), ("right", w-t)):
         ddict_panels.append(panel(**common, code=code, role="side", origin=[x, 0],
-                                  length_mm=h, slots=[(y, 0) for y in levels]))
+                                  length_mm=h, slots=[(y, 0) for y in levels[1:-1]]))
     full = unit["full_height_dividers_mm"]
     for index, y in enumerate(levels):
         slots = [(v["x_mm"], v["row"]) for v in unit["dividers"] if v["row"] in (index, index+1)]
@@ -116,7 +124,7 @@ def design(**kwargs):
         if cap:
             slots.extend((x, 0) for x in full)
         ddict_panels.append(panel(**common, code=f"shelf_{index+1:02}", role="shelf",
-                                  origin=[0, y-t/2], length_mm=w, slots=slots,
+                                  origin=[0, y-t/2], length_mm=w, slots=slots, cap=cap,
                                   crossings=[] if cap else full))
     start, end = levels[0]-t/2, levels[-1]+t/2
     for index, x in enumerate(full, 1):
@@ -128,6 +136,6 @@ def design(**kwargs):
         start, end = levels[row-1:row+1]
         ddict_panels.append(panel(**common, code=f"divider_{index:02}", role="divider",
                                   origin=[x-t/2, start-t/2], length_mm=end-start+t, row=row))
-    plan.update(panels=ddict_panels, bolt_length_mm=bolt, bolt_count=2*len(levels) if bolt else 0)
+    plan.update(panels=ddict_panels, bolt_length_mm=bolt, bolt_count=2*(len(levels)-2) if bolt else 0)
     return plan
 

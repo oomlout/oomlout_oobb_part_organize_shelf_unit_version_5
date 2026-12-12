@@ -17,17 +17,30 @@ def render(**kwargs):
     transform = np.array([[ca, 0, sa], [sa*se, -ce, -ca*se], [sa*ce, se, -ca*ce]])
     surfaces = []
     for part in panels:
+        if "triangles" in part:
+            triangles=part["triangles"]@transform.T
+            for face in triangles:
+                normal=np.cross(face[1]-face[0],face[2]-face[0])
+                normal/=max(np.linalg.norm(normal),1e-12)
+                light=abs(normal@np.array([.17,.86,-.5]))
+                rgb=np.clip(np.array(bytes_to_rgb(TEAL))*(.48+.6*light)+16,0,255)
+                surfaces.append(([face],tuple(rgb.astype(int))))
+            continue
         shape = profile(part)
         x, y = part["origin"]
         flat = part["role"] == "shelf"
         def world(points, t):
             u, v = np.array(points).T
+            if part["role"] == "bracket":
+                return np.column_stack((x+u, y+v, np.full_like(u,part.get("rear_mm",0)-t)))
             dw = np.full_like(u, t)
             return np.column_stack((x+(u if flat else dw), y+(dw if flat else u), v))
         base = np.array(bytes_to_rgb(BLACK if part.get("dark", part["role"] == "divider") else TEAL))
+        if part.get("plywood"):
+            base = np.array(bytes_to_rgb("#DBB581"))
         def shade(scale, white):
             return tuple(np.clip(base*scale + white, 0, 255).astype(int))
-        # Draw in assembly order, far to near. Each face has its own cutout mask.
+        # Each face has its own cutout mask, including the walls of the cuts.
         rings = [shape.exterior, *shape.interiors]
         front = [world(r.coords, part["thickness"]) @ transform.T for r in rings]
         back = [world(r.coords, 0) @ transform.T for r in rings]
@@ -39,31 +52,37 @@ def render(**kwargs):
                 normal /= np.linalg.norm(normal)
                 lit = abs(normal @ (transform @ np.array([.17, .86, -.5])))
                 surfaces.append(([face], shade(.48+.6*lit, 5+16*lit)))
-        surfaces.append((front, shade(1.04, 22) if flat else shade(.68, 5)))
+        surfaces.append((front, shade(1.04, 22) if flat or part["role"]=="bracket" else shade(.68, 5)))
     vertices = np.vstack([p for faces, _ in surfaces for p in faces])[:, :2]
     centre = (vertices.max(axis=0)+vertices.min(axis=0))/2
     scale = 1.74*size/max(np.ptp(vertices, axis=0))
-    canvas = Image.new("RGB", (2*size, 2*size), "#FAF9F6")
-    alpha = Image.new("L", canvas.size)
-    def screen(face):
-        return list(map(tuple, ((face[:, :2]-centre)*scale+size).round().astype(int)))
-    pen = ImageDraw.Draw(canvas)
-    shadow = ImageDraw.Draw(alpha)
+    pixels = np.zeros((2*size, 2*size, 3), dtype=np.uint8)
+    depths = np.full(pixels.shape[:2], -np.inf, dtype=np.float32)
+    # Cross-lapped parts cannot be depth-sorted as whole panels. Interpolate
+    # camera depth per pixel on each planar face instead.
     for faces, colour in surfaces:
-        ring = screen(faces[0])
-        edge = tuple(int(.72*c) for c in colour)
-        shadow.polygon(ring, fill=65)
-        if len(faces) == 1:
-            pen.polygon(ring, fill=colour, outline=edge)
-        else:
-            mask = Image.new("L", canvas.size)
-            draw = ImageDraw.Draw(mask)
-            draw.polygon(ring, fill=255)
-            for hole in faces[1:]:
-                draw.polygon(screen(hole), fill=0)
-            canvas.paste(colour, mask=mask)
-            for r in faces:
-                pen.line(screen(r), fill=edge, width=2)
+        face = faces[0]
+        normal = np.cross(face[1]-face[0], face[2]-face[0])
+        if abs(normal[2]) < 1e-9:
+            continue
+        points = (face[:, :2]-centre)*scale+size
+        x0, y0 = points.min(axis=0).astype(int)
+        x1, y1 = points.max(axis=0).astype(int)+1
+        mask = Image.new("1", (x1-x0, y1-y0))
+        draw = ImageDraw.Draw(mask)
+        for i, ring in enumerate(faces):
+            coords = (ring[:, :2]-centre)*scale+size-[x0,y0]
+            draw.polygon(list(map(tuple, coords)), fill=int(i==0))
+        dx, dy = normal[:2]/(-normal[2]*scale)
+        z = (face[0,2] + dx*(np.arange(x0,x1)+.5-points[0,0])
+             + dy*(np.arange(y0,y1)[:,None]+.5-points[0,1]))
+        z = np.clip(z, face[:,2].min(), face[:,2].max())
+        buffer = depths[y0:y1,x0:x1]
+        visible = np.asarray(mask) & (z > buffer)
+        pixels[y0:y1,x0:x1][visible] = colour
+        buffer[visible] = z[visible]
+    canvas = Image.fromarray(pixels)
+    alpha = Image.fromarray(np.isfinite(depths).astype(np.uint8)*65)
     background = Image.new("RGB", canvas.size, "#FAF9F6")
     background.paste("#3D504D", (0, size//45, size*2, size*2+size//45), alpha.filter(ImageFilter.GaussianBlur(size/30)))
     background.paste(canvas, mask=alpha.point(lambda x: 255 if x else 0))
@@ -81,9 +100,7 @@ def main(**kwargs):
         builds = build_dxf(root=root)
     for build in builds:
         panels = build["panels"]
-        ordered = sorted(panels, key=lambda p: (p["code"] == "right", p["origin"][1],
-                                                p["role"] == "divider", p["origin"][0]))
-        image = render(panels=ordered)
+        image = render(panels=panels)
         image.save(build["folder"] / "image.png")
         image.resize((400, 400), Image.Resampling.LANCZOS).save(build["folder"] / "image_400.png")
         for part in panels:

@@ -1,0 +1,50 @@
+assembly_id: oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_assembly
+board:
+  cap: true
+  circles: []
+  code: shelf_01_02
+  depth: 120
+  holes: []
+  length: 108
+  origin:
+  - 126.0
+  - 84.0
+  outline:
+  - - 0
+    - 0
+  - - 108
+    - 0
+  - - 108
+    - 120
+  - - 0
+    - 120
+  plywood: true
+  role: shelf
+  thickness: 12
+id: oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_shelf_01_02
+oobb_details:
+  oobb_type: shelf_unit_shelf
+  pitch_mm: 15
+  run_dxf: true
+  run_scad: false
+  run_solidcraft: false
+  unit_oobb:
+    depth: 8.0
+    height: 12.0
+    width: 24.0
+oobb_type: shelf_unit_shelf
+taxonomy_1: oobb
+taxonomy_10: 12_mm_stock
+taxonomy_11: plywood
+taxonomy_12: shelf_01_02
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: organize
+taxonomy_4: shelf
+taxonomy_5: unit
+taxonomy_6: desktop
+taxonomy_7: 360_mm_width
+taxonomy_8: 180_mm_height
+taxonomy_9: 120_mm_depth

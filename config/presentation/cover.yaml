@@ -1,0 +1,16 @@
+# Desktop and full-size assemblies pictured together, all distances in mm.
+large: full_sheet
+small: desktop
+laser: workshop
+# The props are staged for these two interiors. Use the CAD fallback if edited.
+large_interior: [1218.5, 1242.5, 360, 12, [615], [510]]
+small_interior: [360, 180, 120, 12, [90], [120, 240]]
+width_px: 2400
+height_px: 1500
+samples: 64
+camera_azimuth: 23
+camera_elevation: 14
+frame_width_mm: 2820
+teal: "#00B1B7"
+black: "#121212"
+yellow: "#FEC601"

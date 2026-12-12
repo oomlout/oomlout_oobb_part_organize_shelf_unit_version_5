@@ -59,7 +59,12 @@ def publish(**kwargs):
     positions = kwargs["positions"]
     name = kwargs.get("name", "laser_flat")
     path = folder / f"{name}.dxf"
-    doc = ezdxf.new("R2000", units=ezdxf.units.MM)
+    previous = ezdxf.options.write_fixed_meta_data_for_testing
+    try:
+        ezdxf.options.write_fixed_meta_data_for_testing = True
+        doc = ezdxf.new("R2000", units=ezdxf.units.MM)
+    finally:
+        ezdxf.options.write_fixed_meta_data_for_testing = previous
     for layer in ("CUT_INNER", "DRILL", "CUT_OUTER"):
         doc.layers.add(layer)
     space = doc.modelspace()
@@ -75,7 +80,12 @@ def publish(**kwargs):
             space.add_lwpolyline(points, close=True, dxfattribs={"layer": layer})
             coords = " ".join(f"{x:.6f},{y:.6f}" for x, y in points)
             paths.append(f'<polygon points="{coords}"/>')
-    doc.saveas(path)
+    # Suppress wall-clock header and random GUID churn on unchanged builds.
+    try:
+        ezdxf.options.write_fixed_meta_data_for_testing = True
+        doc.saveas(path)
+    finally:
+        ezdxf.options.write_fixed_meta_data_for_testing = previous
     count = verify(path, positions)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}mm" height="{height}mm" '
            f'viewBox="0 0 {width} {height}"><g transform="translate(0 {height}) scale(1 -1)" '

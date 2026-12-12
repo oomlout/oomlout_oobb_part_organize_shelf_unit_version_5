@@ -21,7 +21,7 @@ def materialise(**kwargs):
 
 def main(**kwargs):
     root = Path(kwargs.get("root", "."))
-    if kwargs.get("run_shelf", (root / "config/shelves.yaml").exists()):
+    if kwargs.get("run_shelf", (root / "parts_source/shelf_ids.yaml").exists()):
         return materialise(**kwargs)
     load_parts(**kwargs)
 

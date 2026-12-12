@@ -1,0 +1,5 @@
+# Dimensions in mm. Confirm the actual kerf before ordering or machining.
+length_mm: 2440
+width_mm: 1220
+# Material removed once at each split, beyond the kept dimension.
+kerf_mm: 3

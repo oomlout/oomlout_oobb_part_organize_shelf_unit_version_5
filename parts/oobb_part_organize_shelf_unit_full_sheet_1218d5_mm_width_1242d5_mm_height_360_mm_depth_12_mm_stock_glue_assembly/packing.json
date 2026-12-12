@@ -1,0 +1,115 @@
+{
+  "bolt_count": 0,
+  "bolt_length_mm": 0,
+  "cells": [
+    {
+      "d": 360,
+      "h": 597.0,
+      "id": "1.1",
+      "w": 492.0,
+      "x": 12,
+      "y": 12.0
+    },
+    {
+      "d": 360,
+      "h": 597.0,
+      "id": "1.2",
+      "w": 690.5,
+      "x": 516.0,
+      "y": 12.0
+    },
+    {
+      "d": 360,
+      "h": 609.5,
+      "id": "2.1",
+      "w": 492.0,
+      "x": 12,
+      "y": 621.0
+    },
+    {
+      "d": 360,
+      "h": 609.5,
+      "id": "2.2",
+      "w": 690.5,
+      "x": 516.0,
+      "y": 621.0
+    }
+  ],
+  "hardware_inset_mm": 0,
+  "levels": [
+    6.0,
+    615,
+    1236.5
+  ],
+  "oobb": {
+    "depth": 24.0,
+    "height": 82.833333,
+    "width": 81.233333
+  },
+  "pitch_mm": 15,
+  "placed": [
+    {
+      "cell": "1.2",
+      "index": 1,
+      "x": 536.25,
+      "y": 12.0,
+      "z": 4
+    },
+    {
+      "cell": "1.1",
+      "index": 0,
+      "x": 28.0,
+      "y": 12.0,
+      "z": 4
+    },
+    {
+      "cell": "2.1",
+      "index": 2,
+      "x": 108.0,
+      "y": 621.0,
+      "z": 4
+    }
+  ],
+  "unit": {
+    "clearance_mm": 0.15,
+    "depth_mm": 360,
+    "dividers": [],
+    "full_height_dividers_mm": [
+      510
+    ],
+    "height_mm": 1242.5,
+    "id": "full_sheet",
+    "items": [
+      {
+        "depth_mm": 320,
+        "height_mm": 340,
+        "name": "Archive box",
+        "width_mm": 460
+      },
+      {
+        "depth_mm": 330,
+        "height_mm": 440,
+        "name": "Storage bin",
+        "width_mm": 650
+      },
+      {
+        "depth_mm": 300,
+        "height_mm": 300,
+        "name": "Cube",
+        "width_mm": 300
+      }
+    ],
+    "long_clamps": true,
+    "m6_t_slots": false,
+    "name": "Full sheet cubbies",
+    "open_m6_holes": false,
+    "plywood_only": true,
+    "plywood_thickness_mm": 12,
+    "shelf_heights_mm": [
+      615
+    ],
+    "thickness_mm": 12,
+    "width_mm": 1218.5
+  },
+  "unplaced": []
+}

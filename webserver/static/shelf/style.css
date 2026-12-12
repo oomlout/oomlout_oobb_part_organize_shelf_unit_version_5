@@ -80,3 +80,21 @@ details a{display:block;margin:6px 0}
 @media(max-width:1100px){section{padding:16px}main{grid-template-columns:245px 1fr 255px}.toolbar,.bottom,footer{padding:12px}.segment button{padding:0 7px}header{gap:10px}.brand span{display:none}}
 @media(max-width:900px){header{height:auto;padding:10px;flex-wrap:wrap}.brand{font-size:17px}.brand svg{width:26px}nav{gap:5px}main{height:auto;grid-template-columns:1fr 1fr}article{grid-column:1/-1;grid-row:1;height:62vh;min-height:400px}.left{border-right:1px solid var(--line)}}
 @media(max-width:560px){header{justify-content:space-between}nav{width:100%}nav button{flex:1;padding:0 7px}main{display:flex;flex-direction:column}article{order:-1;min-height:370px;height:54vh}.brand{gap:4px}.bottom{gap:3px}#hint,footer{font-size:11px}#units{max-width:58%}#boxes{padding:0 6px}.left{border:none}.segment button{padding:0 6px}}
+[hidden]{display:none!important}
+#mode{margin-bottom:16px}
+#mode button{flex:1}
+#plywood_thickness_mm{max-width:150px}
+label:has(#plywood_thickness_mm){grid-column:span 2}
+#browser{width:min(535px,96vw)}
+#browser .segment{margin:18px 0}
+#browser .segment button{flex:1}
+#gallery{max-height:52vh;overflow:auto}
+#gallery button{width:100%;height:auto;white-space:normal;justify-content:flex-start;text-align:left;border:0;border-bottom:1px solid var(--line);padding:10px;gap:16px}
+#gallery img{width:85px;height:85px;object-fit:contain;border-radius:7px}
+#gallery small{display:block;color:var(--sub);font-weight:400;margin-top:4px}
+#importer #file{height:auto;padding:18px 10px;margin:18px 0}
+#importStatus{color:#9c4917}
+#offlineLink{margin-top:22px}
+@media(max-width:1150px){.brand span{display:none}header{gap:8px;padding-inline:12px}#units{max-width:175px}nav button{font-size:12px;padding:0 8px}}
+@media(max-width:950px){header{height:auto;flex-wrap:wrap;padding:10px}nav{flex-wrap:wrap;gap:6px}nav button{flex:auto}main{height:calc(100dvh - 110px)}}
+@media(max-width:900px){main{height:auto}}

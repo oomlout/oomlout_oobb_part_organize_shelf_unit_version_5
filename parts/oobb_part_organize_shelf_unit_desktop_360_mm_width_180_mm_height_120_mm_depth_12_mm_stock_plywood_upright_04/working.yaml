@@ -1,0 +1,55 @@
+assembly_id: oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_assembly
+board:
+  cap: true
+  circles: []
+  code: upright_04
+  depth: 120
+  holes: []
+  length: 156
+  origin:
+  - 348.0
+  - 12
+  outline:
+  - - 0
+    - 0
+  - - 156
+    - 0
+  - - 156
+    - 120
+  - - 0
+    - 120
+  plywood: true
+  role: side
+  thickness: 12
+id: oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_04
+oobb_details:
+  oobb_type: shelf_unit_side
+  pitch_mm: 15
+  run_dxf: true
+  run_scad: false
+  run_solidcraft: false
+  unit_oobb:
+    depth: 8.0
+    height: 12.0
+    width: 24.0
+oobb_type: shelf_unit_side
+taxonomy_1: oobb
+taxonomy_10: 12_mm_stock
+taxonomy_11: plywood
+taxonomy_12: upright_04
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: organize
+taxonomy_4: shelf
+taxonomy_5: unit
+taxonomy_6: desktop
+taxonomy_7: 360_mm_width
+taxonomy_8: 180_mm_height
+taxonomy_9: 120_mm_depth
+name: oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_04
+name_proper: Oobb Part Organize Shelf Unit Desktop 360 Mm Width 180 Mm Height 120
+  Mm Depth 12 Mm Stock Plywood Upright 04
+directory: parts/oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_04
+oomp_id: oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_04

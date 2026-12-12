@@ -1,0 +1,84 @@
+{
+  "id": "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_assembly",
+  "pages": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "details"
+    },
+    {
+      "kind": "parts"
+    },
+    {
+      "kind": "instructions",
+      "group": 0
+    },
+    {
+      "kind": "instructions",
+      "group": 1
+    },
+    {
+      "kind": "summary",
+      "number": 6
+    },
+    {
+      "kind": "map",
+      "start": 0
+    },
+    {
+      "kind": "back"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Lay the bottom cap flat. Mark the upright positions from the left edge.",
+      "ids": [
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_bottom"
+      ]
+    },
+    {
+      "text": "Stand the continuous uprights on the cap. Support them square with their front edges flush.",
+      "ids": [
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_01",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_02",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_03",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_04"
+      ]
+    },
+    {
+      "text": "Fit each shelf between the upright faces at its marked height. Fit short dividers as you work upwards.",
+      "ids": [
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_shelf_01_01",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_shelf_01_02",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_shelf_01_03"
+      ]
+    },
+    {
+      "text": "Seat the top across the upright ends. Check both diagonals before fitting any clamps.",
+      "ids": [
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_top"
+      ]
+    },
+    {
+      "text": "Slide each clamp 15 mm onto the front edges. Match every arm to a board. See the fixing map and test the fit on scrap.",
+      "ids": [
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_19_mm_depth"
+      ],
+      "clamps": true
+    }
+  ],
+  "hardware": "12 clamps   /   4 \u00d7 Corner L   /   2 \u00d7 Cross   /   6 \u00d7 T clamp",
+  "preparation": "Measure the stock and print one trial clamp face down. Keep the walls upright. Check the channel fit before printing the set. Test pilot holes and screw lengths on scrap. Keep screws clear of the sheet faces and each other. Support the frame until restrained."
+}

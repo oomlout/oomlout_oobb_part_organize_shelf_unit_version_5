@@ -4,10 +4,11 @@
     "name": "Workshop organiser",
     "folder": "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_assembly",
     "sheet": {
-      "width_mm": 756,
+      "width_mm": 760.0,
       "height_mm": 460,
-      "contours": 50
+      "contours": 28
     },
+    "revision": "56887f0965136ca45c81b6712122b68e86e175cd76dbf43a0c9acf32bd69c41a",
     "panels": [
       "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_left",
       "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_right",
@@ -15,10 +16,132 @@
       "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_02",
       "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_03",
       "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_04",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_01",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_02",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_03",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_04"
+      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_full_01",
+      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_01"
+    ],
+    "plywood": null,
+    "plywood_error": null,
+    "cutting": null
+  },
+  {
+    "id": "desktop",
+    "name": "Desktop cubbies",
+    "folder": "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_assembly",
+    "sheet": {
+      "width_mm": 545,
+      "height_mm": 495,
+      "contours": 19
+    },
+    "revision": "56887f0965136ca45c81b6712122b68e86e175cd76dbf43a0c9acf32bd69c41a",
+    "panels": [
+      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_left",
+      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_right",
+      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_shelf_01",
+      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_shelf_02",
+      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_shelf_03",
+      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_divider_full_01",
+      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_divider_full_02"
+    ],
+    "plywood": {
+      "folder": "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_assembly",
+      "panels": [
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_bottom",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_shelf_01_01",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_shelf_01_02",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_shelf_01_03",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_top",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_01",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_02",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_03",
+        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_04"
+      ],
+      "brackets": {
+        "corner_l": 4,
+        "tee_t": 6,
+        "cross": 2
+      },
+      "stock_mm": 12,
+      "sheet": {
+        "width_mm": 537.0,
+        "height_mm": 495,
+        "contours": 9
+      },
+      "fixings": 34,
+      "plate_mm": [
+        189.8,
+        126.6,
+        19.0
+      ],
+      "edge_fixings": 0,
+      "bracket_ids": [
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth"
+      ]
+    },
+    "plywood_error": null,
+    "cutting": [
+      "B01"
+    ]
+  },
+  {
+    "id": "full_sheet",
+    "name": "Full sheet cubbies",
+    "folder": "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_assembly",
+    "sheet": {
+      "width_mm": 1242.5,
+      "height_mm": 2185,
+      "contours": 14
+    },
+    "revision": "56887f0965136ca45c81b6712122b68e86e175cd76dbf43a0c9acf32bd69c41a",
+    "panels": [
+      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_left",
+      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_right",
+      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_shelf_01",
+      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_shelf_02",
+      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_shelf_03",
+      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_divider_full_01"
+    ],
+    "plywood": {
+      "folder": "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_30_mm_grip_assembly",
+      "panels": [
+        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_bottom",
+        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_shelf_01_01",
+        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_shelf_01_02",
+        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_top",
+        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_upright_01",
+        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_upright_02",
+        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_upright_03"
+      ],
+      "brackets": {
+        "corner_l": 2,
+        "tee_t": 4,
+        "corner_l_mirror": 2,
+        "cross": 1
+      },
+      "stock_mm": 12,
+      "sheet": {
+        "width_mm": 1914.0,
+        "height_mm": 1820,
+        "contours": 7
+      },
+      "fixings": 24,
+      "plate_mm": [
+        141.6,
+        126.6,
+        34.0
+      ],
+      "edge_fixings": 8,
+      "bracket_ids": [
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_34_mm_depth",
+        "oobb_part_organize_shelf_bracket_corner_l_mirror_12_mm_stock_m6_34_mm_depth",
+        "oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_34_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_34_mm_depth"
+      ]
+    },
+    "plywood_error": null,
+    "cutting": [
+      "B01"
     ]
   }
 ]

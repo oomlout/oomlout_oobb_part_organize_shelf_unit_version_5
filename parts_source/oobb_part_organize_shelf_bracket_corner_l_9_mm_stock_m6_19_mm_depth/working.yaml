@@ -1,0 +1,86 @@
+bracket:
+  circles:
+  - r: 3.3
+    x: 15
+    y: 0
+  - r: 3.3
+    x: 0
+    y: 15
+  clearance_mm: 0.2
+  edge_hole: null
+  guide_depth_mm: 15
+  guides:
+  - depth: 15
+    outline:
+    - - 21.1
+      - 4.6
+    - - 4.6
+      - 4.6
+    - - 4.6
+      - 21.1
+    - - 6.1
+      - 21.1
+    - - 6.1
+      - 6.1
+    - - 21.1
+      - 6.1
+  - depth: 15
+    outline:
+    - - 21.1
+      - -6.1
+    - - -6.1
+      - -6.1
+    - - -6.1
+      - 21.1
+    - - -4.6
+      - 21.1
+    - - -4.6
+      - -4.6
+    - - 21.1
+      - -4.6
+  holes: []
+  kind: corner_l
+  origin:
+  - 0
+  - 0
+  outline:
+  - - 21.1
+    - 6.1
+  - - 21.1
+    - -6.1
+  - - -6.1
+    - -6.1
+  - - -6.1
+    - 21.1
+  - - 6.1
+    - 21.1
+  - - 6.1
+    - 6.1
+  role: bracket
+  stock_mm: 9
+  thickness: 4
+id: oobb_part_organize_shelf_bracket_corner_l_9_mm_stock_m6_19_mm_depth
+oobb_details:
+  guide_depth_mm: 15
+  kind: corner_l
+  oobb_type: shelf_bracket
+  plywood_thickness_mm: 9
+  run_brackets: true
+  run_scad: false
+  run_solidcraft: false
+oobb_type: shelf_bracket
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: organize
+taxonomy_4: shelf
+taxonomy_5: bracket
+taxonomy_6: corner_l
+taxonomy_7: 9_mm_stock
+taxonomy_8: m6
+taxonomy_9: 19_mm_depth
