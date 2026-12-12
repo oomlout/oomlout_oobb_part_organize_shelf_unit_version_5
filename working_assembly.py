@@ -4,7 +4,8 @@ from collections import Counter
 from io import BytesIO
 import json
 from pathlib import Path
-import shutil
+import working_fixings
+import yaml
 
 import fitz
 from reportlab.pdfgen.canvas import Canvas
@@ -13,7 +14,6 @@ from reportlab.lib.units import mm
 from assembly_book_pages import page_plan
 from working_cutting_pdf import W,H,TEAL,YELLOW,FONT,label,title,foot,rule,rect,fonts
 from working_preview import render
-from working_plywood import placed_shape, guides
 
 TYPES={"corner_l":"Corner L","corner_l_mirror":"Mirror L","tee_t":"T clamp","cross":"Cross"}
 
@@ -29,15 +29,11 @@ def instructions(**kwargs):
         if keys:
             ddict_steps.append(dict(text=text,ids=keys))
     if ply:
-        add("Lay the bottom cap flat. Mark the upright positions from the left edge.",lambda p:p["code"]=="bottom")
-        add("Stand the continuous uprights on the cap. Support them square with their front edges flush.",lambda p:p["code"].startswith("upright"))
-        add("Fit each shelf between the upright faces at its marked height. Fit short dividers as you work upwards.",lambda p:p["code"].startswith(("shelf","divider")))
-        add("Seat the top across the upright ends. Check both diagonals before fitting any clamps.",lambda p:p["code"]=="top")
-        depth=30 if u["long_clamps"] else 15
-        text=f"Slide each clamp {depth} mm onto the front edges. Match every arm to a board. See the fixing map and test the fit on scrap."
-        ddict_steps.append(dict(text=text,ids=[n["id"] for n in model["brackets"]],clamps=True))
+        return working_fixings.sequence(model=model,panels=panels,records=kwargs["records"])
     else:
-        add("Arrange the inner shelves from bottom to top with the half-slots facing forward. Fit short row dividers between their marked shelves.",lambda p:(p["role"]=="shelf" and not p["cap"]) or p["code"].startswith("divider_0"))
+        add("Arrange the inner shelves from bottom to top with the half-slots facing forward. Fit short row dividers between their marked shelves.",
+            lambda p:(p["role"]=="shelf" and not p["cap"]) or
+                     (p["role"]=="divider" and not p["code"].startswith("divider_full")))
         add("Slide the full-height dividers in from the front. Their rear slots meet the horizontal slots halfway, leaving the front edges continuous.",lambda p:p["code"].startswith("divider_full"))
         add("Fit both sides to the shelf ends. Check the outer faces and the position of each joint.",lambda p:p["role"]=="side")
         add("Seat the top and bottom across the side ends. Check squareness, then bond the corners and permanent joints.",lambda p:p["role"]=="shelf" and p["cap"])
@@ -45,7 +41,7 @@ def instructions(**kwargs):
 
 
 def picture(c,path,x,y,w,h):
-    c.drawImage(str(path) if isinstance(path,Path) else path,x,y,width=w,height=h,
+    c.drawImage(ImageReader(str(path)) if isinstance(path,Path) else path,x,y,width=w,height=h,
                 preserveAspectRatio=True,anchor="c",mask="auto")
 
 
@@ -80,29 +76,79 @@ def book(**kwargs):
     root=kwargs["root"]
     records=kwargs["records"]
     rec=kwargs["record"]
-    ply="plywood" in rec
+    ply=kwargs["ply"]
+    prefix=kwargs.get("prefix","")
+    shared=kwargs.get("shared",False)
     model=rec["plywood" if ply else "assembly"]
     u=model["unit"]
     kit=root/"parts"/rec["id"]
-    folder=kit/"assembly"
-    folder.mkdir(exist_ok=True)
-    path=folder/"assembly_instructions.pdf"
-    ddict_panels=[]
-    for key in rec["panel_ids"]:
-        ddict_panels.append(dict(records[key]["board" if ply else "panel"],id=key))
+    path=kit/(prefix+"assembly_instructions.pdf")
+    if shared:
+        path=root/"temporary/presentation"/(rec["id"]+".pdf")
+        path.parent.mkdir(exist_ok=True,parents=True)
+    ddict_panels=model["panels"]
     lookup={p["id"]:p for p in ddict_panels}
-    steps=instructions(model=model,panels=ddict_panels)
+    steps=instructions(model=model,panels=ddict_panels,records=records)
     nodes=model.get("brackets",[])
     codes=kwargs.get("codes",{})
     types=Counter(n["variant"] for n in nodes)
     long=ply and u["long_clamps"]
     t=u["plywood_thickness_mm" if ply else "thickness_mm"]
-    name=rec["presentation_title"]
+    name=rec["presentation_title"]+(" / Plywood" if ply else " / Laser")
     dims=" × ".join(f'{u[k+"_mm"]:g}' for k in ("width","height","depth"))+" mm"
     pages=page_plan(step_count=len(steps))
+    # Keep the illustrated panels in their standard positions. Continue
+    # the written directions on extra pages for shelves with many rows.
+    ranges=[]
+    available=342
+    start=0
+    for index,step in enumerate(steps):
+        height=15.07*len(simpleSplit(step["text"],FONT["text"],11,365))+13
+        if height>available and index>start:
+            ranges.append((start,index))
+            start=index
+            available=342
+        available-=height
+    ranges.append((start,len(steps)))
+    for first,last in ranges[1:]:
+        pages.insert(-1,dict(kind="order",first=first,last=last))
     for i,start in enumerate(range(16,len(ddict_panels),16)):
         pages.insert(3+i,dict(kind="parts",start=start))
     if nodes:
+        example=next(n["id"] for n in nodes if n["variant"]=="corner_l")
+        if not shared:
+            sample=next((n["id"] for n in nodes if n["variant"]=="tee_t"),example)
+            working_fixings.closeup(folder=root/"parts"/sample,part=records[sample]["bracket"],
+                                    state="guide",path=kit/"marking_guide.png")
+        states=["fit","front"]+(["edge"] if long else [])+["done"]
+        if not shared:
+            for state in states:
+                working_fixings.closeup(folder=root/"parts"/example,part=records[example]["bracket"],
+                                        state=state,path=kit/("fixing_"+state+".png"))
+        for number,step in enumerate(steps,1):
+            if not step["clamp_indices"]:
+                continue
+            joint=nodes[step["clamp_indices"][0]]
+            state="edge" if number%2==0 and joint["edge_entry"] else "front"
+            kind=joint["variant"]
+            illustration="fixing_"+state+("" if kind=="corner_l" else "_"+kind)+".png"
+            step["screw_detail"]=illustration
+            if not shared and kind!="corner_l":
+                working_fixings.closeup(folder=root/"parts"/joint["id"],part=records[joint["id"]]["bracket"],
+                                        state=state,path=kit/illustration)
+        index=yaml.safe_load((kit/"plates.yaml").read_bytes())
+        ddict_print=[]
+        for volume in index["files"]:
+            for item in volume["plates"]:
+                ddict_print.append(dict(name=item["name"],file=volume["file"],number=item["plate"],
+                                        count=item["printed_pieces"],slot=item["objects"][0]["filament"]))
+        # Keep a four-plate kit together when the long clips need two plates.
+        print_pages=max(1,(len(ddict_print)+3)//4)
+        columns=max(1,(len(ddict_print)+print_pages-1)//print_pages)
+        for start in range(0,len(ddict_print),columns):
+            pages.insert(-1,dict(kind="print",start=start,columns=columns))
+        pages.insert(-1,dict(kind="guide"))
+        pages.insert(-1,dict(kind="fixing"))
         for i,start in enumerate(range(0,len(nodes),18)):
             pages.insert(-1,dict(kind="map",start=start))
     while len(pages)%4:
@@ -116,13 +162,14 @@ def book(**kwargs):
     c.setTitle(name+" | Assembly")
     c.setAuthor("OOBB shelf planner")
     total=len(ddict_panels)
-    image=kit/"image.png"
+    image=kit/(prefix+"image.png")
     if ply:
         hardware=f'{len(nodes)} clamps   /   '+ "   /   ".join(f"{n} × {TYPES[k]}" for k,n in sorted(types.items()))
-        preparation="Measure the stock and print one trial clamp face down. Keep the walls upright. Check the channel fit before printing the set."
+        counts=model["print_counts"]
+        preparation="Open working.3mf in Bambu Studio. Test a teal bracket on scrap. Before fastening, use the black guide to mark the board centreline."
         fixing="Test pilot holes and screw lengths on scrap. Keep screws clear of the sheet faces and each other. Support the frame until restrained."
         if long:
-            fixing+=" At L and T joints, use the outside hole 22.5 mm behind the front edge. Omit any conflicting front screw. The cross is front-fixed only."
+            fixing+=" At long L and T joints leave the front hole in line with the edge screw open. Crosses use front screws only."
     else:
         hardware=f'{model["bolt_count"]} × M6 × {model["bolt_length_mm"]} mm bolts and matching hex nuts' if model["bolt_count"] else "Adhesive suitable for the sheet material"
         preparation="Cut a joint coupon first. Check fit and kerf compensation in CAM. Cut the inside features before the perimeter. Dry-fit before bonding."
@@ -159,10 +206,20 @@ def book(**kwargs):
                 y=para(c,f'Short divider in row {d["row"]} at {d["x_mm"]:g} mm',33,y,333)
             label(c,403,466,"Assembly order",17,"bold")
             y=437
-            for i,s in enumerate(steps,1):
+            for i,s in enumerate(steps[:ranges[0][1]],1):
                 label(c,403,y,str(i),14,"mono")
                 y=para(c,s["text"],430,y,365,11)-5
+            if len(ranges)>1:
+                label(c,403,86,"Remaining steps follow the illustrated assembly.",10,"bold")
             para(c,"Check stability and rear restraint before use. Edge fixings and load capacity have not been physically tested.",33,68,755,10)
+            foot(c)
+        elif role=="order":
+            title(c,"Assembly order continued",name[:70]+"   /   "+dims)
+            picture(c,image,32,85,332,355)
+            y=450
+            for i in range(page["first"],page["last"]):
+                label(c,403,y,str(i+1),14,"mono")
+                y=para(c,steps[i]["text"],430,y,365,11)-5
             foot(c)
         elif role=="parts":
             title(c,"Cut list and hardware",f"{total} panels   /   {t:g} mm stock   /   Dimensions in mm   /   One of each code")
@@ -174,7 +231,7 @@ def book(**kwargs):
                     label(c,x,475,"Panel",10,"bold")
                     label(c,x+181,475,"Length × depth",10,"bold")
                     label(c,x+290,475,"Origin X, Y",10,"bold")
-                picture(c,root/"parts"/p["id"]/"image.png",x,y-12,34,34)
+                picture(c,kit/(p["id"]+".png"),x,y-12,34,34)
                 code=codes.get(p["id"],"")
                 label(c,x+42,y,(code+"  "+p["code"].replace("_"," ")).strip(),10,"bold",limit=136)
                 label(c,x+181,y,f'{p["length"]:g} × {p["depth"]:g}',10,"mono")
@@ -185,8 +242,7 @@ def book(**kwargs):
             label(c,33,105,hardware,12,"bold",limit=760)
             note="Use the DXF for all tabs and slots. The lengths above describe the full profile envelope."
             if ply:
-                front=sum(len(records[n["id"]]["bracket"]["circles"]) for n in nodes)
-                note=f'{front} front positions and {sum(bool(n["edge_entry"]) for n in nodes)} edge positions. Select compatible fixings after a fit test. See the clamp map.'
+                note=f'{counts["cap"]} × 3.5 mm wood screws with yellow caps, {counts["front_seat"]} sleeved seats, {counts["edge_seat"]} flat seats and one black marking guide.'
             para(c,note,33,79,755,11)
             foot(c)
         elif role=="instructions":
@@ -196,14 +252,14 @@ def book(**kwargs):
                 y=(6+101*(1-slot//2))*mm
                 rect(c,x,y,140.5*mm,97*mm,edge="#000000",weight=3,radius=3*mm)
                 label(c,x+12,y+241,str(n),27,"mono")
-                if s.get("clamps"):
-                    view=image
-                else:
-                    drawn.extend(lookup[k] for k in s["ids"])
-                    view=ImageReader(render(panels=drawn,size=650))
+                drawn.extend(lookup[k] for k in s["ids"])
+                for index in s.get("clamp_indices",[]):
+                    node=nodes[index]
+                    drawn.extend(working_fixings.installed_parts(node,records[node["id"]]["bracket"]))
+                view=ImageReader(render(panels=drawn,size=650))
                 picture(c,view,x+30,y+9,251,254)
                 groups={}
-                for pid in s["ids"]:
+                for pid in s["ids"]+s.get("clamp_ids",[]):
                     if pid in lookup:
                         p=lookup[pid]
                         text=p["code"].split("_")[0].title()
@@ -211,13 +267,73 @@ def book(**kwargs):
                     else:
                         text=TYPES[records[pid]["bracket"]["kind"]]
                     groups.setdefault(text,[]).append(pid)
-                rect(c,x+290,y+263-52*len(groups),34*mm,52*len(groups),weight=1.1,radius=3)
+                stride=min(52,160/len(groups))
+                rect(c,x+290,y+263-stride*len(groups),34*mm,stride*len(groups),weight=1.1,radius=3)
                 for j,(text,keys) in enumerate(groups.items()):
-                    yy=y+229-52*j
-                    picture(c,root/"parts"/keys[0]/"image.png",x+313,yy,45,8.5*mm)
+                    yy=y+263-stride*(j+.5)-7
+                    thumb=kit/(keys[0]+".png") if keys[0] in lookup else root/"parts"/keys[0]/"image.png"
+                    picture(c,thumb,x+313,yy,45,min(8.5*mm,stride-16))
                     if len(keys)>1:
                         label(c,x+359,yy,"x"+str(len(keys)),6)
                     label(c,x+337,yy-10,text,7,"bold","centre")
+                if s.get("clamp_indices"):
+                    picture(c,kit/s["screw_detail"],x+290,y+10,96,min(96,245-stride*len(groups)))
+        elif role=="print":
+            title(c,"Print the shelf kit","Open the 3MF in Bambu Studio. Confirm the printer and filament slots before slicing each plate.")
+            start=page["start"]
+            columns=page["columns"]
+            stride=(W-64)/columns
+            size=min(240,stride-14)
+            for j,item in enumerate(ddict_print[start:start+columns]):
+                x=32+stride*j+(stride-size)/2
+                picture(c,kit/f"print_plate_{start+j+1:02}.png",x,224+(240-size)/2,size,size)
+                label(c,x,198,item["name"],13 if columns==4 else 15,"bold")
+                label(c,x,177,f'{item["file"]}   /   Plate {item["number"]}',10 if columns==4 else 11,"mono")
+                label(c,x,155,f'{item["count"]} pieces   /   Slot {item["slot"]}' if item["count"]>1 else f'1 piece   /   Slot {item["slot"]}',11)
+            rule(c,32,132,W-32)
+            para(c,"Use one yellow seat and one cap for each 3.5 mm wood screw. The sleeved seats locate in the front plate. Flat seats fit the thinner outside wall of a long L or T. The black guide is reusable. Allow clearance under bottom caps.",33,108,W-68,12)
+            foot(c)
+        elif role=="guide":
+            title(c,"Mark the board centreline","Use the black guide on an outside L or T before fitting any screws or caps.")
+            picture(c,kit/"marking_guide.png",57,155,322,322)
+            spec=model["guide"]
+            scale=5.8
+            origin=87
+            rect(c,origin-4*scale,94,19*scale,32,TEAL,None)
+            rect(c,origin,94,51*scale,32,"#34383B",None)
+            for pos in spec["marks_mm"]:
+                centre=origin+pos*scale
+                rect(c,centre-5,105,10,10,YELLOW,None,radius=5)
+                label(c,centre,136,f"{pos:g} mm",11,"bold","centre")
+            label(c,origin,136,"Front",11,"bold","centre")
+            rule(c,origin,110,origin+45*scale,YELLOW)
+            label(c,440,442,"1   Locate the fork",16,"bold")
+            para(c,"Slide the fork over the projecting arm of the bracket. Push the stop against the front plate. The stepped foot should sit flat on the outer sheet.",440,414,345,12)
+            label(c,440,330,"2   Mark through the guide",16,"bold")
+            para(c,"The two pencil holes are on the same centreline as the edge screw. The nearer mark is 30 mm from the plywood front edge and the farther one is 45 mm back.",440,302,345,12)
+            label(c,440,202,"3   Remove the guide",16,"bold")
+            para(c,"Check the marks against the mating board and the other fasteners. These are optional pilot positions. Remove the guide before drilling. Keep it for the next joint.",440,174,345,12)
+            label(c,40,58,"The marks are separate from the 7.5 mm edge fixing on long brackets. Measure from the plywood, excluding the 4 mm plate.",10,"bold")
+            foot(c)
+        elif role=="fixing":
+            title(c,"Fitting the adapters","Repeat at each numbered joint as soon as its boards meet. Match the numbers to the clamp map.")
+            labels={"fit":"Slide on","front":"Front screws","edge":"Edge screw","done":"Press on caps"}
+            notes={"fit":"Align the front edges. Slide the clamp 15 mm over both faces of each board.",
+                   "front":"Fit yellow sleeved seats in the indicated front holes. Use 3.5 mm wood screws.",
+                   "edge":"Fit a flat yellow seat on the outer wall. Leave the front hole in line with this screw open.",
+                   "done":"Press a yellow cap over each screw seat. Check the walls sit flat and the frame stays square."}
+            width=(W-64)/len(states)
+            for j,state in enumerate(states):
+                x=32+j*width
+                picture(c,kit/("fixing_"+state+".png"),x+3,263,width-10,206)
+                label(c,x+4,235,f"{j+1}   {labels[state]}",15,"bold")
+                para(c,notes[state],x+4,210,width-17,11)
+            rule(c,33,128,W-33)
+            tip="Use the yellow OOBB cosmetic wood-screw adapters. The drawings show direction only. Test the pilot size and screw length on scrap."
+            if long:
+                tip+=" The edge hole is 7.5 mm behind the front. Check for intersecting paths first and omit any conflicting front screw. Crosses use front screws only."
+            para(c,tip,35,104,W-70,11)
+            foot(c)
         elif role=="summary":
             title(c,f'{page["number"]}    Finished assembly',name[:70]+"   /   "+dims)
             picture(c,image,108,47,624,435)
@@ -242,7 +358,7 @@ def book(**kwargs):
                 values=(i+page["start"]+1,TYPES[node["variant"]],f'{node["x"]:g}, {node["y"]:g}',str(node["rotation"])+"°",node["edge_entry"] or "Front")
                 for x,value in zip((414,449,548,668,740),values):
                     label(c,x,447-i*19,value,10,"mono")
-            note="Edge entry runs through the continuous sheet into the mating board. Check clearance from front screws." if long else "The 15 mm clamps use only front fixings."
+            note="Edge entry runs through the continuous sheet into the mating board. Check clearance from front screws." if long else "Short faces use only front fixings."
             para(c,note,33,60,775)
             foot(c)
         elif role=="spacer":
@@ -259,9 +375,11 @@ def book(**kwargs):
             foot(c)
         c.showPage()
     c.save()
-    shutil.copyfile(kit/"cut_list.csv",folder/"parts.csv")
-    manifest=dict(id=rec["id"],pages=pages,steps=steps,hardware=hardware,preparation=prepared)
-    (folder/"assembly_manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
+    if shared:
+        return path
+    manifest=dict(id=rec["id"],mode="plywood" if ply else "laser",pages=pages,steps=steps,
+                  hardware=hardware,preparation=prepared,piece_labels=codes)
+    (kit/(prefix+"assembly_manifest.json")).write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     viewer(path)
     return path
 
@@ -277,13 +395,23 @@ def main(**kwargs):
         codes={p["part_id"]:p["id"] for p in cut["finished"]}
     ddict_chapters=[]
     for b in builds:
-        for kit in (b,b.get("plywood")):
+        rec=records[b["folder"]]
+        for ply,kit in ((False,b),(True,b.get("plywood"))):
             if not kit:
                 continue
-            rec=records[kit["folder"]]
-            path=book(root=root,records=records,record=rec,codes=codes)
-            preferred=records[b["folder"]]["assembly"]["unit"]["plywood_only"]
-            if ("plywood" in rec)==preferred:
+            local={}
+            combined_codes={}
+            if ply and b["cutting"] is not None:
+                plan=json.loads((root/"parts"/b["folder"]/"cutting_plan.json").read_text(encoding="utf-8"))
+                for p in plan["finished"]:
+                    pid=p["part_id"].split("/")[-1]
+                    local[pid]=p["id"]
+                    combined_codes[pid]=codes[p["part_id"]]
+            args=dict(root=root,records=records,record=rec,ply=ply,prefix=kit["prefix"])
+            path=book(**args,codes=local)
+            if not kit["prefix"]:
+                if local!=combined_codes:
+                    path=book(**args,codes=combined_codes,shared=True)
                 ddict_chapters.append(dict(name=rec["presentation_title"],path=path))
     if not ddict_chapters:
         return
@@ -330,7 +458,7 @@ def main(**kwargs):
     for key,r in records.items():
         if "bracket" in r:
             part=r["bracket"]
-            if part["guide_depth_mm"]==30:
+            if part["long_clamps"]:
                 if part["kind"] not in examples or part["stock_mm"]==12:
                     examples[part["kind"]]=key
     for i,(kind,pid) in enumerate(examples.items()):
@@ -338,8 +466,8 @@ def main(**kwargs):
         picture(c,root/"parts"/pid/"image.png",x,285,184,184)
         label(c,x+92,264,TYPES[kind],13,"bold","centre")
     if examples:
-        para(c,"The standard grip is 15 mm. The 30 mm versions above have a 4 mm face and 34 mm total depth. Match the printed channel to the measured plywood thickness.",34,225,760,12)
-        para(c,"Use the mirror L at the bottom right and top left. On long L and T clamps the extra Ø6.6 mm bore is 22.5 mm behind the front edge. Align it with the continuous board and the centre of the adjoining board edge. The cross has front holes only.",34,164,760,12)
+        para(c,"All brackets have 15 mm grip and a 4 mm face. Every long arm has a front hole 30 mm from the joint centre. Match the printed channel to the measured plywood thickness.",34,225,760,12)
+        para(c,"Use the mirror L at the bottom right and top left. On long L and T clamps the extra Ø6.6 mm bore is 7.5 mm behind the front edge. Align it with the continuous board and the centre of the adjoining board edge. The cross has front holes only.",34,164,760,12)
         para(c,"Check the edge screw path against the front screw path before drilling. Use compatible fixings and verify the joint on scrap. No load rating has been established.",34,90,760,11)
     else:
         para(c,"Use the joint and hardware notes in each shelf chapter. No printed brackets are needed for the laser-only layout.",34,440,750)

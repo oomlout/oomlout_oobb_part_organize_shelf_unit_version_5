@@ -30,6 +30,18 @@ def main(**kwargs):
     ddict_start = []
     ddict_start.append(starter)
     settings = "window.starterUnits=" + json.dumps(ddict_start) + ";"
+    # Carry the configured clips into the offline preview without embedding shelf contents.
+    import yaml
+    from working_brackets import preview_geometry
+    manifest=root/"parts/shelf_ids.yaml"
+    clips={}
+    if manifest.is_file():
+        for key in yaml.safe_load(manifest.read_bytes()):
+            if key.startswith("oobb_part_organize_shelf_bracket_"):
+                p=yaml.safe_load((root/"parts"/key/"working.yaml").read_bytes())["bracket"]
+                tag=f'{p["stock_mm"]:g}/{int(p["long_clamps"])}/{p["kind"]}'
+                clips[tag]=preview_geometry(p["kind"],p["stock_mm"],p["long_clamps"],p["edge_radius_mm"])
+    settings+="window.clipMeshes="+json.dumps(clips,separators=(",",":"))+";"
     html = text("index.html").replace('<link rel="stylesheet" href="/assets/style.css">',
                                       "<style>"+text("style.css")+"</style>")
     yaml_lib = text("vendor/js-yaml.min.js").split("//# sourceMappingURL")[0]

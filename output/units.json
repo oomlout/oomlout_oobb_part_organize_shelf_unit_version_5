@@ -2,22 +2,23 @@
   {
     "id": "workshop",
     "name": "Workshop organiser",
-    "folder": "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_assembly",
+    "folder": "oobb_part_organize_shelf_unit_workshop_organiser_300_mm_width_250_mm_height_150_mm_depth",
+    "prefix": "",
     "sheet": {
       "width_mm": 760.0,
       "height_mm": 460,
       "contours": 28
     },
-    "revision": "56887f0965136ca45c81b6712122b68e86e175cd76dbf43a0c9acf32bd69c41a",
+    "revision": "c575f9d2a523e8d09a2e8d8953a1041ca3a8e09123af434caf5b864045e59333",
     "panels": [
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_left",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_right",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_01",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_02",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_03",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_04",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_full_01",
-      "oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_01"
+      "laser_left",
+      "laser_right",
+      "laser_shelf_01",
+      "laser_shelf_02",
+      "laser_shelf_03",
+      "laser_shelf_04",
+      "laser_divider_full_01",
+      "laser_divider_01"
     ],
     "plywood": null,
     "plywood_error": null,
@@ -26,34 +27,36 @@
   {
     "id": "desktop",
     "name": "Desktop cubbies",
-    "folder": "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_assembly",
+    "folder": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth",
+    "prefix": "laser_",
     "sheet": {
       "width_mm": 545,
       "height_mm": 495,
       "contours": 19
     },
-    "revision": "56887f0965136ca45c81b6712122b68e86e175cd76dbf43a0c9acf32bd69c41a",
+    "revision": "c575f9d2a523e8d09a2e8d8953a1041ca3a8e09123af434caf5b864045e59333",
     "panels": [
-      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_left",
-      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_right",
-      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_shelf_01",
-      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_shelf_02",
-      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_shelf_03",
-      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_divider_full_01",
-      "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_3_mm_stock_glue_divider_full_02"
+      "laser_left",
+      "laser_right",
+      "laser_shelf_01",
+      "laser_shelf_02",
+      "laser_shelf_03",
+      "laser_divider_full_01",
+      "laser_divider_full_02"
     ],
     "plywood": {
-      "folder": "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_assembly",
+      "folder": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth",
+      "prefix": "",
       "panels": [
-        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_bottom",
-        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_shelf_01_01",
-        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_shelf_01_02",
-        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_shelf_01_03",
-        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_top",
-        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_01",
-        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_02",
-        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_03",
-        "oobb_part_organize_shelf_unit_desktop_360_mm_width_180_mm_height_120_mm_depth_12_mm_stock_plywood_upright_04"
+        "plywood_bottom",
+        "plywood_shelf_01_01",
+        "plywood_shelf_01_02",
+        "plywood_shelf_01_03",
+        "plywood_top",
+        "plywood_upright_01",
+        "plywood_upright_02",
+        "plywood_upright_03",
+        "plywood_upright_04"
       ],
       "brackets": {
         "corner_l": 4,
@@ -67,11 +70,24 @@
         "contours": 9
       },
       "fixings": 34,
-      "plate_mm": [
-        189.8,
-        126.6,
-        19.0
-      ],
+      "project": {
+        "files": [
+          "working.3mf"
+        ],
+        "plates": 3,
+        "previews": [
+          "print_plate_01.png",
+          "print_plate_02.png",
+          "print_plate_03.png"
+        ],
+        "objects": 81
+      },
+      "print_counts": {
+        "cap": 34,
+        "edge_seat": 0,
+        "front_seat": 34,
+        "marking_guide": 1
+      },
       "edge_fixings": 0,
       "bracket_ids": [
         "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_19_mm_depth",
@@ -81,37 +97,41 @@
     },
     "plywood_error": null,
     "cutting": [
-      "B01"
+      "B01",
+      "B02",
+      "B03"
     ]
   },
   {
     "id": "full_sheet",
     "name": "Full sheet cubbies",
-    "folder": "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_assembly",
+    "folder": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth",
+    "prefix": "laser_",
     "sheet": {
       "width_mm": 1242.5,
       "height_mm": 2185,
       "contours": 14
     },
-    "revision": "56887f0965136ca45c81b6712122b68e86e175cd76dbf43a0c9acf32bd69c41a",
+    "revision": "c575f9d2a523e8d09a2e8d8953a1041ca3a8e09123af434caf5b864045e59333",
     "panels": [
-      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_left",
-      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_right",
-      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_shelf_01",
-      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_shelf_02",
-      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_shelf_03",
-      "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_glue_divider_full_01"
+      "laser_left",
+      "laser_right",
+      "laser_shelf_01",
+      "laser_shelf_02",
+      "laser_shelf_03",
+      "laser_divider_full_01"
     ],
     "plywood": {
-      "folder": "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_30_mm_grip_assembly",
+      "folder": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth",
+      "prefix": "",
       "panels": [
-        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_bottom",
-        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_shelf_01_01",
-        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_shelf_01_02",
-        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_top",
-        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_upright_01",
-        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_upright_02",
-        "oobb_part_organize_shelf_unit_full_sheet_1218d5_mm_width_1242d5_mm_height_360_mm_depth_12_mm_stock_plywood_upright_03"
+        "plywood_bottom",
+        "plywood_shelf_01_01",
+        "plywood_shelf_01_02",
+        "plywood_top",
+        "plywood_upright_01",
+        "plywood_upright_02",
+        "plywood_upright_03"
       ],
       "brackets": {
         "corner_l": 2,
@@ -125,23 +145,121 @@
         "height_mm": 1820,
         "contours": 7
       },
-      "fixings": 24,
-      "plate_mm": [
-        141.6,
-        126.6,
-        34.0
-      ],
+      "fixings": 16,
+      "project": {
+        "files": [
+          "working.3mf"
+        ],
+        "plates": 3,
+        "previews": [
+          "print_plate_01.png",
+          "print_plate_02.png",
+          "print_plate_03.png"
+        ],
+        "objects": 58
+      },
+      "print_counts": {
+        "cap": 24,
+        "edge_seat": 8,
+        "front_seat": 16,
+        "marking_guide": 1
+      },
       "edge_fixings": 8,
       "bracket_ids": [
-        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_34_mm_depth",
-        "oobb_part_organize_shelf_bracket_corner_l_mirror_12_mm_stock_m6_34_mm_depth",
-        "oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_34_mm_depth",
-        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_34_mm_depth"
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_long_30_mm_offset_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_corner_l_mirror_12_mm_stock_m6_long_30_mm_offset_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_long_30_mm_offset_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_long_30_mm_offset_19_mm_depth"
       ]
     },
     "plywood_error": null,
     "cutting": [
-      "B01"
+      "B01",
+      "B02",
+      "B03"
+    ]
+  },
+  {
+    "id": "test_run",
+    "name": "Test run",
+    "folder": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth",
+    "prefix": "laser_",
+    "sheet": {
+      "width_mm": 1387,
+      "height_mm": 1035,
+      "contours": 24
+    },
+    "revision": "c575f9d2a523e8d09a2e8d8953a1041ca3a8e09123af434caf5b864045e59333",
+    "panels": [
+      "laser_left",
+      "laser_right",
+      "laser_shelf_01",
+      "laser_shelf_02",
+      "laser_shelf_03",
+      "laser_shelf_04",
+      "laser_divider_full_01",
+      "laser_divider_01"
+    ],
+    "plywood": {
+      "folder": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth",
+      "prefix": "",
+      "panels": [
+        "plywood_bottom",
+        "plywood_shelf_01_01",
+        "plywood_shelf_01_02",
+        "plywood_shelf_02_01",
+        "plywood_shelf_02_02",
+        "plywood_top",
+        "plywood_upright_01",
+        "plywood_upright_02",
+        "plywood_upright_03",
+        "plywood_divider_01"
+      ],
+      "brackets": {
+        "corner_l": 2,
+        "tee_t": 8,
+        "corner_l_mirror": 2,
+        "cross": 2
+      },
+      "stock_mm": 12,
+      "sheet": {
+        "width_mm": 1384.0,
+        "height_mm": 775,
+        "contours": 10
+      },
+      "fixings": 28,
+      "project": {
+        "files": [
+          "working.3mf"
+        ],
+        "plates": 4,
+        "previews": [
+          "print_plate_01.png",
+          "print_plate_02.png",
+          "print_plate_03.png",
+          "print_plate_04.png"
+        ],
+        "objects": 95
+      },
+      "print_counts": {
+        "cap": 40,
+        "edge_seat": 12,
+        "front_seat": 28,
+        "marking_guide": 1
+      },
+      "edge_fixings": 12,
+      "bracket_ids": [
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_long_30_mm_offset_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_corner_l_mirror_12_mm_stock_m6_long_30_mm_offset_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_long_30_mm_offset_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_long_30_mm_offset_19_mm_depth"
+      ]
+    },
+    "plywood_error": null,
+    "cutting": [
+      "B01",
+      "B02",
+      "B03"
     ]
   }
 ]

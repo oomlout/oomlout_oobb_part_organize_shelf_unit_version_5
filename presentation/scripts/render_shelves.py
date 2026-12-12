@@ -181,7 +181,7 @@ def label(pos,text,size,material):
 def assembly(key,pos):
     x,y,z=pos
     kit=parts/options[key]
-    with (kit/"cut_list.csv").open(encoding="utf-8") as f:
+    with (kit/(options[key+"_prefix"]+"cut_list.csv")).open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             length,depth,t,u,h=(float(row[k+"_mm"]) for k in ("length","depth","thickness","x","y"))
             vertical=row["panel"].startswith(("upright","divider"))
@@ -212,8 +212,12 @@ def assembly(key,pos):
             u,h=hole["x"],hole["y"]
             sx=cx+u*math.cos(a)-h*math.sin(a)
             sz=cz+u*math.sin(a)+h*math.cos(a)
-            cylinder((sx,y-5.35,sz),5,2.7,steel,.65,True,24)
-            cylinder((sx,y-6.73,sz),2.1,.1,ink,0,True,6)
+            cylinder((sx,y-6.6,sz),7,5.2,gold,.35,True)
+        if joint["edge_entry"]:
+            dx,dz={"bottom":(0,-1),"top":(0,1),"left":(-1,0),"right":(1,0)}[joint["edge_entry"]]
+            lid=cylinder((cx+dx*(t/2+4.2),y+7.5,cz+dz*(t/2+4.2)),7,5.2,gold,.35)
+            if dx:
+                lid.rotation_euler.y=pi/2
 
 def storage(x,y,z,w,d,h,body,tag,handle=True):
     box((x,y+d/2,z+h*.48),(w,d,h*.96),body,6)

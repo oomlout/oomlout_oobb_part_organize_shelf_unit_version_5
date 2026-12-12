@@ -1,4 +1,5 @@
 """Laser geometry, pipeline and local planner contracts."""
+from collections import Counter
 from copy import deepcopy
 from itertools import combinations, product
 from pathlib import Path
@@ -126,10 +127,12 @@ def test_make_all_variants(tmp_path):
         assert len(doc.modelspace().query('LWPOLYLINE[layer=="CUT_OUTER"]'))==8
         assert all(e.closed for e in doc.modelspace().query("LWPOLYLINE"))
         assert (unit/"image.png").stat().st_size>5000
+        assert (tmp_path/"parts_source"/info["folder"]/"working.yaml").is_file()
+        assert (unit/"assembly_instructions.pdf").is_file()
+        assert info["folder"].endswith("_mm_depth")
         for pid in info["panels"]:
-            assert (tmp_path/"parts_source"/pid/"working.yaml").is_file()
-            assert (tmp_path/"parts"/pid/"laser_flat.dxf").is_file()
-            assert (tmp_path/"parts"/pid/"laser_flat.scad").is_file()
+            assert (unit/(pid+".dxf")).is_file()
+            assert (unit/(pid+".scad")).is_file()
 
 
 def test_planner_save_and_conflict(tmp_path):
@@ -148,6 +151,11 @@ def test_planner_save_and_conflict(tmp_path):
     assert client.post("/api/save",json=payload).status_code==409
     folder=saved.json["builds"][0]["folder"]
     assert client.get(f"/files/{folder}/laser_flat.dxf").status_code==200
+    build=saved.json["builds"][0]
+    for filename in ("assembly_instructions.pdf","assembly_instructions.html",build["panels"][0]+".dxf",
+                     "plywood_assembly_instructions.pdf","working.3mf","labels.pdf","cutting.pdf"):
+        assert client.get(f"/files/{folder}/{filename}").status_code==200
+    assert client.get(f"/files/{folder}/notes.txt").status_code==404
     assert client.get("/files/elsewhere/working.yaml").status_code==404
     config(tmp_path,ddict_units)
     assert client.get("/api/units").json["builds"]==[]
@@ -167,4 +175,48 @@ def test_legacy_dxf(tmp_path):
     loops=sorted((Polygon(e.get_points("xy")) for e in doc.modelspace()),key=lambda p:-p.area)
     assert len(loops)==1+len(shelf["holes"])
     assert loops[0].area-sum(p.area for p in loops[1:])==pytest.approx(profile(shelf).area,abs=.02)
+
+
+def test_test_run_from_yaml_only(tmp_path):
+    """Build the mixed shelf with no existing parts, catalogue or rendering cache."""
+    import json
+    import trimesh
+    from action_check_documentation import main as check_documentation
+
+    source=Path(__file__).resolve().parents[1]/"config/test_run.yaml"
+    (tmp_path/"config").mkdir()
+    shutil.copyfile(source,tmp_path/"config/test_run.yaml")
+    build,=make_all(root=tmp_path)
+    check_documentation(root=tmp_path)
+    folder=tmp_path/"parts"/build["folder"]
+    assert build["id"]=="test_run"
+    assert build["folder"]=="oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth"
+    assert len(build["panels"])==8 and len(build["plywood"]["panels"])==10
+    for prefix in ("","laser_"):
+        layout=json.loads((folder/(prefix+"packing.json")).read_text(encoding="utf-8"))
+        assert layout["unplaced"]==[] and len(layout["placed"])==4
+        assert layout["oobb"]==dict(width=40,height=36,depth=17)
+    manifest=json.loads((folder/"assembly_manifest.json").read_text(encoding="utf-8"))
+    assert [len(step["clamp_indices"]) for step in manifest["steps"]]==[1,2,3,1,4,3]
+    assert manifest["steps"][3]["ids"]==["plywood_divider_01"]
+    assert not (folder/"3dpr.stl").exists()
+    assert (folder/"working.3mf").is_file()
+    inventory=yaml.safe_load((folder/"plates.yaml").read_bytes())
+    plates=inventory["files"][0]["plates"]
+    assert all(len({o["filament"] for o in p["objects"]})==1 for p in plates)
+    assert all(p["printed_pieces"]==len(p["objects"]) for p in plates)
+    assert Counter(o["filament"] for p in plates for o in p["objects"])=={2:14,3:80,1:1}
+    assert trimesh.load_mesh(folder/"marking_guide.stl").is_volume
+    assert set(build["plywood"]["brackets"])=={"corner_l","corner_l_mirror","tee_t","cross"}
+    doc=ezdxf.readfile(folder/"laser_flat.dxf")
+    assert len(doc.modelspace().query('LWPOLYLINE[layer=="CUT_OUTER"]'))==8
+    assert len(doc.modelspace().query("CIRCLE"))==16
+    client=create_app(root=tmp_path).test_client()
+    files=json.loads((folder/"files.json").read_text(encoding="utf-8"))
+    for filename in files:
+        response=client.get(f"/files/{folder.name}/{filename}")
+        try:
+            assert response.status_code==200 and response.data==(folder/filename).read_bytes(),filename
+        finally:
+            response.close()
 

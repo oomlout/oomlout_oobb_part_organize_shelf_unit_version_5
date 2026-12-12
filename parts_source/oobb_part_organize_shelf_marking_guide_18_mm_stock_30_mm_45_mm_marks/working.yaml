@@ -1,0 +1,33 @@
+guide:
+  fit_mm: 0.25
+  foot_mm: 3.2
+  grip_mm: 15
+  hole_mm: 2.4
+  marks_mm:
+  - 30
+  - 45
+  outer_mm: 10.6
+  plate_mm: 4
+  slot_mm: 21.7
+  stock_mm: 18
+id: oobb_part_organize_shelf_marking_guide_18_mm_stock_30_mm_45_mm_marks
+oobb_details:
+  oobb_type: shelf_marking_guide
+  run_scad: false
+  run_solidcraft: false
+oobb_type: shelf_marking_guide
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: organize
+taxonomy_4: shelf
+taxonomy_5: marking_guide
+taxonomy_6: 18_mm_stock
+taxonomy_7: 30_mm_45_mm_marks
+taxonomy_8: ''
+taxonomy_9: ''

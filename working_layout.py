@@ -145,7 +145,7 @@ def pack(**kwargs):
 def layout(**kwargs):
     unit = normalise(**kwargs)
     plywood = kwargs.get("plywood", False)
-    reach = 2*GUIDE_DEPTH if unit["long_clamps"] else GUIDE_DEPTH
+    reach = GUIDE_DEPTH
     w, h, d = (unit[a+"_mm"] for a in AXES)
     t = unit["plywood_thickness_mm"] if plywood else unit["thickness_mm"]
     # Allow a 12 mm envelope across a centred M6 hex nut. Keep boxes on

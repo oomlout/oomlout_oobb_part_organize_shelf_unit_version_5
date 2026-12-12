@@ -1,0 +1,22 @@
+units:
+  - id: test_run
+    name: Test run
+    width_mm: 600
+    height_mm: 540
+    depth_mm: 255
+    plywood_only: true
+    plywood_thickness_mm: 12
+    long_clamps: true
+    thickness_mm: 3
+    clearance_mm: 0.15
+    m6_t_slots: false
+    open_m6_holes: true
+    shelf_heights_mm: [180, 360]
+    full_height_dividers_mm: [240]
+    dividers:
+      - {row: 2, x_mm: 420}
+    items:
+      - {name: Parts tray, width_mm: 320, height_mm: 135, depth_mm: 220}
+      - {name: Labels, cube_mm: 120, cell: "2.2"}
+      - {name: Samples, volume_mm3: 2744000}
+      - {name: Small bin, width_mm: 215, height_mm: 150, depth_mm: 215}

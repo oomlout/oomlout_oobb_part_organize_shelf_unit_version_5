@@ -14,7 +14,7 @@ function offlinePlan(raw) {
   unit.plywood_only??=false
   unit.long_clamps??=false
   check(typeof unit.long_clamps==="boolean","Choose standard or long clamps.")
-  const reach=unit.long_clamps?30:15
+  const reach=15
   unit.plywood_thickness_mm??=12
   const {width_mm:w,height_mm:h,depth_mm:d,plywood_only:ply}=unit
   const t=ply?unit.plywood_thickness_mm:unit.thickness_mm
@@ -59,30 +59,41 @@ function offlinePlan(raw) {
     for(let i=0;i<levels.length;i++){
       const row=n=>n>0&&n<levels.length?[...posts,...unit.dividers.filter(v=>v.row===n).map(v=>v.x_mm)]:[]
       const above=row(i+1),below=row(i),xs=[...new Set([...above,...below])].sort(ascending)
+      let right=0
       xs.forEach((x,j)=>{
         const y=levels[i]
-        check((!j||x-xs[j-1]>=34.2+t)&&(!previous.has(x)||y-previous.get(x)>=34.2+t),"Leave "+(34.2+t)+" mm between bracket centres.")
-        previous.set(x,y)
         const runs=[j<xs.length-1,above.includes(x),j>0,below.includes(x)]
         const n=runs.filter(Boolean).length
-        const kind=["corner_l","tee_t","cross"][n-2],r=t/2+1.6,a=r+15
+        const kind=["corner_l","tee_t","cross"][n-2],r=t/2+1.6
         const rotation=n===4?0:90*runs.findIndex((v,k)=>v&&!runs[(k+3)%4])
         const variant=unit.long_clamps&&n===2&&rotation%180?"corner_l_mirror":kind
-        brackets.push({x,y,kind,rotation,variant})
-        const outline=[[r,-r],[a,-r],[a,r],[r,r],[r,a],[-r,a],[-r,r]]
+        const outer=unit.long_clamps?30:15
+        const offsets=[0,0,0,0]
+        const circles=[[outer,0],[0,outer],[-outer,0],[0,-outer]].slice(0,n).map(([x,y],k)=>{
+          offsets[(k+rotation/90)%4]=Math.abs(x)+Math.abs(y)
+          return {x,y,r:3.3}
+        })
+        const lower=previous.get(x),gap=t+4.2
+        check(!j||x-xs[j-1]>=right+gap+offsets[2],"Move the junctions farther apart horizontally.")
+        check(!offsets[3]||!lower||y-lower.y>=lower.up+gap+offsets[3],"Move the junctions farther apart vertically.")
+        previous.set(x,{y,up:offsets[1]})
+        right=offsets[0]
+        brackets.push({x,y,kind,rotation,variant,grip_mm:reach})
+        const a=r+outer,v=r+outer
+        const outline=[[r,-r],[a,-r],[a,r],[r,r],[r,v],[-r,v],[-r,r]]
         if(n>=3)outline.push([-a,r],[-a,-r])
         outline.push([-r,-r])
-        if(n===4)outline.push([-r,-a],[r,-a])
-        const circles=[[15,0],[0,15],[-15,0],[0,-15]].slice(0,n).map(([x,y])=>({x,y,r:3.3}))
+        if(n===4)outline.push([-r,-v],[r,-v])
         const guides=[],b=r-1.5
         const add=outline=>guides.push({outline,depth:reach})
-        add([[a,b],[a,r],[r,r],[r,a],[b,a],[b,b]])
-        if(n>2)add([[-a,b],[-a,r],[-r,r],[-r,a],[-b,a],[-b,b]])
-        if(n===2)add([[-r,a],[-r,-r],[a,-r],[a,-b],[-b,-b],[-b,a]])
+        add([[a,b],[a,r],[r,r],[r,v],[b,v],[b,b]])
+        if(n>2)add([[-a,b],[-a,r],[-r,r],[-r,v],[-b,v],[-b,b]])
+        if(n===2)add([[-r,v],[-r,-r],[a,-r],[a,-b],[-b,-b],[-b,v]])
         if(n===3)add([[-a,-r],[a,-r],[a,-b],[-a,-b]])
-        if(n===4)for(const k of [-1,1])add([[a*k,-b],[a*k,-r],[r*k,-r],[r*k,-a],[b*k,-a],[b*k,-b]])
-        const edge_hole=unit.long_clamps&&n!==4?{axis:variant==="corner_l_mirror"?"x":"y",depth_mm:22.5,diameter_mm:6.6,wall_mm:1.5,offset_mm:-r+.75}:null
-        shapes[variant]={outline,circles,guides,edge_hole}
+        if(n===4)for(const k of [-1,1])add([[a*k,-b],[a*k,-r],[r*k,-r],[r*k,-v],[b*k,-v],[b*k,-b]])
+        const edge_hole=unit.long_clamps&&n!==4?{axis:variant==="corner_l_mirror"?"x":"y",depth_mm:7.5,diameter_mm:6.6,wall_mm:1.5,offset_mm:-r+.75}:null
+        const geometry=window.clipMeshes?.[[t,+unit.long_clamps,variant].join("/")]
+        shapes[variant]={outline:geometry?.outline||outline,circles,guides,edge_hole,geometry}
       })
     }
   }

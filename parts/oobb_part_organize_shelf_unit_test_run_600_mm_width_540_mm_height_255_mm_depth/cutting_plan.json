@@ -1,0 +1,872 @@
+{
+  "settings": [
+    2440,
+    1220,
+    3
+  ],
+  "source": "https://www.diy.com/services/timber-cutting",
+  "limits": {
+    "min_length": 500,
+    "min_height": 230,
+    "max_length": 3300,
+    "max_height": 2160,
+    "max_thickness": 80
+  },
+  "sheets": [
+    {
+      "id": "S01",
+      "kind": "R",
+      "w": 2440,
+      "h": 1220,
+      "x": 0,
+      "y": 0,
+      "stock": 12,
+      "panel_area_percent": 34.64
+    }
+  ],
+  "blanks": [
+    {
+      "id": "B01",
+      "x": 1725,
+      "y": 0,
+      "w": 715,
+      "h": 255,
+      "sheet": "S01",
+      "stock": 12
+    },
+    {
+      "id": "B02",
+      "x": 519,
+      "y": 258,
+      "w": 1921.0,
+      "h": 255,
+      "sheet": "S01",
+      "stock": 12
+    }
+  ],
+  "steps": [
+    {
+      "source": {
+        "id": "S01",
+        "kind": "R",
+        "w": 2440,
+        "h": 1220,
+        "x": 0,
+        "y": 0
+      },
+      "axis": "y",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 513,
+      "first": {
+        "id": "R01",
+        "kind": "R",
+        "w": 2440,
+        "h": 513,
+        "x": 0,
+        "y": 0,
+        "next_step": 2
+      },
+      "second": {
+        "id": "K03",
+        "kind": "K",
+        "w": 2440,
+        "h": 704,
+        "x": 0,
+        "y": 516
+      },
+      "span_mm": 2440,
+      "pass": 1,
+      "number": 1
+    },
+    {
+      "source": {
+        "id": "R01",
+        "kind": "R",
+        "w": 2440,
+        "h": 513,
+        "x": 0,
+        "y": 0,
+        "next_step": 2
+      },
+      "axis": "y",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 255,
+      "first": {
+        "id": "R02",
+        "kind": "R",
+        "w": 2440,
+        "h": 255,
+        "x": 0,
+        "y": 0,
+        "next_step": 3
+      },
+      "second": {
+        "id": "R03",
+        "kind": "R",
+        "w": 2440.0,
+        "h": 255,
+        "x": 0,
+        "y": 258,
+        "next_step": 6
+      },
+      "span_mm": 2440,
+      "pass": 1,
+      "number": 2
+    },
+    {
+      "source": {
+        "id": "R02",
+        "kind": "R",
+        "w": 2440,
+        "h": 255,
+        "x": 0,
+        "y": 0,
+        "next_step": 3
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 600,
+      "first": {
+        "id": "P01",
+        "kind": "P",
+        "w": 600,
+        "h": 255,
+        "x": 0,
+        "y": 0,
+        "code": "bottom",
+        "unit": "test_run",
+        "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_bottom",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": null
+      },
+      "second": {
+        "id": "R04",
+        "kind": "R",
+        "w": 1837,
+        "h": 255,
+        "x": 603,
+        "y": 0,
+        "next_step": 4
+      },
+      "span_mm": 255,
+      "pass": 2,
+      "number": 3
+    },
+    {
+      "source": {
+        "id": "R04",
+        "kind": "R",
+        "w": 1837,
+        "h": 255,
+        "x": 603,
+        "y": 0,
+        "next_step": 4
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 600,
+      "first": {
+        "id": "P02",
+        "kind": "P",
+        "w": 600,
+        "h": 255,
+        "x": 603,
+        "y": 0,
+        "code": "top",
+        "unit": "test_run",
+        "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_top",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": null
+      },
+      "second": {
+        "id": "R05",
+        "kind": "R",
+        "w": 1234,
+        "h": 255,
+        "x": 1206,
+        "y": 0,
+        "next_step": 5
+      },
+      "span_mm": 255,
+      "pass": 2,
+      "number": 4
+    },
+    {
+      "source": {
+        "id": "R05",
+        "kind": "R",
+        "w": 1234,
+        "h": 255,
+        "x": 1206,
+        "y": 0,
+        "next_step": 5
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 516,
+      "first": {
+        "id": "P03",
+        "kind": "P",
+        "w": 516,
+        "h": 255,
+        "x": 1206,
+        "y": 0,
+        "code": "upright_01",
+        "unit": "test_run",
+        "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_upright_01",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": null
+      },
+      "second": {
+        "id": "B01",
+        "kind": "C",
+        "w": 715,
+        "h": 255,
+        "x": 1725,
+        "y": 0,
+        "next_step": 7
+      },
+      "span_mm": 255,
+      "pass": 2,
+      "number": 5
+    },
+    {
+      "source": {
+        "id": "R03",
+        "kind": "R",
+        "w": 2440.0,
+        "h": 255,
+        "x": 0,
+        "y": 258,
+        "next_step": 6
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 516,
+      "first": {
+        "id": "P06",
+        "kind": "P",
+        "w": 516,
+        "h": 255,
+        "x": 0,
+        "y": 258,
+        "code": "upright_03",
+        "unit": "test_run",
+        "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_upright_03",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": null
+      },
+      "second": {
+        "id": "B02",
+        "kind": "C",
+        "w": 1921.0,
+        "h": 255,
+        "x": 519,
+        "y": 258,
+        "next_step": 9
+      },
+      "span_mm": 255,
+      "pass": 2,
+      "number": 6
+    },
+    {
+      "source": {
+        "id": "B01",
+        "kind": "C",
+        "w": 715,
+        "h": 255,
+        "x": 1725,
+        "y": 0,
+        "next_step": 7
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 516,
+      "first": {
+        "id": "P04",
+        "kind": "P",
+        "w": 516,
+        "h": 255,
+        "x": 1725,
+        "y": 0,
+        "code": "upright_02",
+        "unit": "test_run",
+        "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_upright_02",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "C01",
+        "kind": "C",
+        "w": 196,
+        "h": 255,
+        "x": 2244,
+        "y": 0,
+        "next_step": 8
+      },
+      "span_mm": 255,
+      "pass": 1,
+      "number": 7
+    },
+    {
+      "source": {
+        "id": "C01",
+        "kind": "C",
+        "w": 196,
+        "h": 255,
+        "x": 2244,
+        "y": 0,
+        "next_step": 8
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 168,
+      "first": {
+        "id": "P05",
+        "kind": "P",
+        "w": 168,
+        "h": 255,
+        "x": 2244,
+        "y": 0,
+        "code": "divider_01",
+        "unit": "test_run",
+        "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_divider_01",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "K01",
+        "kind": "K",
+        "w": 25,
+        "h": 255,
+        "x": 2415,
+        "y": 0
+      },
+      "span_mm": 255,
+      "pass": 1,
+      "number": 8
+    },
+    {
+      "source": {
+        "id": "B02",
+        "kind": "C",
+        "w": 1921.0,
+        "h": 255,
+        "x": 519,
+        "y": 258,
+        "next_step": 9
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B02",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 342.0,
+      "first": {
+        "id": "P07",
+        "kind": "P",
+        "w": 342.0,
+        "h": 255,
+        "x": 519,
+        "y": 258,
+        "code": "shelf_01_02",
+        "unit": "test_run",
+        "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_shelf_01_02",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B02"
+      },
+      "second": {
+        "id": "C02",
+        "kind": "C",
+        "w": 1576.0,
+        "h": 255,
+        "x": 864.0,
+        "y": 258,
+        "next_step": 10
+      },
+      "span_mm": 255,
+      "pass": 1,
+      "number": 9
+    },
+    {
+      "source": {
+        "id": "C02",
+        "kind": "C",
+        "w": 1576.0,
+        "h": 255,
+        "x": 864.0,
+        "y": 258,
+        "next_step": 10
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B02",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 342.0,
+      "first": {
+        "id": "P08",
+        "kind": "P",
+        "w": 342.0,
+        "h": 255,
+        "x": 864.0,
+        "y": 258,
+        "code": "shelf_02_02",
+        "unit": "test_run",
+        "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_shelf_02_02",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B02"
+      },
+      "second": {
+        "id": "C03",
+        "kind": "C",
+        "w": 1231.0,
+        "h": 255,
+        "x": 1209.0,
+        "y": 258,
+        "next_step": 11
+      },
+      "span_mm": 255,
+      "pass": 1,
+      "number": 10
+    },
+    {
+      "source": {
+        "id": "C03",
+        "kind": "C",
+        "w": 1231.0,
+        "h": 255,
+        "x": 1209.0,
+        "y": 258,
+        "next_step": 11
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B02",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 222.0,
+      "first": {
+        "id": "P09",
+        "kind": "P",
+        "w": 222.0,
+        "h": 255,
+        "x": 1209.0,
+        "y": 258,
+        "code": "shelf_01_01",
+        "unit": "test_run",
+        "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_shelf_01_01",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B02"
+      },
+      "second": {
+        "id": "C04",
+        "kind": "C",
+        "w": 1006.0,
+        "h": 255,
+        "x": 1434.0,
+        "y": 258,
+        "next_step": 12
+      },
+      "span_mm": 255,
+      "pass": 1,
+      "number": 11
+    },
+    {
+      "source": {
+        "id": "C04",
+        "kind": "C",
+        "w": 1006.0,
+        "h": 255,
+        "x": 1434.0,
+        "y": 258,
+        "next_step": 12
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B02",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 222.0,
+      "first": {
+        "id": "P10",
+        "kind": "P",
+        "w": 222.0,
+        "h": 255,
+        "x": 1434.0,
+        "y": 258,
+        "code": "shelf_02_01",
+        "unit": "test_run",
+        "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_shelf_02_01",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B02"
+      },
+      "second": {
+        "id": "K02",
+        "kind": "K",
+        "w": 781.0,
+        "h": 255,
+        "x": 1659.0,
+        "y": 258
+      },
+      "span_mm": 255,
+      "pass": 1,
+      "number": 12
+    }
+  ],
+  "finished": [
+    {
+      "id": "P01",
+      "kind": "P",
+      "w": 600,
+      "h": 255,
+      "x": 0,
+      "y": 0,
+      "code": "bottom",
+      "unit": "test_run",
+      "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_bottom",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": null
+    },
+    {
+      "id": "P02",
+      "kind": "P",
+      "w": 600,
+      "h": 255,
+      "x": 603,
+      "y": 0,
+      "code": "top",
+      "unit": "test_run",
+      "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_top",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": null
+    },
+    {
+      "id": "P03",
+      "kind": "P",
+      "w": 516,
+      "h": 255,
+      "x": 1206,
+      "y": 0,
+      "code": "upright_01",
+      "unit": "test_run",
+      "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_upright_01",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": null
+    },
+    {
+      "id": "P04",
+      "kind": "P",
+      "w": 516,
+      "h": 255,
+      "x": 1725,
+      "y": 0,
+      "code": "upright_02",
+      "unit": "test_run",
+      "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_upright_02",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P05",
+      "kind": "P",
+      "w": 168,
+      "h": 255,
+      "x": 2244,
+      "y": 0,
+      "code": "divider_01",
+      "unit": "test_run",
+      "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_divider_01",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P06",
+      "kind": "P",
+      "w": 516,
+      "h": 255,
+      "x": 0,
+      "y": 258,
+      "code": "upright_03",
+      "unit": "test_run",
+      "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_upright_03",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": null
+    },
+    {
+      "id": "P07",
+      "kind": "P",
+      "w": 342.0,
+      "h": 255,
+      "x": 519,
+      "y": 258,
+      "code": "shelf_01_02",
+      "unit": "test_run",
+      "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_shelf_01_02",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B02"
+    },
+    {
+      "id": "P08",
+      "kind": "P",
+      "w": 342.0,
+      "h": 255,
+      "x": 864.0,
+      "y": 258,
+      "code": "shelf_02_02",
+      "unit": "test_run",
+      "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_shelf_02_02",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B02"
+    },
+    {
+      "id": "P09",
+      "kind": "P",
+      "w": 222.0,
+      "h": 255,
+      "x": 1209.0,
+      "y": 258,
+      "code": "shelf_01_01",
+      "unit": "test_run",
+      "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_shelf_01_01",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B02"
+    },
+    {
+      "id": "P10",
+      "kind": "P",
+      "w": 222.0,
+      "h": 255,
+      "x": 1434.0,
+      "y": 258,
+      "code": "shelf_02_01",
+      "unit": "test_run",
+      "part_id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/plywood_shelf_02_01",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B02"
+    }
+  ],
+  "excluded": [],
+  "pages": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "stock",
+      "index": 0
+    },
+    {
+      "kind": "details"
+    },
+    {
+      "kind": "parts"
+    },
+    {
+      "kind": "instructions",
+      "group": 0
+    },
+    {
+      "kind": "instructions",
+      "group": 1
+    },
+    {
+      "kind": "instructions",
+      "group": 2
+    },
+    {
+      "kind": "summary",
+      "number": 13
+    },
+    {
+      "kind": "spacer"
+    },
+    {
+      "kind": "spacer"
+    },
+    {
+      "kind": "spacer"
+    },
+    {
+      "kind": "back",
+      "index": 0
+    }
+  ],
+  "labels": [
+    {
+      "page": 1,
+      "id": "R01",
+      "sheet": "S01"
+    },
+    {
+      "page": 2,
+      "id": "K03",
+      "sheet": "S01"
+    },
+    {
+      "page": 3,
+      "id": "R02",
+      "sheet": "S01"
+    },
+    {
+      "page": 4,
+      "id": "R03",
+      "sheet": "S01"
+    },
+    {
+      "page": 5,
+      "id": "P01",
+      "sheet": "S01"
+    },
+    {
+      "page": 6,
+      "id": "R04",
+      "sheet": "S01"
+    },
+    {
+      "page": 7,
+      "id": "P02",
+      "sheet": "S01"
+    },
+    {
+      "page": 8,
+      "id": "R05",
+      "sheet": "S01"
+    },
+    {
+      "page": 9,
+      "id": "P03",
+      "sheet": "S01"
+    },
+    {
+      "page": 10,
+      "id": "B01",
+      "sheet": "S01"
+    },
+    {
+      "page": 11,
+      "id": "P06",
+      "sheet": "S01"
+    },
+    {
+      "page": 12,
+      "id": "B02",
+      "sheet": "S01"
+    },
+    {
+      "page": 13,
+      "id": "P04",
+      "sheet": "S01"
+    },
+    {
+      "page": 14,
+      "id": "C01",
+      "sheet": "S01"
+    },
+    {
+      "page": 15,
+      "id": "P05",
+      "sheet": "S01"
+    },
+    {
+      "page": 16,
+      "id": "K01",
+      "sheet": "S01"
+    },
+    {
+      "page": 17,
+      "id": "P07",
+      "sheet": "S01"
+    },
+    {
+      "page": 18,
+      "id": "C02",
+      "sheet": "S01"
+    },
+    {
+      "page": 19,
+      "id": "P08",
+      "sheet": "S01"
+    },
+    {
+      "page": 20,
+      "id": "C03",
+      "sheet": "S01"
+    },
+    {
+      "page": 21,
+      "id": "P09",
+      "sheet": "S01"
+    },
+    {
+      "page": 22,
+      "id": "C04",
+      "sheet": "S01"
+    },
+    {
+      "page": 23,
+      "id": "P10",
+      "sheet": "S01"
+    },
+    {
+      "page": 24,
+      "id": "K02",
+      "sheet": "S01"
+    }
+  ]
+}

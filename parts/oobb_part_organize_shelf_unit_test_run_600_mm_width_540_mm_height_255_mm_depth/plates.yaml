@@ -1,0 +1,318 @@
+project: oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 4
+files:
+- file: working.3mf
+  sha256: 63d4fbd4397bd0bf8ef1d24948c675a365cc2b518e38a56fe0c520aaddf04027
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+    name: Teal brackets 1
+    source_stls:
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/clamp_corner_l.stl
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/clamp_corner_l_mirror.stl
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/clamp_cross.stl
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/clamp_tee_t.stl
+    source_sha256:
+    - e722e96339cc6d13c1be97cd8e697371772dcaee3697f96b633dbcf4a69d70f5
+    - 6b54f38a206a434339e363a8382dd42baa553091c9019c55f66c59b23babcdf8
+    - e5fe72bbd43a8952a04439b74dbff04e64655d7314ff5b61c32bf5bde710ea67
+    - feaa8f45d792364ab25a82b1b00dd5a36126be73d63bfac1257d2bb650e520ad
+    objects:
+    - name: 05 cross
+      filament: 2
+    - name: 09 cross
+      filament: 2
+    - name: 01 corner l
+      filament: 2
+    - name: 02 tee t
+      filament: 2
+    - name: 03 corner l mirror
+      filament: 2
+    - name: 04 tee t
+      filament: 2
+    - name: 06 tee t
+      filament: 2
+    - name: 07 tee t
+      filament: 2
+    - name: 08 tee t
+      filament: 2
+    printed_pieces: 9
+    notes: Teal brackets 1
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+    name: Teal brackets 2
+    source_stls:
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/clamp_corner_l.stl
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/clamp_corner_l_mirror.stl
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/clamp_tee_t.stl
+    source_sha256:
+    - e722e96339cc6d13c1be97cd8e697371772dcaee3697f96b633dbcf4a69d70f5
+    - 6b54f38a206a434339e363a8382dd42baa553091c9019c55f66c59b23babcdf8
+    - feaa8f45d792364ab25a82b1b00dd5a36126be73d63bfac1257d2bb650e520ad
+    objects:
+    - name: 10 tee t
+      filament: 2
+    - name: 11 tee t
+      filament: 2
+    - name: 12 corner l mirror
+      filament: 2
+    - name: 13 tee t
+      filament: 2
+    - name: 14 corner l
+      filament: 2
+    printed_pieces: 5
+    notes: Teal brackets 2
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+    name: Yellow seats and caps 1
+    source_stls:
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/cap.stl
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/edge_seat.stl
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/front_seat.stl
+    source_sha256:
+    - 002bf0253b736c60e049ef5ff2725d7756832fc8b43c9f2fc978d228562be089
+    - 958a0dca9ac0c60ff5c1a0d47a904a7a0bc2a74353452bdb91ad4a47d864869b
+    - ec8d2c318c6a79c0ce12e3e6ba37105e0efff615075ee35cd8ac8a88afb84126
+    objects:
+    - name: cap 01
+      filament: 3
+    - name: cap 02
+      filament: 3
+    - name: cap 03
+      filament: 3
+    - name: cap 04
+      filament: 3
+    - name: cap 05
+      filament: 3
+    - name: cap 06
+      filament: 3
+    - name: cap 07
+      filament: 3
+    - name: cap 08
+      filament: 3
+    - name: cap 09
+      filament: 3
+    - name: cap 10
+      filament: 3
+    - name: cap 11
+      filament: 3
+    - name: cap 12
+      filament: 3
+    - name: cap 13
+      filament: 3
+    - name: cap 14
+      filament: 3
+    - name: cap 15
+      filament: 3
+    - name: cap 16
+      filament: 3
+    - name: cap 17
+      filament: 3
+    - name: cap 18
+      filament: 3
+    - name: cap 19
+      filament: 3
+    - name: cap 20
+      filament: 3
+    - name: cap 21
+      filament: 3
+    - name: cap 22
+      filament: 3
+    - name: cap 23
+      filament: 3
+    - name: cap 24
+      filament: 3
+    - name: cap 25
+      filament: 3
+    - name: cap 26
+      filament: 3
+    - name: cap 27
+      filament: 3
+    - name: cap 28
+      filament: 3
+    - name: cap 29
+      filament: 3
+    - name: cap 30
+      filament: 3
+    - name: cap 31
+      filament: 3
+    - name: cap 32
+      filament: 3
+    - name: cap 33
+      filament: 3
+    - name: cap 34
+      filament: 3
+    - name: cap 35
+      filament: 3
+    - name: cap 36
+      filament: 3
+    - name: cap 37
+      filament: 3
+    - name: cap 38
+      filament: 3
+    - name: cap 39
+      filament: 3
+    - name: cap 40
+      filament: 3
+    - name: front seat 01
+      filament: 3
+    - name: front seat 02
+      filament: 3
+    - name: front seat 03
+      filament: 3
+    - name: front seat 04
+      filament: 3
+    - name: front seat 05
+      filament: 3
+    - name: front seat 06
+      filament: 3
+    - name: front seat 07
+      filament: 3
+    - name: front seat 08
+      filament: 3
+    - name: front seat 09
+      filament: 3
+    - name: front seat 10
+      filament: 3
+    - name: front seat 11
+      filament: 3
+    - name: front seat 12
+      filament: 3
+    - name: front seat 13
+      filament: 3
+    - name: front seat 14
+      filament: 3
+    - name: front seat 15
+      filament: 3
+    - name: front seat 16
+      filament: 3
+    - name: front seat 17
+      filament: 3
+    - name: front seat 18
+      filament: 3
+    - name: front seat 19
+      filament: 3
+    - name: front seat 20
+      filament: 3
+    - name: front seat 21
+      filament: 3
+    - name: front seat 22
+      filament: 3
+    - name: front seat 23
+      filament: 3
+    - name: front seat 24
+      filament: 3
+    - name: front seat 25
+      filament: 3
+    - name: front seat 26
+      filament: 3
+    - name: front seat 27
+      filament: 3
+    - name: front seat 28
+      filament: 3
+    - name: edge seat 01
+      filament: 3
+    - name: edge seat 02
+      filament: 3
+    - name: edge seat 03
+      filament: 3
+    - name: edge seat 04
+      filament: 3
+    - name: edge seat 05
+      filament: 3
+    - name: edge seat 06
+      filament: 3
+    - name: edge seat 07
+      filament: 3
+    - name: edge seat 08
+      filament: 3
+    - name: edge seat 09
+      filament: 3
+    - name: edge seat 10
+      filament: 3
+    - name: edge seat 11
+      filament: 3
+    - name: edge seat 12
+      filament: 3
+    printed_pieces: 80
+    notes: Yellow seats and caps 1
+  - plate: 4
+    catalogue_plate: 4
+    part_id: oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+    name: Black marking guide 1
+    source_stls:
+    - parts/oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth/marking_guide.stl
+    source_sha256:
+    - d6820b4fa0076209e84efb753511f591dbadfa13ef2033a2c5ebebd30398e4ce
+    objects:
+    - name: 30 and 45 mm guide
+      filament: 1
+    printed_pieces: 1
+    notes: Black marking guide 1
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  - slot: 3
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#FEC600'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+slice_validation:
+- file: working.3mf
+  sha256: 63d4fbd4397bd0bf8ef1d24948c675a365cc2b518e38a56fe0c520aaddf04027
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 9
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 3946125
+    warnings: ''
+  - plate: 2
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 2029636
+    warnings: ''
+  - plate: 3
+    objects: 80
+    filament_changes: 0
+    filament_slots:
+    - 3
+    gcode_bytes: 5846992
+    warnings: ''
+  - plate: 4
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 733011
+    warnings: ''

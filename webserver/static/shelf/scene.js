@@ -70,8 +70,22 @@ export function init(plan) {
   extents = new T.Box3(vec(0,0,-d),vec(w,h,0))
   size = Math.max(w,h,d)
   for(const p of plan.panels) panel(p)
+  const clipGeometry=new Map()
   if(plan.plywood)for(const node of plan.brackets){
     const p=plan.shapes[node.variant||node.kind]
+    if(p.geometry){
+      if(!clipGeometry.has(p)){
+        const decode=raw=>Uint8Array.from(atob(raw),v=>v.charCodeAt(0)).buffer
+        const g=new T.BufferGeometry()
+        g.setAttribute("position",new T.BufferAttribute(new Float32Array(decode(p.geometry.vertices)),3))
+        g.setIndex(new T.BufferAttribute(new Uint16Array(decode(p.geometry.faces)),1))
+        const flat=g.toNonIndexed()
+        flat.computeVertexNormals()
+        clipGeometry.set(p,flat)
+      }
+      mesh(model,clipGeometry.get(p),"#00b1b7",vec(node.x,node.y,0)).rotation.z=node.rotation*Math.PI/180
+      continue
+    }
     const s=new T.Shape(p.outline.map(([x,y])=>new T.Vector2(x,y)))
     for(const c of p.circles){
       const path=new T.Path()
@@ -100,9 +114,10 @@ export function init(plan) {
           else g.translate(0,lo,0)
           mesh(m,g,"#00b1b7",vec(0,0,0))
           if(node.kind==="corner_l"){
-            const tail=new T.BoxGeometry(h.wall_mm,end-hi,a.depth)
+            const extent=Math.max(...a.outline.map(q=>q[side]))
+            const tail=new T.BoxGeometry(h.wall_mm,extent-hi,a.depth)
             if(side===0)tail.rotateZ(Math.PI/2)
-            mesh(m,tail,"#00b1b7",side===0?vec((end+hi)/2,h.offset_mm,-a.depth/2):vec(h.offset_mm,(end+hi)/2,-a.depth/2))
+            mesh(m,tail,"#00b1b7",side===0?vec((extent+hi)/2,h.offset_mm,-a.depth/2):vec(h.offset_mm,(extent+hi)/2,-a.depth/2))
           }
           continue
         }

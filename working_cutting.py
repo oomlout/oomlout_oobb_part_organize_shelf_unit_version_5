@@ -291,19 +291,19 @@ def validate(plan,boards):
         raise ValueError("The cut list does not match the plywood inventory.")
 
 
-def write_lists(plan,folder,labels_path=None):
+def write_lists(plan,folder,labels_path=None,prefix=""):
     import working_labels
     folder.mkdir(parents=True,exist_ok=True)
     working_labels.main(plan=plan,path=labels_path or folder/"labels.pdf")
-    with (folder/"pieces.csv").open("w",newline="",encoding="utf-8") as handle:
+    with (folder/(prefix+"pieces.csv")).open("w",newline="",encoding="utf-8") as handle:
         out=csv.writer(handle)
         out.writerow(["label","unit","panel","stock_mm","sheet","blank","sheet_x_mm","sheet_y_mm",
                       "width_mm","height_mm","oomp_id"])
         for p in plan["finished"]:
             out.writerow([p["id"],p["unit"],p["code"],p["stock"],p["sheet"],p["blank"],
-                          p["x"],p["y"],p["w"],p["h"],p["part_id"]])
+                          p["x"],p["y"],p["w"],p["h"],p["part_id"].split("/")[0]])
     for stage,filename in (("B&Q","store.csv"),("CNC","cnc.csv")):
-        with (folder/filename).open("w",newline="",encoding="utf-8") as handle:
+        with (folder/(prefix+filename)).open("w",newline="",encoding="utf-8") as handle:
             out=csv.writer(handle)
             out.writerow(["step","stage","stock_mm","source","source_w_mm","source_h_mm","datum",
                           "keep_mm","kerf_mm","a","a_w_mm","a_h_mm","b","b_w_mm","b_h_mm",
@@ -328,8 +328,8 @@ def write_lists(plan,folder,labels_path=None):
             a,b=p["w"],p["h"]
             part=dict(length=a,depth=b,outline=[[0,0],[a,0],[a,b],[0,b]],holes=[],circles=[])
             ddict_positions.append(dict(x=round(p["x"]-blank["x"],6),y=round(p["y"]-blank["y"],6),panel=part))
-        publish(folder=folder,positions=ddict_positions,name=blank["id"])
-    (folder/"plan.json").write_text(json.dumps(plan,indent=2)+"\n",encoding="utf-8")
+        publish(folder=folder,positions=ddict_positions,name=prefix+blank["id"])
+    (folder/(prefix+"plan.json")).write_text(json.dumps(plan,indent=2)+"\n",encoding="utf-8")
 
 
 def main(**kwargs):
@@ -349,9 +349,9 @@ def main(**kwargs):
         unit=build["plan"]["unit"]["id"]
         folder=root/"parts"/build["plywood"]["folder"]
         group=[]
-        for pid in build["plywood"]["panels"]:
-            record=yaml.safe_load((root/"parts"/pid/"working.yaml").read_text(encoding="utf-8"))
-            part=dict(record["board"],unit=unit,id=pid)
+        record=yaml.safe_load((folder/"working.yaml").read_text(encoding="utf-8"))
+        for panel in record["plywood"]["panels"]:
+            part=dict(panel,unit=unit,id=build["id"]+"/"+panel["id"])
             group.append(part)
         try:
             individual=sequence(boards=group,settings=settings)
@@ -359,8 +359,11 @@ def main(**kwargs):
             build["plywood"]["stock_error"]=str(error)
             excluded.append(unit)
             continue
-        write_lists(individual,folder/"cutting")
-        images[unit]=folder/"image.png"
+        from working_cutting_pdf import book
+        images[unit]=folder/(build["plywood"]["prefix"]+"image.png")
+        individual["excluded"]=[]
+        book(plan=individual,images={unit:images[unit]},path=folder/"cutting.pdf")
+        write_lists(individual,folder,prefix="cutting_")
         for part in group:
             ddict_boards.append(part)
     if not ddict_boards:

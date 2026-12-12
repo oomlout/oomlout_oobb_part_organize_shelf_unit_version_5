@@ -1,5 +1,6 @@
 """Landscape OOBB cutting book. All diagrams use the checked split tree."""
 from reportlab.lib.colors import HexColor
+from reportlab.lib.utils import ImageReader
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
@@ -69,7 +70,8 @@ def foot(c):
 
 
 def picture(c,path,x,y,size):
-    c.drawImage(str(path),x,y,width=size,height=size,preserveAspectRatio=True,mask="auto")
+    # Hash the image content so the PDF is reproducible across build folders.
+    c.drawImage(ImageReader(str(path)),x,y,width=size,height=size,preserveAspectRatio=True,mask="auto")
 
 
 def cover(c,plan,images):
@@ -84,9 +86,16 @@ def cover(c,plan,images):
     stock=", ".join(f"{x:g} mm" for x in sorted({s["stock"] for s in plan["sheets"]}))
     label(c,34,270,stock+" plywood",13,limit=305)
     frames=list(images.values())
-    picture(c,frames[0],368,87,430)
-    if len(frames)>1:
-        picture(c,frames[1],326,54,166)
+    if len(frames)<=2:
+        picture(c,frames[0],368,87,430)
+        if len(frames)==2:
+            picture(c,frames[1],326,54,166)
+    else:
+        # Keep a large hero and show the other builds alongside it.
+        picture(c,frames[0],322,155,303)
+        side=min(153,435/len(frames[1:]))
+        for index,frame in enumerate(frames[1:]):
+            picture(c,frame,641,292+(len(frames)/2-1-index)*side-side/2,side-5)
     rule(c,34,207,295)
     for i,(n,s) in enumerate(((len(plan["sheets"]),"Stock sheets"),(len(plan["finished"]),"Finished panels"),
                               (store,"B&Q cuts"),(len(plan["steps"])-store,"CNC divisions"))):
@@ -216,14 +225,19 @@ def panel(c,s,i,queue,remaining):
     c.restoreState()
 
 
-def summary(c,plan,images,number):
+def summary(c,plan,images,number,start):
     title(c,f"{number}    Check the finished set","Match the P codes to the inventory. Keep each shelf unit together.")
-    for i,(name,path) in enumerate(list(images.items())[:2]):
-        x=32+i*396
-        picture(c,path,x+16,119,340)
-        label(c,x+182,92,name.replace("_"," ").title(),17,"bold","centre",limit=360)
+    entries=list(images.items())[start:start+3]
+    span=(W-64)/len(entries)
+    size=min(340,span-16)
+    for i,(name,path) in enumerate(entries):
+        x=32+(i+.5)*span
+        bottom=292-size/2
+        picture(c,path,x-size/2,bottom,size)
+        caption=name.replace("_"," ").title()
+        label(c,x,bottom-29,caption,15,"bold","centre",limit=span-10)
         count=sum(p["unit"]==name for p in plan["finished"])
-        label(c,x+182,66,f"{count} finished panels",12,"text","centre")
+        label(c,x,bottom-54,f"{count} finished panels",12,"text","centre")
     foot(c)
 
 
@@ -287,6 +301,9 @@ def book(**kwargs):
         if record["kind"] not in ("spacer","back"):
             ddict_pages.append(record)
     pages=ddict_pages
+    last=pages[-1]
+    for start in range(3,len(images),3):
+        pages.append(dict(kind="summary",number=last["number"],start=start))
     extra=0
     for start in range(20,len(plan["finished"]),20):
         pages.insert(3+extra,dict(kind="parts",start=start))
@@ -323,7 +340,7 @@ def book(**kwargs):
                         remaining-=1
                 panel(c,s,i,sorted(queue,key=queue.get),remaining)
         elif role=="summary":
-            summary(c,plan,images,page["number"])
+            summary(c,plan,images,page["number"],page.get("start",0))
         elif role=="stock":
             stock_page(c,plan,page["index"])
         elif role=="spacer":

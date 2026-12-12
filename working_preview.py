@@ -19,12 +19,16 @@ def render(**kwargs):
     for part in panels:
         if "triangles" in part:
             triangles=part["triangles"]@transform.T
-            for face in triangles:
-                normal=np.cross(face[1]-face[0],face[2]-face[0])
-                normal/=max(np.linalg.norm(normal),1e-12)
-                light=abs(normal@np.array([.17,.86,-.5]))
-                rgb=np.clip(np.array(bytes_to_rgb(TEAL))*(.48+.6*light)+16,0,255)
-                surfaces.append(([face],tuple(rgb.astype(int))))
+            normals=np.cross(triangles[:,1]-triangles[:,0],triangles[:,2]-triangles[:,0])
+            if part.get("closed"):
+                visible=normals[:,2]>0
+                triangles,normals=triangles[visible],normals[visible]
+            normals/=np.maximum(np.linalg.norm(normals,axis=1,keepdims=True),1e-12)
+            light=np.abs(normals@np.array([.17,.86,-.5]))
+            base=np.array(bytes_to_rgb(part.get("colour",TEAL)))
+            colours=np.clip(base*(.48+.6*light[:,None])+16,0,255).astype(int)
+            for face,rgb in zip(triangles,colours):
+                surfaces.append(([face],tuple(rgb)))
             continue
         shape = profile(part)
         x, y = part["origin"]
@@ -35,7 +39,7 @@ def render(**kwargs):
                 return np.column_stack((x+u, y+v, np.full_like(u,part.get("rear_mm",0)-t)))
             dw = np.full_like(u, t)
             return np.column_stack((x+(u if flat else dw), y+(dw if flat else u), v))
-        base = np.array(bytes_to_rgb(BLACK if part.get("dark", part["role"] == "divider") else TEAL))
+        base = np.array(bytes_to_rgb(part.get("colour", BLACK if part.get("dark", part["role"] == "divider") else TEAL)))
         if part.get("plywood"):
             base = np.array(bytes_to_rgb("#DBB581"))
         def shade(scale, white):
@@ -55,13 +59,18 @@ def render(**kwargs):
         surfaces.append((front, shade(1.04, 22) if flat or part["role"]=="bracket" else shade(.68, 5)))
     vertices = np.vstack([p for faces, _ in surfaces for p in faces])[:, :2]
     centre = (vertices.max(axis=0)+vertices.min(axis=0))/2
-    scale = 1.74*size/max(np.ptp(vertices, axis=0))
+    scale = 1.74*size/kwargs.get("view_span", max(np.ptp(vertices, axis=0)))
     pixels = np.zeros((2*size, 2*size, 3), dtype=np.uint8)
     depths = np.full(pixels.shape[:2], -np.inf, dtype=np.float32)
     # Cross-lapped parts cannot be depth-sorted as whole panels. Interpolate
     # camera depth per pixel on each planar face instead.
     for faces, colour in surfaces:
         face = faces[0]
+        if len(face)==3:
+            # A subpixel triangle on a distant clip cannot cover a pixel centre.
+            low,high=face[:,:2].min(axis=0),face[:,:2].max(axis=0)
+            if np.any(np.ceil((low-centre)*scale-.5)>np.floor((high-centre)*scale-.5)):
+                continue
         normal = np.cross(face[1]-face[0], face[2]-face[0])
         if abs(normal[2]) < 1e-9:
             continue
@@ -101,11 +110,11 @@ def main(**kwargs):
     for build in builds:
         panels = build["panels"]
         image = render(panels=panels)
-        image.save(build["folder"] / "image.png")
-        image.resize((400, 400), Image.Resampling.LANCZOS).save(build["folder"] / "image_400.png")
+        image.save(build["folder"] / (build["prefix"]+"image.png"))
+        image.resize((400, 400), Image.Resampling.LANCZOS).save(build["folder"] / (build["prefix"]+"image_400.png"))
         for part in panels:
             local = dict(part, role="shelf", dark=part["role"] == "divider", origin=[0, 0])
-            render(panels=[local], size=500, camera=(12, 64)).save(root/"parts"/part["id"]/"image.png")
+            render(panels=[local], size=500, camera=(12, 64)).save(build["folder"]/(part["id"]+".png"))
 
 
 if __name__ == "__main__":

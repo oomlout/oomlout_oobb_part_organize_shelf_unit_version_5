@@ -1,0 +1,10 @@
+label,unit,panel,stock_mm,sheet,blank,sheet_x_mm,sheet_y_mm,width_mm,height_mm,oomp_id
+P01,desktop,bottom,12,S01,B01,0,0,360,120,oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth
+P02,desktop,top,12,S01,B01,363,0,360,120,oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth
+P03,desktop,upright_01,12,S01,B01,726,0,156,120,oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth
+P04,desktop,upright_02,12,S01,B01,885,0,156,120,oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth
+P05,desktop,upright_03,12,S01,B01,1044,0,156,120,oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth
+P06,desktop,upright_04,12,S01,B01,1203,0,156,120,oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth
+P07,desktop,shelf_01_02,12,S01,B01,1362,0,108,120,oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth
+P08,desktop,shelf_01_01,12,S01,B01,1473,0,102.0,120,oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth
+P09,desktop,shelf_01_03,12,S01,B01,1578.0,0,102.0,120,oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth

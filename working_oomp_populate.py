@@ -71,57 +71,63 @@ def read_units(**kwargs):
     return ddict_units
 
 
-def declare(**kwargs):
-    plan = kwargs["plan"]
-    panel = kwargs.get("panel")
-    plywood = plan.get("plywood", False)
-    unit = plan["unit"]
-    role = panel["role"] if panel else "assembly"
-    segments = ["oobb", "part", "organize", "shelf", "unit", unit["id"]]
-    for axis in ("width", "height", "depth"):
-        value = f'{unit[axis+"_mm"]:g}'.replace(".", "d")
+def unit_segments(unit):
+    import re
+    label=re.sub("[^a-z0-9]+","_",unit["name"].strip().lower()).strip("_") or unit["id"]
+    segments=["oobb","part","organize","shelf","unit",label]
+    for axis in ("width","height","depth"):
+        value=f'{unit[axis+"_mm"]:.4f}'.rstrip("0").rstrip(".").replace(".","d")
         segments.append(f"{value}_mm_{axis}")
-    stock = unit["plywood_thickness_mm"] if plywood else unit["thickness_mm"]
-    segments.append(f'{stock:g}_mm_stock'.replace(".", "d"))
-    segments.append("plywood" if plywood else "m6" if unit["m6_t_slots"] else "glue")
-    if plywood and unit["long_clamps"] and not panel:
-        segments.append("30_mm_grip")
-    if unit["open_m6_holes"] and not plywood:
-        segments.append("open_holes")
-    segments.append(panel["code"] if panel else role)
-    part = {f"taxonomy_{i}": value for i, value in enumerate(segments, 1)}
-    part["id"] = build_oomp_id(part)
-    part["oobb_type"] = f"shelf_unit_{role}"
-    part["oobb_details"] = dict(oobb_type=part["oobb_type"], run_scad=False,
-                                run_solidcraft=False, run_dxf=True, pitch_mm=plan["pitch_mm"],
-                                unit_oobb=plan["oobb"])
-    if panel:
-        part["board" if plywood else "panel"] = panel
-    else:
-        part["plywood" if plywood else "assembly"] = {k: v for k, v in plan.items() if k not in ("panels","shapes")}
-        mode = "plywood" if plywood else "laser cut"
-        part["presentation_title"] = f'{unit["name"]} · {stock:g} mm {mode}'
-        part["presentation_description"] = (
-            f'{len(plan["panels"])} rectangular boards joined by {len(plan["brackets"])} printed front plates.'
-            if plywood else f'{len(plan["panels"])} profiled panels with full-width top and bottom caps.')
+    return segments
+
+
+def package(**kwargs):
+    plan=kwargs["plan"]
+    mode=kwargs.get("mode","laser")
+    result={k:v for k,v in plan.items() if k not in ("panels","shapes")}
+    ddict_panels=[]
+    for panel in plan["panels"]:
+        ddict_panels.append(dict(panel,id=mode+"_"+panel["code"]))
+    result["panels"]=ddict_panels
+    return result
+
+
+def declare(**kwargs):
+    plan=kwargs["plan"]
+    unit=plan["unit"]
+    segments=unit_segments(unit)
+    if kwargs.get("duplicate_name",False):
+        segments[5]=unit["id"]
+    part={f"taxonomy_{i}":value for i,value in enumerate(segments,1)}
+    part["id"]=build_oomp_id(part)
+    part["oobb_type"]="shelf_unit"
+    part["oobb_details"]=dict(oobb_type="shelf_unit",run_scad=False,run_solidcraft=False,
+                              run_dxf=True,pitch_mm=plan["pitch_mm"],unit_oobb=plan["oobb"])
+    part["presentation_title"]=unit["name"]
+    part["assembly"]=package(plan=plan)
     return part
 
 
 def declare_brackets(**kwargs):
-    from working_brackets import TYPES, LONG_TYPES, bracket
-    from working_layout import number
+    from working_brackets import TYPES, LONG_TYPES, bracket, EDGE_RADIUS
+    from working_layout import number, GUIDE_DEPTH
     sizes = kwargs.get("sizes", [9,12,15,18])
+    fillet=kwargs.get("edge_radius_mm",EDGE_RADIUS)
     ddict_brackets = []
     for t in sorted(set(number(v, "Bracket stock", 9, 18) for v in sizes)):
-        for reach,kind in [(15,k) for k in TYPES]+[(30,k) for k in LONG_TYPES]:
+        for long,kind in [(False,k) for k in TYPES]+[(True,k) for k in LONG_TYPES]:
+            shape=bracket(kind=kind,plywood_thickness_mm=t,long_clamps=long,edge_radius_mm=fillet)
+            depth=GUIDE_DEPTH+shape["thickness"]
             segments = ["oobb", "part", "organize", "shelf", "bracket", kind,
-                        f"{t:g}_mm_stock".replace(".", "d"), "m6", f"{reach+4}_mm_depth"]
+                        f"{t:g}_mm_stock".replace(".", "d"), "m6", f"{depth}_mm_depth"]
+            if long:
+                segments.insert(-1, f'long_{shape["outer_offset_mm"]}_mm_offset')
             part = {f"taxonomy_{i}": value for i, value in enumerate(segments, 1)}
             part["id"] = build_oomp_id(part)
             part["oobb_type"] = "shelf_bracket"
             part["oobb_details"] = dict(oobb_type="shelf_bracket",run_scad=False,run_solidcraft=False,
-                                        run_brackets=True,plywood_thickness_mm=t,kind=kind,guide_depth_mm=reach)
-            part["bracket"] = bracket(kind=kind,plywood_thickness_mm=t,guide_depth_mm=reach)
+                                        run_brackets=True,plywood_thickness_mm=t,kind=kind,guide_depth_mm=GUIDE_DEPTH,long_clamps=long,edge_radius_mm=fillet)
+            part["bracket"] = shape
             ddict_brackets.append(part)
     return ddict_brackets
 
@@ -131,50 +137,64 @@ def populate(**kwargs):
     from working_layout import laser_only
     import working_plywood
     root = Path(kwargs.get("root", "."))
+    from collections import Counter
     units = read_units(root=root)
     seen = set()
     ddict_parts = []
     stock = root/"config/brackets/stock.yaml"
-    sizes = yaml.safe_load(stock.read_text(encoding="utf-8-sig"))["thicknesses_mm"] if stock.exists() else []
+    from working_brackets import EDGE_RADIUS
+    config=yaml.safe_load(stock.read_text(encoding="utf-8-sig")) if stock.exists() else {}
+    sizes=config.get("thicknesses_mm",[])
+    fillet=config.get("edge_radius_mm",EDGE_RADIUS)
     sizes.extend(u.get("plywood_thickness_mm",12) for u in units if not laser_only(u))
+    import working_guide
+    guide_ids={}
     bracket_ids = {}
-    for record in declare_brackets(sizes=sizes):
+    for record in declare_brackets(sizes=sizes,edge_radius_mm=fillet):
         b = record["bracket"]
-        bracket_ids[b["stock_mm"],b["kind"],b["guide_depth_mm"]] = record["id"]
+        bracket_ids[b["stock_mm"],b["kind"],b["long_clamps"]] = record["id"]
         ddict_parts.append(record)
+        t=b["stock_mm"]
+        if t not in guide_ids:
+            segments=["oobb","part","organize","shelf","marking_guide",f"{t:g}_mm_stock".replace(".","d"),"30_mm_45_mm_marks"]
+            guide={f"taxonomy_{i}":v for i,v in enumerate(segments,1)}
+            guide["id"]=build_oomp_id(guide)
+            guide["oobb_type"]="shelf_marking_guide"
+            guide["oobb_details"]=dict(oobb_type="shelf_marking_guide",run_scad=False,run_solidcraft=False)
+            guide["guide"]=working_guide.specification(stock_mm=t)
+            guide_ids[t]=guide["id"]
+            ddict_parts.append(guide)
+    ddict_plans=[]
     for unit in units:
-        plan = design(unit=unit)
+        ddict_plans.append(design(unit=unit))
+    counts=Counter(tuple(unit_segments(plan["unit"])) for plan in ddict_plans)
+    for plan in ddict_plans:
+        unit=plan["unit"]
         if unit["id"] in seen:
             raise ValueError("Give each unit a different ID.")
         seen.add(unit["id"])
-        assembly = declare(plan=plan)
-        assembly["panel_ids"] = []
+        assembly=declare(plan=plan,duplicate_name=counts[tuple(unit_segments(unit))]>1)
         ddict_parts.append(assembly)
-        for panel in plan["panels"]:
-            part = declare(plan=plan, panel=panel)
-            part["assembly_id"] = assembly["id"]
-            assembly["panel_ids"].append(part["id"])
-            ddict_parts.append(part)
         if laser_only(plan["unit"]):
             continue
         try:
-            ply = working_plywood.design(unit=unit)
+            ply = working_plywood.design(unit=unit,edge_radius_mm=fillet)
         except ValueError as error:
             if plan["unit"]["plywood_only"]:
                 raise
             assembly["plywood_error"] = str(error)
             continue
         for node in ply["brackets"]:
-            node["id"] = bracket_ids[ply["unit"]["plywood_thickness_mm"],node["variant"],node["grip_mm"]]
-        kit = declare(plan=ply)
-        kit["panel_ids"] = []
-        assembly["plywood_id"] = kit["id"]
-        ddict_parts.append(kit)
-        for board in ply["panels"]:
-            part = declare(plan=ply,panel=board)
-            part["assembly_id"] = kit["id"]
-            kit["panel_ids"].append(part["id"])
-            ddict_parts.append(part)
+            node["id"] = bracket_ids[ply["unit"]["plywood_thickness_mm"],node["variant"],node["long_clamps"]]
+        from working_brackets import front_screws
+        front=sum(len(front_screws(ply["shapes"][n["variant"]])) for n in ply["brackets"])
+        edge=sum(bool(n["edge_entry"]) for n in ply["brackets"])
+        ply["guide_id"]=guide_ids[ply["unit"]["plywood_thickness_mm"]]
+        ply["guide"]=working_guide.specification(stock_mm=ply["unit"]["plywood_thickness_mm"])
+        ply["print_counts"]=dict(front_seat=front,edge_seat=edge,cap=front+edge,marking_guide=1)
+        assembly["plywood"]=package(plan=ply,mode="plywood")
+    if len({p["id"] for p in ddict_parts})!=len(ddict_parts):
+        raise ValueError("Choose distinct shelf names for units with identical dimensions.")
     write_extras(ddict_parts, root=root)
     ids = [part["id"] for part in ddict_parts]
     (root / "parts_source/shelf_ids.yaml").write_text(yaml.safe_dump(ids), encoding="utf-8")

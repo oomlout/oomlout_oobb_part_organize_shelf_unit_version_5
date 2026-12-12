@@ -1,0 +1,747 @@
+{
+  "settings": [
+    2440,
+    1220,
+    3
+  ],
+  "source": "https://www.diy.com/services/timber-cutting",
+  "limits": {
+    "min_length": 500,
+    "min_height": 230,
+    "max_length": 3300,
+    "max_height": 2160,
+    "max_thickness": 80
+  },
+  "sheets": [
+    {
+      "id": "S01",
+      "kind": "R",
+      "w": 2440.0,
+      "h": 1220,
+      "x": 0,
+      "y": 0,
+      "stock": 12,
+      "panel_area_percent": 6.68
+    }
+  ],
+  "blanks": [
+    {
+      "id": "B01",
+      "x": 0,
+      "y": 0,
+      "w": 1680.0,
+      "h": 1220,
+      "sheet": "S01",
+      "stock": 12
+    }
+  ],
+  "steps": [
+    {
+      "source": {
+        "id": "S01",
+        "kind": "R",
+        "w": 2440.0,
+        "h": 1220,
+        "x": 0,
+        "y": 0
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 1680.0,
+      "first": {
+        "id": "B01",
+        "kind": "C",
+        "w": 1680.0,
+        "h": 1220,
+        "x": 0,
+        "y": 0,
+        "next_step": 2
+      },
+      "second": {
+        "id": "K02",
+        "kind": "K",
+        "w": 757.0,
+        "h": 1220,
+        "x": 1683.0,
+        "y": 0
+      },
+      "span_mm": 1220,
+      "pass": 1,
+      "number": 1
+    },
+    {
+      "source": {
+        "id": "B01",
+        "kind": "C",
+        "w": 1680.0,
+        "h": 1220,
+        "x": 0,
+        "y": 0,
+        "next_step": 2
+      },
+      "axis": "y",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 120,
+      "first": {
+        "id": "C01",
+        "kind": "C",
+        "w": 1680.0,
+        "h": 120,
+        "x": 0,
+        "y": 0,
+        "next_step": 3
+      },
+      "second": {
+        "id": "K01",
+        "kind": "K",
+        "w": 1680.0,
+        "h": 1097,
+        "x": 0,
+        "y": 123
+      },
+      "span_mm": 1680.0,
+      "pass": 1,
+      "number": 2
+    },
+    {
+      "source": {
+        "id": "C01",
+        "kind": "C",
+        "w": 1680.0,
+        "h": 120,
+        "x": 0,
+        "y": 0,
+        "next_step": 3
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 360,
+      "first": {
+        "id": "P01",
+        "kind": "P",
+        "w": 360,
+        "h": 120,
+        "x": 0,
+        "y": 0,
+        "code": "bottom",
+        "unit": "desktop",
+        "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_bottom",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "C02",
+        "kind": "C",
+        "w": 1317.0,
+        "h": 120,
+        "x": 363,
+        "y": 0,
+        "next_step": 4
+      },
+      "span_mm": 120,
+      "pass": 2,
+      "number": 3
+    },
+    {
+      "source": {
+        "id": "C02",
+        "kind": "C",
+        "w": 1317.0,
+        "h": 120,
+        "x": 363,
+        "y": 0,
+        "next_step": 4
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 360,
+      "first": {
+        "id": "P02",
+        "kind": "P",
+        "w": 360,
+        "h": 120,
+        "x": 363,
+        "y": 0,
+        "code": "top",
+        "unit": "desktop",
+        "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_top",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "C03",
+        "kind": "C",
+        "w": 954.0,
+        "h": 120,
+        "x": 726,
+        "y": 0,
+        "next_step": 5
+      },
+      "span_mm": 120,
+      "pass": 2,
+      "number": 4
+    },
+    {
+      "source": {
+        "id": "C03",
+        "kind": "C",
+        "w": 954.0,
+        "h": 120,
+        "x": 726,
+        "y": 0,
+        "next_step": 5
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 156,
+      "first": {
+        "id": "P03",
+        "kind": "P",
+        "w": 156,
+        "h": 120,
+        "x": 726,
+        "y": 0,
+        "code": "upright_01",
+        "unit": "desktop",
+        "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_upright_01",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "C04",
+        "kind": "C",
+        "w": 795.0,
+        "h": 120,
+        "x": 885,
+        "y": 0,
+        "next_step": 6
+      },
+      "span_mm": 120,
+      "pass": 2,
+      "number": 5
+    },
+    {
+      "source": {
+        "id": "C04",
+        "kind": "C",
+        "w": 795.0,
+        "h": 120,
+        "x": 885,
+        "y": 0,
+        "next_step": 6
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 156,
+      "first": {
+        "id": "P04",
+        "kind": "P",
+        "w": 156,
+        "h": 120,
+        "x": 885,
+        "y": 0,
+        "code": "upright_02",
+        "unit": "desktop",
+        "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_upright_02",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "C05",
+        "kind": "C",
+        "w": 636.0,
+        "h": 120,
+        "x": 1044,
+        "y": 0,
+        "next_step": 7
+      },
+      "span_mm": 120,
+      "pass": 2,
+      "number": 6
+    },
+    {
+      "source": {
+        "id": "C05",
+        "kind": "C",
+        "w": 636.0,
+        "h": 120,
+        "x": 1044,
+        "y": 0,
+        "next_step": 7
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 156,
+      "first": {
+        "id": "P05",
+        "kind": "P",
+        "w": 156,
+        "h": 120,
+        "x": 1044,
+        "y": 0,
+        "code": "upright_03",
+        "unit": "desktop",
+        "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_upright_03",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "C06",
+        "kind": "C",
+        "w": 477.0,
+        "h": 120,
+        "x": 1203,
+        "y": 0,
+        "next_step": 8
+      },
+      "span_mm": 120,
+      "pass": 2,
+      "number": 7
+    },
+    {
+      "source": {
+        "id": "C06",
+        "kind": "C",
+        "w": 477.0,
+        "h": 120,
+        "x": 1203,
+        "y": 0,
+        "next_step": 8
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 156,
+      "first": {
+        "id": "P06",
+        "kind": "P",
+        "w": 156,
+        "h": 120,
+        "x": 1203,
+        "y": 0,
+        "code": "upright_04",
+        "unit": "desktop",
+        "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_upright_04",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "C07",
+        "kind": "C",
+        "w": 318.0,
+        "h": 120,
+        "x": 1362,
+        "y": 0,
+        "next_step": 9
+      },
+      "span_mm": 120,
+      "pass": 2,
+      "number": 8
+    },
+    {
+      "source": {
+        "id": "C07",
+        "kind": "C",
+        "w": 318.0,
+        "h": 120,
+        "x": 1362,
+        "y": 0,
+        "next_step": 9
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 108,
+      "first": {
+        "id": "P07",
+        "kind": "P",
+        "w": 108,
+        "h": 120,
+        "x": 1362,
+        "y": 0,
+        "code": "shelf_01_02",
+        "unit": "desktop",
+        "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_shelf_01_02",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "C08",
+        "kind": "C",
+        "w": 207.0,
+        "h": 120,
+        "x": 1473,
+        "y": 0,
+        "next_step": 10
+      },
+      "span_mm": 120,
+      "pass": 2,
+      "number": 9
+    },
+    {
+      "source": {
+        "id": "C08",
+        "kind": "C",
+        "w": 207.0,
+        "h": 120,
+        "x": 1473,
+        "y": 0,
+        "next_step": 10
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 102.0,
+      "first": {
+        "id": "P08",
+        "kind": "P",
+        "w": 102.0,
+        "h": 120,
+        "x": 1473,
+        "y": 0,
+        "code": "shelf_01_01",
+        "unit": "desktop",
+        "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_shelf_01_01",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "P09",
+        "kind": "P",
+        "w": 102.0,
+        "h": 120,
+        "x": 1578.0,
+        "y": 0,
+        "code": "shelf_01_03",
+        "unit": "desktop",
+        "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_shelf_01_03",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "span_mm": 120,
+      "pass": 2,
+      "number": 10
+    }
+  ],
+  "finished": [
+    {
+      "id": "P01",
+      "kind": "P",
+      "w": 360,
+      "h": 120,
+      "x": 0,
+      "y": 0,
+      "code": "bottom",
+      "unit": "desktop",
+      "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_bottom",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P02",
+      "kind": "P",
+      "w": 360,
+      "h": 120,
+      "x": 363,
+      "y": 0,
+      "code": "top",
+      "unit": "desktop",
+      "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_top",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P03",
+      "kind": "P",
+      "w": 156,
+      "h": 120,
+      "x": 726,
+      "y": 0,
+      "code": "upright_01",
+      "unit": "desktop",
+      "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_upright_01",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P04",
+      "kind": "P",
+      "w": 156,
+      "h": 120,
+      "x": 885,
+      "y": 0,
+      "code": "upright_02",
+      "unit": "desktop",
+      "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_upright_02",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P05",
+      "kind": "P",
+      "w": 156,
+      "h": 120,
+      "x": 1044,
+      "y": 0,
+      "code": "upright_03",
+      "unit": "desktop",
+      "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_upright_03",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P06",
+      "kind": "P",
+      "w": 156,
+      "h": 120,
+      "x": 1203,
+      "y": 0,
+      "code": "upright_04",
+      "unit": "desktop",
+      "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_upright_04",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P07",
+      "kind": "P",
+      "w": 108,
+      "h": 120,
+      "x": 1362,
+      "y": 0,
+      "code": "shelf_01_02",
+      "unit": "desktop",
+      "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_shelf_01_02",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P08",
+      "kind": "P",
+      "w": 102.0,
+      "h": 120,
+      "x": 1473,
+      "y": 0,
+      "code": "shelf_01_01",
+      "unit": "desktop",
+      "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_shelf_01_01",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P09",
+      "kind": "P",
+      "w": 102.0,
+      "h": 120,
+      "x": 1578.0,
+      "y": 0,
+      "code": "shelf_01_03",
+      "unit": "desktop",
+      "part_id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth/plywood_shelf_01_03",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    }
+  ],
+  "excluded": [],
+  "pages": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "stock",
+      "index": 0
+    },
+    {
+      "kind": "details"
+    },
+    {
+      "kind": "parts"
+    },
+    {
+      "kind": "instructions",
+      "group": 0
+    },
+    {
+      "kind": "instructions",
+      "group": 1
+    },
+    {
+      "kind": "instructions",
+      "group": 2
+    },
+    {
+      "kind": "summary",
+      "number": 11
+    },
+    {
+      "kind": "spacer"
+    },
+    {
+      "kind": "spacer"
+    },
+    {
+      "kind": "spacer"
+    },
+    {
+      "kind": "back",
+      "index": 0
+    }
+  ],
+  "labels": [
+    {
+      "page": 1,
+      "id": "B01",
+      "sheet": "S01"
+    },
+    {
+      "page": 2,
+      "id": "K02",
+      "sheet": "S01"
+    },
+    {
+      "page": 3,
+      "id": "C01",
+      "sheet": "S01"
+    },
+    {
+      "page": 4,
+      "id": "K01",
+      "sheet": "S01"
+    },
+    {
+      "page": 5,
+      "id": "P01",
+      "sheet": "S01"
+    },
+    {
+      "page": 6,
+      "id": "C02",
+      "sheet": "S01"
+    },
+    {
+      "page": 7,
+      "id": "P02",
+      "sheet": "S01"
+    },
+    {
+      "page": 8,
+      "id": "C03",
+      "sheet": "S01"
+    },
+    {
+      "page": 9,
+      "id": "P03",
+      "sheet": "S01"
+    },
+    {
+      "page": 10,
+      "id": "C04",
+      "sheet": "S01"
+    },
+    {
+      "page": 11,
+      "id": "P04",
+      "sheet": "S01"
+    },
+    {
+      "page": 12,
+      "id": "C05",
+      "sheet": "S01"
+    },
+    {
+      "page": 13,
+      "id": "P05",
+      "sheet": "S01"
+    },
+    {
+      "page": 14,
+      "id": "C06",
+      "sheet": "S01"
+    },
+    {
+      "page": 15,
+      "id": "P06",
+      "sheet": "S01"
+    },
+    {
+      "page": 16,
+      "id": "C07",
+      "sheet": "S01"
+    },
+    {
+      "page": 17,
+      "id": "P07",
+      "sheet": "S01"
+    },
+    {
+      "page": 18,
+      "id": "C08",
+      "sheet": "S01"
+    },
+    {
+      "page": 19,
+      "id": "P08",
+      "sheet": "S01"
+    },
+    {
+      "page": 20,
+      "id": "P09",
+      "sheet": "S01"
+    }
+  ]
+}

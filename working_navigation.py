@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+from uuid import uuid4
 from urllib.parse import quote
 import yaml
 
@@ -28,6 +29,24 @@ def block(path,body):
     if previous.count(START)!=1 or previous.count(END)!=1 or previous.index(END)<previous.index(START):
         raise ValueError(f"Invalid documentation markers in {path}")
     return previous.split(START)[0]+new+previous.split(END)[1]
+
+
+def archive_changed_tree(root,ids):
+    """Keep the previous navigation intact if a new shelf changes the taxonomy."""
+    root=root.resolve()
+    nav=root/"navigation_oobb"
+    if not nav.exists():
+        return
+    if nav.resolve()!=nav:
+        raise ValueError("Expected a local navigation directory.")
+    current={p.read_text(encoding="utf-8").strip() for p in nav.rglob("oomp_id.txt")}
+    if current==set(ids):
+        return
+    backup=root/"working-backups"/("navigation-"+uuid4().hex)
+    if not backup.resolve().is_relative_to(root):
+        raise ValueError("The navigation backup must remain within the project.")
+    backup.parent.mkdir(exist_ok=True)
+    nav.rename(backup)
 
 
 def name(s):
@@ -69,74 +88,82 @@ def part_page(**kwargs):
     details=[]
     inventory=[]
     actions=[]
-    if "bracket" in rec:
+    if "guide" in rec:
+        g=rec["guide"]
+        title=f'Marking guide · {g["stock_mm"]:g} mm plywood'
+        desc="A reusable fork locates the adjoining board centreline on the outside sheet."
+        details.extend([("Marks","30 and 45 mm from the plywood front"),("Pencil holes","Ø2.4 mm"),("Fork opening",f'{g["slot_mm"]:g} mm')])
+        inventory.append(f'[Black marking guide]({file("3dpr.stl")})')
+        actions.append("Before fitting screws, slide the fork over the upright arm of an L or T. Seat the stop against the front plate and the foot against the sheet. Mark through either hole, then remove the guide.")
+    elif "bracket" in rec:
         p=rec["bracket"]
         reach=p["guide_depth_mm"]
-        title=f'{working_assembly.TYPES[p["kind"]]} · {p["stock_mm"]:g} mm plywood · {reach} mm grip'
-        desc=f'{len(p["circles"])} front fixing positions on a square slide-on clamp.'
+        title=("Long " if p["long_clamps"] else "Short ")+f'{working_assembly.TYPES[p["kind"]]} · {p["stock_mm"]:g} mm plywood · {reach} mm grip'
+        desc=f'{len(p["circles"])} front fixing positions. The outside edges have a {p["edge_radius_mm"]:g} mm radius. The plywood seats meet at 90°.'
         details.extend([("Grip",f"{reach} mm"),("Overall depth",f'{reach+p["thickness"]} mm'),
                         ("Channel",f'{p["stock_mm"]+p["clearance_mm"]:g} mm'),("Wall","1.5 mm"),
+                        ("Hole offset",f'{p["outer_offset_mm"]:g} mm on every arm'),
                         ("Front holes",f'{len(p["circles"])} × Ø6.6 mm')])
         inventory.append(f'[Printable clamp]({file("3dpr.stl")}) · [OpenSCAD model]({file("3dpr.scad")})')
+        if p["kind"]=="tee_t":
+            from working_adapter_diagram import stem
+            base=root/"output/brackets"/stem(p["stock_mm"])
+            inventory.append(f'[Short and long T dimensions]({link(base.with_suffix(".png"))}) · [Printable diagram]({link(base.with_suffix(".pdf"))})')
         actions.append("Print the flat front face down, with the guide walls pointing up. Check a trial fit on the actual sheet.")
         if p["edge_hole"]:
-            details.append(("Edge hole","Ø6.6 mm at 22.5 mm behind the front"))
+            details.append(("Edge hole","Ø6.6 mm at 7.5 mm behind the front"))
             actions.append("Align the outside bore with the continuous board. The screw passes through it into the adjoining board edge. Test the pilot and avoid intersecting the front screws.")
             if p["kind"].startswith("corner"):
                 actions.append("Use this orientation at the "+("bottom right and top left." if p["kind"].endswith("mirror") else "bottom left and top right."))
         else:
             actions.append("Use the front fixing positions only. Verify the fit and fixings on scrap before assembly.")
-    elif "assembly_id" in rec:
-        ply="board" in rec
-        p=rec["board" if ply else "panel"]
-        base="plywood" if ply else "laser_flat"
-        owner=records[rec["assembly_id"]]
-        title=readable(p["code"])+" · "+name(owner["presentation_title"])
-        desc=f'Cut one {p["role"]} for the [parent assembly]({part(owner["id"])}).'
-        details.extend([("Length",f'{p["length"]:g} mm'),("Depth",f'{p["depth"]:g} mm'),
-                        ("Stock",f'{p["thickness"]:g} mm'),("Origin X, Y",", ".join(f"{v:g}" for v in p["origin"])+" mm")])
-        inventory.append(f'[DXF profile]({file(base+".dxf")}) · [SVG drawing]({file(base+".svg")})')
-        if not ply:
-            inventory.append(f'[OpenSCAD profile]({file("laser_flat.scad")})')
-        actions.append("Use the finished dimensions in the board list." if ply else "Cut enclosed features before the outside profile and test the joint on scrap.")
-        actions.append(f'[Position in the assembly guide]({part(owner["id"])}assembly/assembly_instructions.pdf)')
     else:
-        ply="plywood" in rec
-        model=rec["plywood" if ply else "assembly"]
+        model=rec["assembly"]
         u=model["unit"]
         info=kwargs["build_by_id"][u["id"]]
-        title=name(rec["presentation_title"])
-        desc=rec["presentation_description"]
-        manifest=json.loads((folder/"assembly/assembly_manifest.json").read_text(encoding="utf-8"))
-        dims=" × ".join(f'{u[k+"_mm"]:g}' for k in ("width","height","depth"))
-        details.extend([("Width × height × depth",dims+" mm"),("15 mm OOBB units"," × ".join(f'{v:g}' for v in (model["oobb"][k] for k in ("width","height","depth")))),
-                        ("Stock",str(u["plywood_thickness_mm" if ply else "thickness_mm"])+" mm")])
-        if ply:
-            details.append(("Clamp grip","30 mm" if u["long_clamps"] else "15 mm"))
-            details.append(("Print footprint"," × ".join(f"{v:g}" for v in info["plywood"]["plate_mm"][:2])+" mm"))
-        inventory.append(manifest["hardware"])
-        base="plywood" if ply else "laser_flat"
-        inventory.append(f'[Combined DXF]({file(base+".dxf")}) · [Cut list]({file("cut_list.csv")}) · [Design YAML]({part(info["folder"])}shelf.yaml) · [SCAD]({file("assembly.scad")}) · [Packing]({file("packing.json")})')
-        if ply:
-            inventory.append(f'[Print all clamps]({file("3dpr.stl")}) · [Fixing positions]({file("brackets.csv")}) · [Laser version]({part(info["folder"])})')
-            if info.get("cutting") is not None:
-                inventory.append(f'Cutting this unit alone? Use its [board list]({file("cutting/pieces.csv")}), [store cuts]({file("cutting/store.csv")}), [CNC divisions]({file("cutting/cnc.csv")}) and [labels]({file("cutting/labels.pdf")}). The [combined stock plan]({link(root/"output/pdf/cutting.pdf")}) has its own labels.')
-            elif info["plywood"].get("stock_error"):
-                inventory.append(name(info["plywood"]["stock_error"]))
-            for pid,n in Counter(b["id"] for b in model["brackets"]).items():
-                inventory.append(f'{n} × [{working_assembly.TYPES[records[pid]["bracket"]["kind"]]}]({part(pid)})')
-        elif info.get("plywood"):
-            inventory.append(f'[Plywood version and clamps]({part(info["plywood"]["folder"])})')
-        elif info.get("plywood_error"):
-            inventory.append(name(info["plywood_error"]))
-        table=["Panel | Length × depth | Profile","---|---|---"]
-        for pid in rec["panel_ids"]:
-            p=records[pid]["board" if ply else "panel"]
-            table.append(f'[{readable(p["code"])}]({part(pid)}) | {p["length"]:g} × {p["depth"]:g} mm | [DXF]({part(pid)}{base}.dxf)')
-        inventory.append("\n".join(table))
-        actions.extend([f'[Printable guide]({file("assembly/assembly_instructions.pdf")}) · [Offline page viewer]({file("assembly/assembly_instructions.html")})',
-                        manifest["preparation"]])
-        actions.append("\n".join(f'{i}. {s["text"]}' for i,s in enumerate(manifest["steps"],1)))
+        dims=" × ".join(f'{u[k+"_mm"]:g}' for k in ("width","height","depth"))+" mm"
+        title=name(rec["presentation_title"])+" · "+dims
+        desc=f'[Assembly guide]({file("assembly_instructions.pdf")}) · [Offline viewer]({file("assembly_instructions.html")}) · [Design YAML]({file("shelf.yaml")})'
+        details.extend([("Width × height × depth",dims),("15 mm OOBB units"," × ".join(f'{model["oobb"][k]:g}' for k in ("width","height","depth")))])
+        modes=[(False,info)]
+        if info.get("plywood"):
+            modes.append((True,info["plywood"]))
+        for ply,kit in sorted(modes,key=lambda pair:pair[1]["prefix"]):
+            prefix=kit["prefix"]
+            model=rec["plywood" if ply else "assembly"]
+            manifest=json.loads((folder/(prefix+"assembly_manifest.json")).read_text(encoding="utf-8"))
+            mode="Plywood" if ply else "Laser"
+            stock=u["plywood_thickness_mm" if ply else "thickness_mm"]
+            details.append((mode+" stock",f"{stock:g} mm"))
+            base="plywood" if ply else "laser_flat"
+            inventory.append(f'**{mode} · {stock:g} mm** · [Assembly image]({file(prefix+"image.png")}) · [DXF]({file(base+".dxf")}) · [SVG]({file(base+".svg")}) · [Cut list]({file(prefix+"cut_list.csv")}) · [SCAD]({file(prefix+"assembly.scad")}) · [Packing]({file(prefix+"packing.json")})')
+            inventory.append(manifest["hardware"])
+            if ply:
+                details.append(("Clamp grip","15 mm"))
+                details.append(("Arm hole offset","30 mm" if u["long_clamps"] else "15 mm"))
+                details.append(("Bambu Studio",f'{kit["project"]["plates"]} plates · {kit["project"]["objects"]} objects'))
+                for project in kit["project"]["files"]:
+                    inventory.append(f'[Open {project}]({file(project)}) · [Plate inventory]({file("plates.yaml")}) · [Fixing positions]({file("brackets.csv")})')
+                inventory.append(" ".join(f'<img src="{file(img)}" width="180" alt="Print plate {number}">' for number,img in enumerate(kit["project"]["previews"],1)))
+                counts=kit["print_counts"]
+                inventory.append(f'Teal brackets, {counts["front_seat"]} sleeved seats, {counts["edge_seat"]} flat seats, {counts["cap"]} yellow caps and one [black marking guide]({part(model["guide_id"])}) per project. Use 3.5 mm wood screws. [Cosmetic adapter source](https://github.com/oomlout/oomlout_oobb_part_cosmetic_nut_screw_adapter_version_5)')
+                actions.append(f'[Guide on the joint]({file("marking_guide.png")})')
+                for pid,n in Counter(node["id"] for node in model["brackets"]).items():
+                    kind=records[pid]["bracket"]["kind"]
+                    inventory.append(f'{n} × [{working_assembly.TYPES[kind]}]({file("clamp_"+kind+".stl")}) · [Library record]({part(pid)})')
+                if info.get("cutting") is not None:
+                    inventory.append(f'For this shelf alone use its [cutting plan]({file("cutting.pdf")}), [board list]({file("cutting_pieces.csv")}), [store cuts]({file("cutting_store.csv")}), [CNC divisions]({file("cutting_cnc.csv")}) and [labels]({file("labels.pdf")}). The [combined stock plan]({link(root/"output/pdf/cutting.pdf")}) has its own labels.')
+            rows=["Panel | Length × depth (mm) | Files","---|---|---"]
+            for board in model["panels"]:
+                pid=board["id"]
+                code=manifest["piece_labels"].get(pid,"")
+                rows.append(f'{code} {board["code"].replace("_"," ")} | {board["length"]:g} × {board["depth"]:g} | [DXF]({file(pid+".dxf")}) · [SVG]({file(pid+".svg")}) · [View]({file(pid+".png")})')
+            inventory.append("\n".join(rows))
+            actions.extend([f'**{mode}** · [Printable guide]({file(prefix+"assembly_instructions.pdf")}) · [Offline viewer]({file(prefix+"assembly_instructions.html")})',manifest["preparation"]])
+            actions.append("\n".join(f'{i}. {step["text"]}' for i,step in enumerate(manifest["steps"],1)))
+            if ply:
+                states=["fit","front"]+(["edge"] if u["long_clamps"] else [])+["done"]
+                actions.append(" ".join(f'<img src="{file("fixing_"+state+".png")}" width="150" alt="{state}">' for state in states))
         actions.append("Load capacity, rear restraint and edge fixings have not been physically tested.")
     raw=(folder/"working.yaml").read_text(encoding="utf-8").strip()
     fence=chr(96)*max(3,1+max((len(s) for s in re.findall(chr(96)+"+",raw)),default=0))
@@ -175,18 +202,17 @@ def landing(**kwargs):
         "Use **Download YAML** in the browser. Add the file to the config folder or import it in the local planner. Run "+chr(96)+"python action_make_all.py"+chr(96)+" to regenerate the files."])
     if (root/"GUIDE.md").exists():
         lines.append("[Setup and configuration](GUIDE.md) · [Start the local planner](action_run_server.bat) · [Regeneration notes](presentation/)")
-    lines.extend(["## Parts","The 3 mm laser organiser uses slots, tabs and optional M6 nut traps. Plywood versions use rectangular boards with 15 or 30 mm slide-on clamps. The long L and T clamps accept an edge screw. Crosses use front fixings only."])
+    lines.extend(["## Parts","The 3 mm laser organiser uses slots, tabs and optional M6 nut traps. Plywood versions use rectangular boards with 15 mm grip clamps with short or long faces. The long L and T clamps accept an edge screw. Crosses use front fixings only."])
     if any(b["cutting"] is not None for b in builds):
         lines.append("[Stock plan](output/pdf/cutting.pdf) · [1.5 × 1 inch labels](output/pdf/labels.pdf) · [Clamp library](output/brackets.md)")
     lines.extend(["## Assembly","Choose a build for illustrated steps, a panel list and a printable booklet. Check joint fit and restraint before use. Load capacity is untested.",
                   "Shelf | Part folder | Offline viewer | Print guide\n---|---|---|---"])
     rows=[]
     for b in builds:
-        for kit in (b,b.get("plywood")):
-            if not kit:
-                continue
-            path="parts/"+kit["folder"]+"/"
-            rows.append(f'[<img src="{path}image_400.png" width="118" alt="{name(b["name"])}">]({path}) | [{name(records[kit["folder"]]["presentation_title"])}]({path}) | [HTML]({path}assembly/assembly_instructions.html) | [PDF]({path}assembly/assembly_instructions.pdf)')
+        path="parts/"+b["folder"]+"/"
+        u=records[b["folder"]]["assembly"]["unit"]
+        dims=" × ".join(f'{u[k+"_mm"]:g}' for k in ("width","height","depth"))
+        rows.append(f'[<img src="{path}image_400.png" width="118" alt="{name(b["name"])}">]({path}) | [{name(b["name"])} · {dims} mm]({path}) | [HTML]({path}assembly_instructions.html) | [PDF]({path}assembly_instructions.pdf)')
     lines[-1]+="\n"+"\n".join(rows)
     return "\n\n".join(lines)
 
@@ -221,6 +247,8 @@ def main(**kwargs):
         block(page,"")
     cover=working_cover.main(root=root)
     working_assembly.main(root=root,records=records,builds=builds,cover=cover)
+    from working_catalogue import sync_unit_files
+    sync_unit_files(root=root,builds=builds)
     def body(key,here):
         return part_page(root=root,here=here,record=records[key],records=records,nav=nav,build_by_id=build_by_id)
     ddict_catalogue=[]
@@ -230,8 +258,11 @@ def main(**kwargs):
             content=body(node,folder)
             (folder/"oomp_id.txt").write_text(node+"\n",encoding="utf-8")
             record=records[node]
-            if "bracket" in record or "plywood" in record:
+            if "bracket" in record or "guide" in record:
                 shutil.copyfile(parts/node/"3dpr.stl",folder/"3dpr.stl")
+            elif "plywood" in record:
+                for project in build_by_id[record["assembly"]["unit"]["id"]]["plywood"]["project"]["files"]:
+                    shutil.copyfile(parts/node/project,folder/project)
             ddict_catalogue.append(dict(id=node,path=folder.relative_to(root).as_posix()))
         else:
             lines=["# "+("OOBB shelf navigation" if folder==start else readable(folder.name)),"",
@@ -240,12 +271,16 @@ def main(**kwargs):
                 child=node[key]
                 target=destination(folder/key,child)
                 text=readable(key)
-                if target.parent==parts and isinstance(child,dict):
+                if target.parent==parts and "assembly" in records[target.name]:
+                    unit=records[target.name]["assembly"]["unit"]
+                    text=name(unit["name"])+" · "+" × ".join(f'{unit[k+"_mm"]:g}' for k in ("width","height","depth"))+" mm"
+                elif target.parent==parts and isinstance(child,dict):
                     text+=" · "+readable(records[target.name]["taxonomy_5"])
                 lines.append(f"- [{text}]({url(folder,target)})")
                 visit(child,folder/key)
             content="\n".join(lines)+"\n"
         (folder/"README.md").write_text(content,encoding="utf-8")
+    archive_changed_tree(root,ids)
     visit(tree,start)
     for key in ids:
         page=parts/key/"README.md"

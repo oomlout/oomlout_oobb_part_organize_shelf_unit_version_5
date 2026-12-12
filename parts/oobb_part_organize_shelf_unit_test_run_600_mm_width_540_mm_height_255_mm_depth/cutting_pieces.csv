@@ -1,0 +1,11 @@
+label,unit,panel,stock_mm,sheet,blank,sheet_x_mm,sheet_y_mm,width_mm,height_mm,oomp_id
+P01,test_run,bottom,12,S01,,0,0,600,255,oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+P02,test_run,top,12,S01,,603,0,600,255,oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+P03,test_run,upright_01,12,S01,,1206,0,516,255,oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+P04,test_run,upright_02,12,S01,B01,1725,0,516,255,oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+P05,test_run,divider_01,12,S01,B01,2244,0,168,255,oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+P06,test_run,upright_03,12,S01,,0,258,516,255,oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+P07,test_run,shelf_01_02,12,S01,B02,519,258,342.0,255,oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+P08,test_run,shelf_02_02,12,S01,B02,864.0,258,342.0,255,oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+P09,test_run,shelf_01_01,12,S01,B02,1209.0,258,222.0,255,oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth
+P10,test_run,shelf_02_01,12,S01,B02,1434.0,258,222.0,255,oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth

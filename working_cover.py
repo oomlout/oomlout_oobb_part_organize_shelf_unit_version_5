@@ -17,8 +17,8 @@ def laser_meshes(**kwargs):
     parts = kwargs["parts"]
     build = kwargs["build"]
     ddict_panels = []
-    for pid in build["panels"]:
-        panel = yaml.safe_load((parts/pid/"working.yaml").read_text(encoding="utf-8"))["panel"]
+    record=yaml.safe_load((parts/build["folder"]/"working.yaml").read_text(encoding="utf-8"))
+    for panel in record["assembly"]["panels"]:
         solid = extrude(profile(panel), panel["thickness"])
         x,z = panel["origin"]
         if panel["role"]!="shelf":
@@ -43,25 +43,26 @@ def main(**kwargs):
     laser = next((b for b in catalogue if b["id"]==options["laser"]),None)
     if not laser:
         return None
-    starter = json.loads((root/"parts"/laser["folder"]/"packing.json").read_text(encoding="utf-8"))
+    starter = json.loads((root/"parts"/laser["folder"]/(laser["prefix"]+"packing.json")).read_text(encoding="utf-8"))
     unit = starter["unit"]
     if [unit[k+"_mm"] for k in ("width","height","depth","thickness")]!=[300,250,150,3]:
         return None
     sources = [config, script, Path(__file__), HERE/"working_panels.py"]
-    sources.extend(root/"parts"/pid/"working.yaml" for pid in laser["panels"])
+    sources.append(root/"parts"/laser["folder"]/"working.yaml")
     for key in ("large", "small"):
         kit = kits.get(options[key])
         if not kit:
             return None
         folder = root/"parts"/kit["folder"]
-        model = json.loads((folder/"packing.json").read_text(encoding="utf-8"))
+        options[key+"_prefix"]=kit["prefix"]
+        model = json.loads((folder/(kit["prefix"]+"packing.json")).read_text(encoding="utf-8"))
         unit = model["unit"]
         fields = ("width_mm","height_mm","depth_mm","plywood_thickness_mm",
                   "shelf_heights_mm","full_height_dividers_mm")
         if unit["dividers"] or [unit[k] for k in fields]!=options[key+"_interior"]:
             return None
         options[key] = kit["folder"]
-        sources.extend([folder/"cut_list.csv",folder/"brackets.csv"])
+        sources.extend([folder/(kit["prefix"]+"cut_list.csv"),folder/"brackets.csv"])
         for name in kit["bracket_ids"]:
             sources.extend([root/"parts"/name/"3dpr.stl",root/"parts"/name/"working.yaml"])
     digest = sha256()
@@ -85,13 +86,14 @@ def main(**kwargs):
             options.update(width_px=1280,height_px=800,samples=10)
         options.update(root=str(root),target=str(target))
         options.update(laser_panels=laser_meshes(parts=root/"parts",build=laser),
-                       bolt_levels=unit["shelf_heights_mm"] if starter["bolt_count"] else [],
+                       bolt_levels=starter["unit"]["shelf_heights_mm"] if starter["bolt_count"] else [],
                        cells=starter["cells"])
         for key in ("large","small"):
-            nodes=json.loads((root/"parts"/options[key]/"packing.json").read_text(encoding="utf-8"))["brackets"]
+            nodes=json.loads((root/"parts"/options[key]/(options[key+"_prefix"]+"packing.json")).read_text(encoding="utf-8"))["brackets"]
             for n in nodes:
                 meta=yaml.safe_load((root/"parts"/n["id"]/"working.yaml").read_text(encoding="utf-8"))
-                n["holes"]=meta["bracket"]["circles"]
+                from working_brackets import front_screws
+                n["holes"]=front_screws(meta["bracket"])
             options[key+"_nodes"]=nodes
         recipe = work/"cover.json"
         recipe.write_text(json.dumps(options,indent=2),encoding="utf-8")

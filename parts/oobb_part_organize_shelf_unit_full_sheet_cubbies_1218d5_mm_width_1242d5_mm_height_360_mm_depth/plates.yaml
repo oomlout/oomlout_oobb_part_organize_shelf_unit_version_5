@@ -1,0 +1,222 @@
+project: oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 3
+files:
+- file: working.3mf
+  sha256: 5c18a3899a935f0c05de5869c376b11e8a792087435720398e85837f67da23c0
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth
+    name: Teal brackets 1
+    source_stls:
+    - parts/oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/clamp_corner_l.stl
+    - parts/oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/clamp_corner_l_mirror.stl
+    - parts/oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/clamp_cross.stl
+    - parts/oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/clamp_tee_t.stl
+    source_sha256:
+    - e722e96339cc6d13c1be97cd8e697371772dcaee3697f96b633dbcf4a69d70f5
+    - 6b54f38a206a434339e363a8382dd42baa553091c9019c55f66c59b23babcdf8
+    - e5fe72bbd43a8952a04439b74dbff04e64655d7314ff5b61c32bf5bde710ea67
+    - feaa8f45d792364ab25a82b1b00dd5a36126be73d63bfac1257d2bb650e520ad
+    objects:
+    - name: 05 cross
+      filament: 2
+    - name: 01 corner l
+      filament: 2
+    - name: 02 tee t
+      filament: 2
+    - name: 03 corner l mirror
+      filament: 2
+    - name: 04 tee t
+      filament: 2
+    - name: 06 tee t
+      filament: 2
+    - name: 07 corner l mirror
+      filament: 2
+    - name: 08 tee t
+      filament: 2
+    - name: 09 corner l
+      filament: 2
+    printed_pieces: 9
+    notes: Teal brackets 1
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth
+    name: Yellow seats and caps 1
+    source_stls:
+    - parts/oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/cap.stl
+    - parts/oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/edge_seat.stl
+    - parts/oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/front_seat.stl
+    source_sha256:
+    - 002bf0253b736c60e049ef5ff2725d7756832fc8b43c9f2fc978d228562be089
+    - 958a0dca9ac0c60ff5c1a0d47a904a7a0bc2a74353452bdb91ad4a47d864869b
+    - ec8d2c318c6a79c0ce12e3e6ba37105e0efff615075ee35cd8ac8a88afb84126
+    objects:
+    - name: cap 01
+      filament: 3
+    - name: cap 02
+      filament: 3
+    - name: cap 03
+      filament: 3
+    - name: cap 04
+      filament: 3
+    - name: cap 05
+      filament: 3
+    - name: cap 06
+      filament: 3
+    - name: cap 07
+      filament: 3
+    - name: cap 08
+      filament: 3
+    - name: cap 09
+      filament: 3
+    - name: cap 10
+      filament: 3
+    - name: cap 11
+      filament: 3
+    - name: cap 12
+      filament: 3
+    - name: cap 13
+      filament: 3
+    - name: cap 14
+      filament: 3
+    - name: cap 15
+      filament: 3
+    - name: cap 16
+      filament: 3
+    - name: cap 17
+      filament: 3
+    - name: cap 18
+      filament: 3
+    - name: cap 19
+      filament: 3
+    - name: cap 20
+      filament: 3
+    - name: cap 21
+      filament: 3
+    - name: cap 22
+      filament: 3
+    - name: cap 23
+      filament: 3
+    - name: cap 24
+      filament: 3
+    - name: front seat 01
+      filament: 3
+    - name: front seat 02
+      filament: 3
+    - name: front seat 03
+      filament: 3
+    - name: front seat 04
+      filament: 3
+    - name: front seat 05
+      filament: 3
+    - name: front seat 06
+      filament: 3
+    - name: front seat 07
+      filament: 3
+    - name: front seat 08
+      filament: 3
+    - name: front seat 09
+      filament: 3
+    - name: front seat 10
+      filament: 3
+    - name: front seat 11
+      filament: 3
+    - name: front seat 12
+      filament: 3
+    - name: front seat 13
+      filament: 3
+    - name: front seat 14
+      filament: 3
+    - name: front seat 15
+      filament: 3
+    - name: front seat 16
+      filament: 3
+    - name: edge seat 01
+      filament: 3
+    - name: edge seat 02
+      filament: 3
+    - name: edge seat 03
+      filament: 3
+    - name: edge seat 04
+      filament: 3
+    - name: edge seat 05
+      filament: 3
+    - name: edge seat 06
+      filament: 3
+    - name: edge seat 07
+      filament: 3
+    - name: edge seat 08
+      filament: 3
+    printed_pieces: 48
+    notes: Yellow seats and caps 1
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth
+    name: Black marking guide 1
+    source_stls:
+    - parts/oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/marking_guide.stl
+    source_sha256:
+    - d6820b4fa0076209e84efb753511f591dbadfa13ef2033a2c5ebebd30398e4ce
+    objects:
+    - name: 30 and 45 mm guide
+      filament: 1
+    printed_pieces: 1
+    notes: Black marking guide 1
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  - slot: 3
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#FEC600'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+slice_validation:
+- file: working.3mf
+  sha256: 5c18a3899a935f0c05de5869c376b11e8a792087435720398e85837f67da23c0
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 9
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 3668083
+    warnings: ''
+  - plate: 2
+    objects: 48
+    filament_changes: 0
+    filament_slots:
+    - 3
+    gcode_bytes: 3701127
+    warnings: ''
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 733011
+    warnings: ''

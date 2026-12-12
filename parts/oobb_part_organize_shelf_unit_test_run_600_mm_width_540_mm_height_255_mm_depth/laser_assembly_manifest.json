@@ -1,0 +1,69 @@
+{
+  "id": "oobb_part_organize_shelf_unit_test_run_600_mm_width_540_mm_height_255_mm_depth",
+  "mode": "laser",
+  "pages": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "details"
+    },
+    {
+      "kind": "parts"
+    },
+    {
+      "kind": "instructions",
+      "group": 0
+    },
+    {
+      "kind": "summary",
+      "number": 5
+    },
+    {
+      "kind": "spacer",
+      "title": "Build notes",
+      "ruling": "lines"
+    },
+    {
+      "kind": "spacer",
+      "title": "Sketches",
+      "ruling": "dots"
+    },
+    {
+      "kind": "back"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Arrange the inner shelves from bottom to top with the half-slots facing forward. Fit short row dividers between their marked shelves.",
+      "ids": [
+        "laser_shelf_02",
+        "laser_shelf_03",
+        "laser_divider_01"
+      ]
+    },
+    {
+      "text": "Slide the full-height dividers in from the front. Their rear slots meet the horizontal slots halfway, leaving the front edges continuous.",
+      "ids": [
+        "laser_divider_full_01"
+      ]
+    },
+    {
+      "text": "Fit both sides to the shelf ends. Check the outer faces and the position of each joint.",
+      "ids": [
+        "laser_left",
+        "laser_right"
+      ]
+    },
+    {
+      "text": "Seat the top and bottom across the side ends. Check squareness, then bond the corners and permanent joints.",
+      "ids": [
+        "laser_shelf_01",
+        "laser_shelf_04"
+      ]
+    }
+  ],
+  "hardware": "Adhesive suitable for the sheet material",
+  "preparation": "Cut a joint coupon first. Check fit and kerf compensation in CAM. Cut the inside features before the perimeter. Dry-fit before bonding. Leave the round M6 accessory holes open. Bond the flush ends.",
+  "piece_labels": {}
+}

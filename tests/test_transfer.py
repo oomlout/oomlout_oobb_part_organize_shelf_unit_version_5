@@ -36,6 +36,7 @@ def test_transfer(tmp_path):
             local.click("#addShelf")
             local.click("#addDivider")
             local.click("#plyMode")
+            local.click("#long_clamps")
             local.fill("#plywood_thickness_mm","13")
             local.locator("#plywood_thickness_mm").blur()
             local.click("#addItem")
@@ -50,6 +51,7 @@ def test_transfer(tmp_path):
             download.value.save_as(source)
             unit = yaml.safe_load(source.read_text())["units"][0]
             assert unit["plywood_only"] and unit["plywood_thickness_mm"]==13
+            assert unit["long_clamps"]
             assert unit["items"][0]["width_mm"]==50
             assert unit["full_height_dividers_mm"]==[150]
             assert not errors
@@ -66,14 +68,16 @@ def test_transfer(tmp_path):
             page.wait_for_selector("#browser",state="hidden")
             assert page.locator("#units option:checked").inner_text()=="Stationery"
             assert "9 pieces" in page.locator("#bracketInfo").inner_text()
+            assert page.locator("#long_clamps").is_checked()
+            assert "30 mm" in page.locator("#gripInfo").inner_text()
             assert original.read_bytes()==before
             assert (root/"config/shelf_unit_stationery.yaml").is_file()
             with page.expect_download() as download:
                 page.click("#download")
             assert download.value.suggested_filename.endswith("plywood.dxf")
             with page.expect_download() as download:
-                page.get_by_text("All brackets STL").click()
-            assert download.value.suggested_filename.endswith("3dpr.stl")
+                page.get_by_text("Bambu Studio · working.3mf").click()
+            assert download.value.suggested_filename.endswith("working.3mf")
             page.click("#library")
             assert page.locator("#gallery button").count()==2
             assert all(img.evaluate("e=>e.naturalWidth") for img in page.locator("#gallery img").all())

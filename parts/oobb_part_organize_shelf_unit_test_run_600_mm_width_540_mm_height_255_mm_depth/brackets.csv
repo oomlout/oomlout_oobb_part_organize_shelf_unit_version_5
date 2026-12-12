@@ -1,0 +1,15 @@
+kind,x_mm,y_mm,rotation_ccw,front_fixings,oomp_id,grip_mm,edge_entry,edge_depth_mm
+corner_l,6.0,6.0,0,1,oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,bottom,7.5
+tee_t,240,6.0,0,2,oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,bottom,7.5
+corner_l_mirror,594.0,6.0,90,1,oobb_part_organize_shelf_bracket_corner_l_mirror_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,bottom,7.5
+tee_t,6.0,180,270,2,oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,left,7.5
+cross,240,180,0,4,oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,,
+tee_t,420,180,0,2,oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,bottom,7.5
+tee_t,594.0,180,90,2,oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,right,7.5
+tee_t,6.0,360,270,2,oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,left,7.5
+cross,240,360,0,4,oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,,
+tee_t,420,360,180,2,oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,top,7.5
+tee_t,594.0,360,90,2,oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,right,7.5
+corner_l_mirror,6.0,534.0,270,1,oobb_part_organize_shelf_bracket_corner_l_mirror_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,top,7.5
+tee_t,240,534.0,180,2,oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,top,7.5
+corner_l,594.0,534.0,180,1,oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_long_30_mm_offset_19_mm_depth,15,top,7.5

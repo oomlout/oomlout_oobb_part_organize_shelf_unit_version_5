@@ -1,0 +1,139 @@
+{
+  "id": "oobb_part_organize_shelf_unit_desktop_cubbies_360_mm_width_180_mm_height_120_mm_depth",
+  "mode": "plywood",
+  "pages": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "details"
+    },
+    {
+      "kind": "parts"
+    },
+    {
+      "kind": "instructions",
+      "group": 0
+    },
+    {
+      "kind": "summary",
+      "number": 5
+    },
+    {
+      "kind": "spacer",
+      "title": "Build notes",
+      "ruling": "lines"
+    },
+    {
+      "kind": "spacer",
+      "title": "Sketches",
+      "ruling": "dots"
+    },
+    {
+      "kind": "print",
+      "start": 0,
+      "columns": 3
+    },
+    {
+      "kind": "guide"
+    },
+    {
+      "kind": "fixing"
+    },
+    {
+      "kind": "map",
+      "start": 0
+    },
+    {
+      "kind": "back"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Align the left side on the bottom cap, flush at the front. Seat and screw clamp 1.",
+      "ids": [
+        "plywood_bottom",
+        "plywood_upright_01"
+      ],
+      "clamp_indices": [
+        0
+      ],
+      "clamp_ids": [
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_19_mm_depth"
+      ],
+      "screw_detail": "fixing_front.png"
+    },
+    {
+      "text": "Stand the remaining uprights on the marked centres. Support them square. Seat and screw clamps 2, 3, 4.",
+      "ids": [
+        "plywood_upright_02",
+        "plywood_upright_03",
+        "plywood_upright_04"
+      ],
+      "clamp_indices": [
+        1,
+        2,
+        3
+      ],
+      "clamp_ids": [
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_19_mm_depth"
+      ],
+      "screw_detail": "fixing_front_tee_t.png"
+    },
+    {
+      "text": "Align the shelf centres 90 mm above the base. Seat and screw clamps 5, 6, 7, 8.",
+      "ids": [
+        "plywood_shelf_01_01",
+        "plywood_shelf_01_02",
+        "plywood_shelf_01_03"
+      ],
+      "clamp_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "clamp_ids": [
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_cross_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth"
+      ],
+      "screw_detail": "fixing_front_tee_t.png"
+    },
+    {
+      "text": "Seat the full-width top and check both diagonals. Seat and screw clamps 9, 10, 11, 12.",
+      "ids": [
+        "plywood_top"
+      ],
+      "clamp_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "clamp_ids": [
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_tee_t_12_mm_stock_m6_19_mm_depth",
+        "oobb_part_organize_shelf_bracket_corner_l_12_mm_stock_m6_19_mm_depth"
+      ],
+      "screw_detail": "fixing_front.png"
+    }
+  ],
+  "hardware": "12 clamps   /   4 \u00d7 Corner L   /   2 \u00d7 Cross   /   6 \u00d7 T clamp",
+  "preparation": "Open working.3mf in Bambu Studio. Test a teal bracket on scrap. Before fastening, use the black guide to mark the board centreline. Test pilot holes and screw lengths on scrap. Keep screws clear of the sheet faces and each other. Support the frame until restrained.",
+  "piece_labels": {
+    "plywood_bottom": "P01",
+    "plywood_top": "P02",
+    "plywood_upright_01": "P03",
+    "plywood_upright_02": "P04",
+    "plywood_upright_03": "P05",
+    "plywood_upright_04": "P06",
+    "plywood_shelf_01_02": "P07",
+    "plywood_shelf_01_01": "P08",
+    "plywood_shelf_01_03": "P09"
+  }
+}

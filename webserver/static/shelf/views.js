@@ -41,7 +41,7 @@ function front(plan,width,height,zoom,show) {
     html+=`<rect x="${x+(flat?offset:0)}" y="${y-b-(flat?0:offset)}" width="${a}" height="${b}" fill="${plan.plywood?"#d4a875":p.role==="divider"?"#202529":"#00aab1"}"/>`
   }
   if(plan.plywood)for(const n of plan.brackets){
-    const shape=plan.shapes[n.kind]
+    const shape=plan.shapes[n.variant||n.kind]
     html+=`<g transform="translate(${pos(n.x,n.y)}) scale(${k},${-k}) rotate(${n.rotation})"><polygon points="${shape.outline.join(" ")}" fill="#00b1b7"/>`
     for(const c of shape.circles)html+=`<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="#9f794e"/>`
     html+="</g>"

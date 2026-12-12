@@ -40,19 +40,26 @@ Edit the [laser starter](config/shelves.yaml), [desktop cubbies](config/desktop.
 | `m6_t_slots` | Adds a central bolt hole at each internal shelf end and a matching T-slot. The 10.5 × 5.6 mm nut pocket and Ø6.6 mm clearance are design allowances to check against actual hardware. |
 | `open_m6_holes` | Replaces enclosed tab slots with unpopulated Ø6.6 mm holes. Removes corresponding tabs. The corners become plain glued butt joints. Independent of the T-slot switch. |
 | `plywood_only`, `plywood_thickness_mm` | A 3 mm laser design generates only the laser package. Selecting plywood explicitly uses the plywood thickness (12 mm by default, 9–18 mm supported), even if the inactive laser setting is 3 mm. Plywood mode and thicker laser designs build both packages where geometry permits. |
+| `long_clamps` | Set to `true` in plywood mode to move every arm’s front hole from 15 to 30 mm from the joint centre. Both grips are 15 mm deep. |
 | `items` | A name and three dimensions, or `cube_mm` for cube edge length or `volume_mm3` for a cube by volume. An optional `cell` such as `"2.1"` pins the box to a row and column. |
 
 Packing keeps boxes upright and front accessible, side by side with 2 mm between neighbours. It prioritises pins, then the fewest available cells and largest volume, and chooses the tightest fitting cell. The heuristic does not stack, rotate or guarantee an optimal packing. It reserves space for protruding nuts on thin laser stock and 15 mm of front depth for plywood guides.
 
 ## Parts
 
-The active IDs are in [the parts manifest](parts/shelf_ids.yaml). Each ID has a source record and a materialised folder. Use the current catalogue to avoid stale files from earlier configurations.
+The active IDs are in [the parts manifest](parts/shelf_ids.yaml). Each shelf has one folder under `parts/`, named for the design and its outside width, height and depth. The shelf record embeds both sets of panels where applicable. Changing the material or joint options keeps the same folder. Reusable adapters also have their own library records.
+
+Open `assembly_instructions.pdf` or `assembly_instructions.html` in that folder. The selected build has unprefixed files. The alternative uses `laser_` or `plywood_` before the filename. Individual panel files always start with the material. The folder also contains the editable `shelf.yaml`, cut list, drawings and, for plywood, the Bambu Studio project and individual meshes.
+
+Fit adapters as you build. Each plywood step lists the new boards and the adapters ready to install. The numbered clamp map shows their positions and the screw illustrations show the direction of insertion. Check the actual joint and screw paths on scrap before assembly.
 
 1. `working_oomp_populate.py` reads the unit definitions and [common bracket sizes](config/brackets/stock.yaml). It declares the laser panels, plywood boards, assemblies and printable joiners in `parts_source/`.
 2. `working_oomp.py` writes each full OOMP record in `parts/`. The vendored OOMP helper supports isolated build roots.
 3. `working_dxf.py` emits millimetre DXF, SVG and SCAD. It reopens every DXF and checks units, closed loops, coordinates and circles. The earlier OpenSCAD export is an optional independent test. Its output can be unitless.
-4. `working_preview.py`, `working_plywood.py` and `working_brackets.py` create the drawings, parts lists and printable sets. Each plywood assembly contains a flat `3dpr.stl` of all its joiners. Check the listed footprint against the print bed or use the individual meshes.
-5. `working_cutting.py` and `working_cutting_pdf.py` create the cutting plans. `working_catalogue.py` and `working_standalone.py` publish the library and the offline editor. All stages run under `action_make_all.py` without network access or AI.
+4. `working_preview.py`, `working_plywood.py` and `working_brackets.py` create the drawings, parts lists and printable sets. Each plywood shelf includes an editable Bambu Studio `working.3mf` and `plates.yaml`. The original single-part meshes remain available. Run `python working_3mf.py --slice` to validate the projects with Bambu Studio.
+5. `working_cutting.py`, `working_labels.py` and `working_cutting_pdf.py` produce the plans and labels. `working_catalogue.py` and `working_standalone.py` publish the library and the offline editor. All stages run under `action_make_all.py` without network access or AI.
+
+6. `working_navigation.py` generates the marked READMEs and navigation using the materialised records. `working_cover.py` and `working_assembly.py` supply the Blender hero and assembly books. See the [presentation notes](presentation/) for dependencies and publishing.
 
 Run `python -m pytest tests -q` with pytest installed. The optional browser transfer test uses Playwright Chromium. The legacy comparison needs the sibling OOBB `opsc` module and OpenSCAD.
 
@@ -60,9 +67,19 @@ Run `python -m pytest tests -q` with pytest installed. The optional browser tran
 
 **Laser stock.** Check a tab and nut pocket on scrap first. Cut the inner contours and clearance holes before the outer profiles. Fit the short dividers between the intermediate shelves, slide the full-height dividers in from the front, then seat the sides and caps. Opposite rows use staggered 15 mm grid stations. Glue corner joints. If selected, add bolts with nuts at the internal shelves. The sheet envelope excludes projecting hardware.
 
-**Plywood.** Use the rectangular board list. Keep the full-height uprights continuous between the top and bottom. The internal shelves run between upright faces. Print a single joiner face down before printing the set. Its square 4 mm face has a clearance hole on each arm, 15 mm from the joint. The 1.5 mm walls extend 15 mm over both sheet faces. The default channel has 0.2 mm total clearance. Check the actual stock and print fit. Allow 1.6 mm beyond each outside edge and 4 mm at the front, plus any screw heads. The edge fixing, rear restraint and load performance have not been tested.
+**Plywood.** Use the rectangular board list. Keep the full-height uprights continuous between the top and bottom. The internal shelves run between upright faces. Print a single joiner face down before printing the set. Each 4 mm plate has 6.6 mm holes. The 1.5 mm walls extend 15 mm over both sheet faces. The exposed perimeter and grip tips have a 1.5 mm outside radius. Flat contact surfaces meet the plate at 90°. Set `edge_radius_mm` in `config/brackets/stock.yaml` between 0 and 1.5 mm. The default channel has 0.2 mm total clearance. Check the actual stock and print fit. Allow 1.6 mm beyond each outside edge and 4 mm at the front, plus any screw heads. The edge fixing, rear restraint and load performance have not been tested.
 
-**Stock plan.** The [PDF](output/pdf/cutting.pdf) and [panel register](output/cutting/pieces.csv) combine one of every eligible plywood unit, grouping like thicknesses. The `cutting/` subfolder of a plywood assembly provides its separate unit-only plan. Choose one scope to avoid double counting.
+**Long clamps.** Use the standard L at the lower left and upper right, and the mirrored L at the other corners. On 12 mm stock the long L measures 45.2 × 45.2 mm, the T 75.2 × 45.2 mm and the cross 75.2 × 75.2 mm. Both L arms have the same reach. Mirroring puts the edge hole on the continuous cap. The extra 6.6 mm clearance hole on the L and T sits 7.5 mm behind the front edge. It faces out through the continuous sheet, in line with the end of the supported board. The clamp map gives the entry side for each joint. Crosses stay front-fixed. Check pilot size and screw paths on scrap. When using an edge screw, leave the front hole in line with that screw open to prevent the two screws crossing.
+
+**Print project.** Open the shelf’s `working.3mf` with the P1S 0.4 mm profile. Print the teal brackets on slot 2, yellow cosmetic seats and caps on slot 3 and one black marking guide on slot 1. Each object remains editable. The [cosmetic adapters](https://github.com/oomlout/oomlout_oobb_part_cosmetic_nut_screw_adapter_version_5) take 3.5 mm wood screws. The 3 mm locating sleeve goes into a front hole. Use the flat seat on a 1.5 mm wall. Press a matching cap over each seat. Allow for 5.2 mm cap projection, especially underneath the unit.
+
+**Marking guide.** Before fastening, fit the fork over the projecting stem of an outside L or T and press the stepped foot flat against the plywood. The pencil holes are 30 and 45 mm behind the plywood front on the centreline of the mating edge. Remove the guide after marking. Check the marks and fastener clearances on scrap.
+
+**Assembly guide.** The [complete book](output/pdf/assembly.pdf) combines the shared cutting plan with the chosen construction for each design. The [individual assemblies](output/) also include guides for the alternative builds. Each HTML step viewer is a standalone download.
+
+**Piece labels.** Print the [shared label roll](output/pdf/labels.pdf) at 100% on landscape 1.5 by 1 inch stock. Each pair of pages follows a cut, in A then B order. Match the ID and dimensions to the cutting register. The top line shows stock thickness, the bottom line identifies the source and cut step. CNC region labels refer to the held blank. Keep labels for narrow reserves with the offcut if there is too little room. Unit-only plans have their own labels and numbering.
+
+**Stock plan.** The [PDF](output/pdf/cutting.pdf) and [panel register](output/cutting/pieces.csv) combine one of every eligible plywood unit, grouping like thicknesses. A plywood shelf’s own `cutting.pdf`, `labels.pdf` and `cutting_*.csv` files sit beside its assembly guide. Piece IDs are local to each plan. Choose one scope to avoid double counting.
 
 The 1218.5 × 1242.5 × 360 mm example uses 87.98% of one stock sheet for its seven finished boards. Adding the desktop cubbies brings the total to 94.66% for 16 boards. Both percentages exclude kerfs and reserves. Two 1218.5 mm boards and the 3 mm kerf fill the length exactly. Check usable length and kerf before using this layout. The 492 × 360 mm shelf is deliberately below the store minimum and stays on the CNC blank.
 

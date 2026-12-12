@@ -1,2 +1,4 @@
 # All three shapes are built for these stock sizes and any custom unit thickness.
 thicknesses_mm: [9, 12, 15, 18]
+# Outside edges only. The board pockets stay square.
+edge_radius_mm: 1.5

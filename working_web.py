@@ -15,6 +15,7 @@ from working_layout import laser_only
 from working_oomp_populate import config_files, parse_units, read_units, revision as config_revision
 from working_panels import design
 import working_plywood
+import working_brackets
 
 ROOT = Path(__file__).resolve().parent
 
@@ -87,9 +88,14 @@ def create_app(**kwargs):
         plan = design(unit=request.json.get("unit"))
         if not laser_only(plan["unit"]):
             try:
-                ply = working_plywood.design(unit=plan["unit"])
+                stock=config/"brackets/stock.yaml"
+                options=yaml.safe_load(stock.read_bytes()) if stock.exists() else {}
+                radius=options.get("edge_radius_mm",working_brackets.EDGE_RADIUS)
+                ply = working_plywood.design(unit=plan["unit"],edge_radius_mm=radius)
                 if plan["unit"]["plywood_only"]:
                     plan = ply
+                    for kind,p in plan["shapes"].items():
+                        p["geometry"]=working_brackets.preview_geometry(kind,p["stock_mm"],p["long_clamps"],radius)
             except ValueError as error:
                 if plan["unit"]["plywood_only"]:
                     raise
@@ -166,6 +172,10 @@ def create_app(**kwargs):
                 builds = make_all(root=stage)
                 if data["revision"] != revision():
                     return jsonify(error="The YAML changed during the build. Reload before saving."), 409
+                from working_catalogue import sync_unit_files
+                sync_unit_files(root=root,stage=stage,builds=builds)
+                from working_navigation import archive_changed_tree
+                archive_changed_tree(root,yaml.safe_load((stage/"parts/shelf_ids.yaml").read_text(encoding="utf-8")))
                 for directory in ("parts_source", "parts", "output", "presentation", "navigation_oobb", "source_file"):
                     for file in (stage/directory).rglob("*"):
                         if file.is_file():
@@ -178,23 +188,19 @@ def create_app(**kwargs):
 
     @app.get("/files/<part>/<file>")
     def download(part, file):
-        allowed = set()
+        allowed=set()
         for build in index():
-            allowed.update([build["folder"], *build["panels"]])
-            ply = build.get("plywood")
-            if ply:
-                allowed.update([ply["folder"], *ply["panels"], *ply["bracket_ids"]])
-        if part not in allowed:
+            ply=build.get("plywood")
+            if ply and part in ply["bracket_ids"]:
+                allowed.update(("3dpr.stl","3dpr.scad","image.png","working.yaml"))
+            if part!=build["folder"]:
+                continue
+            inventory=root/"parts"/part/"files.json"
+            if inventory.exists():
+                allowed.update(json.loads(inventory.read_text(encoding="utf-8")))
+        if file not in allowed:
             abort(404)
-        if file in ("assembly_instructions.pdf","assembly_instructions.html"):
-            return send_from_directory(root/"parts"/part/"assembly",file)
-        if file=="3dpr.stl" and not any(b["folder"]==part and b.get("plywood") for b in index()) and "_plywood_" not in part and "_bracket_" not in part:
-            abort(404)
-        if file not in ("laser_flat.dxf", "laser_flat.svg", "assembly.scad", "laser_flat.scad",
-                        "3dpr.stl","plywood.dxf","plywood.svg","brackets.csv",
-                        "cut_list.csv", "packing.json", "image.png", "working.yaml", "shelf.yaml"):
-            abort(404)
-        return send_from_directory(root/"parts"/part, file, as_attachment=True,
+        return send_from_directory(root/"parts"/part,file,as_attachment=not file.endswith((".pdf",".html",".png")),
                                    download_name=f"{part}_{file}")
 
     return app

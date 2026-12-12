@@ -1,5 +1,0 @@
-step,stage,stock_mm,source,source_w_mm,source_h_mm,datum,keep_mm,kerf_mm,a,a_w_mm,a_h_mm,b,b_w_mm,b_h_mm,pass,sheet,cut_span_mm,a_next_step,b_next_step
-5,CNC,12,B01,2440.0,494,bottom,360,3,C01,2440.0,360,K02,2440.0,131,1,S01,2440.0,6,
-6,CNC,12,C01,2440.0,360,left,1218.5,3,P05,1218.5,360,C02,1218.5,360,2,S01,360,,7
-7,CNC,12,C02,1218.5,360,left,690.5,3,P06,690.5,360,C03,525.0,360,2,S01,360,,8
-8,CNC,12,C03,525.0,360,left,492.0,3,P07,492.0,360,K01,30.0,360,2,S01,360,,

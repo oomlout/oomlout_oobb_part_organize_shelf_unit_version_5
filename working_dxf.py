@@ -115,26 +115,26 @@ def main(**kwargs):
         folder = parts / key
         ddict_panels = []
         solid = ["// Millimetres. X right, Y up, Z towards the back."]
-        for pid in record["panel_ids"]:
-            part = records[pid]["panel"]
+        prefix="laser_" if record["assembly"]["unit"]["plywood_only"] else ""
+        for part in record["assembly"]["panels"]:
+            pid=part["id"]
             if not profile(part).is_valid:
                 raise ValueError(f"Invalid panel {pid}")
-            part["id"] = pid
             ddict_panels.append(part)
             single = []
             single.append(dict(panel=part, x=0, y=0))
-            publish(folder=parts / pid, positions=single)
-            (parts / pid / "laser_flat.scad").write_text(scad(part)+"\n", encoding="utf-8")
+            publish(folder=folder, positions=single, name=pid)
+            (folder / (pid+".scad")).write_text(scad(part)+"\n", encoding="utf-8")
             x, y = part["origin"]
             colour = "#121212" if part["role"] == "divider" else "#00B1B7"
             transform = ("[[1,0,0,0],[0,0,1,0],[0,1,0,0],[0,0,0,1]]" if part["role"] == "shelf"
                          else "[[0,0,1,0],[1,0,0,0],[0,1,0,0],[0,0,0,1]]")
             solid.append(f'// {part["code"]}\ncolor("{colour}") translate([{x},{y},0]) '
                          f'multmatrix({transform}) linear_extrude({part["thickness"]})\n{scad(part)}')
-        (folder / "assembly.scad").write_text("\n".join(solid)+"\n", encoding="utf-8")
+        (folder / (prefix+"assembly.scad")).write_text("\n".join(solid)+"\n", encoding="utf-8")
         positions = arrange(panels=ddict_panels)
         result = publish(folder=folder, positions=positions)
-        ddict_builds.append(dict(id=key, folder=folder, plan=record["assembly"],
+        ddict_builds.append(dict(id=key, folder=folder, prefix=prefix, plan=record["assembly"],
                                   panels=ddict_panels, positions=positions, sheet=result))
     return ddict_builds
 

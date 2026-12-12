@@ -42,7 +42,7 @@ function dims(){
   $("plyJoints").hidden=$("plywood_thickness_mm").parentElement.hidden=!ply
   $("laserJoints").hidden=$("thickness_mm").parentElement.hidden=$("clearance_mm").parentElement.hidden=ply
   if(ply&&plan?.brackets){
-    $("gripInfo").textContent=unit.long_clamps?"30 mm grip. L and T clamps have an extra Ø6.6 mm hole 22.5 mm behind the front edge. Crosses stay front-fixed.":"15 mm grip. The 4 mm fronts have Ø6.6 mm holes."
+    $("gripInfo").textContent=unit.long_clamps?"15 mm grip. Each arm has a hole 30 mm from the joint centre. Long L and T clamps have an edge hole 7.5 mm back. Crosses stay front-fixed.":"15 mm grip. The 4 mm fronts have Ø6.6 mm holes."
     const count=k=>plan.brackets.filter(b=>b.kind===k).length
     $("bracketInfo").textContent=plan.brackets.length+" pieces · "+count("corner_l")+" L · "+count("tee_t")+" T · "+count("cross")+" cross"
   }
@@ -83,19 +83,19 @@ function downloads(){
     html+="<p>Offline preview uses plain panels. Send your YAML to the full planner for joinery and laser files.</p>"
   }else if(build&&!dirty){
     const url="/files/"+build.folder+"/"
-    const guide="/files/"+(ply&&build.plywood?build.plywood.folder:build.folder)+"/"
+    const guide=url+(ply&&build.plywood?build.plywood.prefix:build.prefix)
     html+=`<p><a href="${guide}assembly_instructions.pdf" target="_blank">Assembly PDF</a> · <a href="${guide}assembly_instructions.html" target="_blank">Step viewer</a> · <a href="/cutting/assembly.pdf" target="_blank">Complete book</a></p>`
-    html+=`<p>Laser · <a href="${url}laser_flat.dxf">DXF</a> · <a href="${url}cut_list.csv">CSV</a> · <a href="${url}laser_flat.svg">SVG</a> · <a href="${url}assembly.scad">SCAD</a></p>`
+    html+=`<p>Laser · <a href="${url}laser_flat.dxf">DXF</a> · <a href="${url}${build.prefix}cut_list.csv">CSV</a> · <a href="${url}laser_flat.svg">SVG</a> · <a href="${url}${build.prefix}assembly.scad">SCAD</a></p>`
     if(build.plywood){
       const base="/files/"+build.plywood.folder+"/"
-      html+=`<p>Plywood · <a href="${base}plywood.dxf">DXF</a> · <a href="${base}cut_list.csv">CSV</a> · <a href="${base}assembly.scad">SCAD</a></p>
-        <p><a href="${base}3dpr.stl">All brackets STL</a> · <a href="${base}brackets.csv">Positions</a></p>
-        <details><summary>Single brackets</summary>${build.plywood.bracket_ids.map(id=>`<a href="/files/${id}/3dpr.stl">${id.split("_bracket_")[1].replaceAll("_"," ")}</a>`).join("")}</details>`
+      html+=`<p>Plywood · <a href="${base}plywood.dxf">DXF</a> · <a href="${base}${build.plywood.prefix}cut_list.csv">CSV</a> · <a href="${base}${build.plywood.prefix}assembly.scad">SCAD</a></p>
+        <p>${build.plywood.project.files.map(file=>`<a href="${base}${file}">Bambu Studio · ${file}</a>`).join(" · ")} · <a href="${base}plates.yaml">Print list</a> · <a href="${base}brackets.csv">Positions</a></p>
+        <details><summary>Single brackets</summary>${Object.keys(build.plywood.brackets).map(kind=>`<a href="${base}clamp_${kind}.stl">${kind.replaceAll("_"," ")}</a>`).join("")}</details>`
     }
-    if(build.cutting)html+='<p><b>All plywood units</b><br><a href="/cutting/cutting.pdf" target="_blank">Cutting PDF</a> · <a href="/cutting/store.csv">B&amp;Q cuts</a> · <a href="/cutting/pieces.csv">Panel list</a></p>'+
+    if(build.cutting)html+=`<p>This unit · <a href="${url}cutting.pdf" target="_blank">Cutting plan</a> · <a href="${url}labels.pdf" target="_blank">Piece labels</a></p>`+'<p><b>All plywood units</b><br><a href="/cutting/cutting.pdf" target="_blank">Cutting PDF</a> · <a href="/cutting/store.csv">B&amp;Q cuts</a> · <a href="/cutting/pieces.csv">Panel list</a></p>'+
       '<p><a href="/cutting/labels.pdf" target="_blank">Piece labels · 1.5 × 1 in</a> · <a href="/cutting/cnc.csv">CNC register</a> '+build.cutting.map(id=>` · <a href="/cutting/${id}.dxf">${id} DXF</a>`).join("")+'</p>'
     const panels=ply?build.plywood?.panels:build.panels
-    if(panels)html+=`<details><summary>Individual DXFs</summary>${panels.map((pid,i)=>`<a href="/files/${pid}/${ply?"plywood":"laser_flat"}.dxf">${plan.panels[i]?.code.replaceAll("_"," ")||"Panel "+(i+1)}</a>`).join("")}</details>`
+    if(panels)html+=`<details><summary>Individual DXFs</summary>${panels.map((pid,i)=>`<a href="${url}${pid}.dxf">${plan.panels[i]?.code.replaceAll("_"," ")||"Panel "+(i+1)}</a>`).join("")}</details>`
   }else html+="<p>Save &amp; build to refresh individual files.</p>"
   if(plan.plywood_error)html+="<p class='error'>"+escape(plan.plywood_error)+"</p>"
   $("details").innerHTML=html

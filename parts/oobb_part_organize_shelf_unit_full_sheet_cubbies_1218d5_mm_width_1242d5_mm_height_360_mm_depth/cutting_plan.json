@@ -1,0 +1,598 @@
+{
+  "settings": [
+    2440,
+    1220,
+    3
+  ],
+  "source": "https://www.diy.com/services/timber-cutting",
+  "limits": {
+    "min_length": 500,
+    "min_height": 230,
+    "max_length": 3300,
+    "max_height": 2160,
+    "max_thickness": 80
+  },
+  "sheets": [
+    {
+      "id": "S01",
+      "kind": "R",
+      "w": 2440.0,
+      "h": 1220,
+      "x": 0,
+      "y": 0,
+      "stock": 12,
+      "panel_area_percent": 87.98
+    }
+  ],
+  "blanks": [
+    {
+      "id": "B01",
+      "x": 0,
+      "y": 726,
+      "w": 2440.0,
+      "h": 494,
+      "sheet": "S01",
+      "stock": 12
+    }
+  ],
+  "steps": [
+    {
+      "source": {
+        "id": "S01",
+        "kind": "R",
+        "w": 2440.0,
+        "h": 1220,
+        "x": 0,
+        "y": 0
+      },
+      "axis": "y",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 360,
+      "first": {
+        "id": "R01",
+        "kind": "R",
+        "w": 2440.0,
+        "h": 360,
+        "x": 0,
+        "y": 0,
+        "next_step": 3
+      },
+      "second": {
+        "id": "R02",
+        "kind": "R",
+        "w": 2440.0,
+        "h": 857,
+        "x": 0,
+        "y": 363,
+        "next_step": 2
+      },
+      "span_mm": 2440.0,
+      "pass": 1,
+      "number": 1
+    },
+    {
+      "source": {
+        "id": "R02",
+        "kind": "R",
+        "w": 2440.0,
+        "h": 857,
+        "x": 0,
+        "y": 363,
+        "next_step": 2
+      },
+      "axis": "y",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 360,
+      "first": {
+        "id": "R03",
+        "kind": "R",
+        "w": 2440.0,
+        "h": 360,
+        "x": 0,
+        "y": 363,
+        "next_step": 4
+      },
+      "second": {
+        "id": "B01",
+        "kind": "C",
+        "w": 2440.0,
+        "h": 494,
+        "x": 0,
+        "y": 726,
+        "next_step": 5
+      },
+      "span_mm": 2440.0,
+      "pass": 1,
+      "number": 2
+    },
+    {
+      "source": {
+        "id": "R01",
+        "kind": "R",
+        "w": 2440.0,
+        "h": 360,
+        "x": 0,
+        "y": 0,
+        "next_step": 3
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 1218.5,
+      "first": {
+        "id": "P01",
+        "kind": "P",
+        "w": 1218.5,
+        "h": 360,
+        "x": 0,
+        "y": 0,
+        "code": "bottom",
+        "unit": "full_sheet",
+        "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_bottom",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": null
+      },
+      "second": {
+        "id": "P02",
+        "kind": "P",
+        "w": 1218.5,
+        "h": 360,
+        "x": 1221.5,
+        "y": 0,
+        "code": "top",
+        "unit": "full_sheet",
+        "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_top",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": null
+      },
+      "span_mm": 360,
+      "pass": 2,
+      "number": 3
+    },
+    {
+      "source": {
+        "id": "R03",
+        "kind": "R",
+        "w": 2440.0,
+        "h": 360,
+        "x": 0,
+        "y": 363,
+        "next_step": 4
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": null,
+      "kerf_mm": 3,
+      "stage": "B&Q",
+      "at": 1218.5,
+      "first": {
+        "id": "P03",
+        "kind": "P",
+        "w": 1218.5,
+        "h": 360,
+        "x": 0,
+        "y": 363,
+        "code": "upright_01",
+        "unit": "full_sheet",
+        "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_upright_01",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": null
+      },
+      "second": {
+        "id": "P04",
+        "kind": "P",
+        "w": 1218.5,
+        "h": 360,
+        "x": 1221.5,
+        "y": 363,
+        "code": "upright_02",
+        "unit": "full_sheet",
+        "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_upright_02",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": null
+      },
+      "span_mm": 360,
+      "pass": 2,
+      "number": 4
+    },
+    {
+      "source": {
+        "id": "B01",
+        "kind": "C",
+        "w": 2440.0,
+        "h": 494,
+        "x": 0,
+        "y": 726,
+        "next_step": 5
+      },
+      "axis": "y",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 360,
+      "first": {
+        "id": "C01",
+        "kind": "C",
+        "w": 2440.0,
+        "h": 360,
+        "x": 0,
+        "y": 726,
+        "next_step": 6
+      },
+      "second": {
+        "id": "K02",
+        "kind": "K",
+        "w": 2440.0,
+        "h": 131,
+        "x": 0,
+        "y": 1089
+      },
+      "span_mm": 2440.0,
+      "pass": 1,
+      "number": 5
+    },
+    {
+      "source": {
+        "id": "C01",
+        "kind": "C",
+        "w": 2440.0,
+        "h": 360,
+        "x": 0,
+        "y": 726,
+        "next_step": 6
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 1218.5,
+      "first": {
+        "id": "P05",
+        "kind": "P",
+        "w": 1218.5,
+        "h": 360,
+        "x": 0,
+        "y": 726,
+        "code": "upright_03",
+        "unit": "full_sheet",
+        "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_upright_03",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "C02",
+        "kind": "C",
+        "w": 1218.5,
+        "h": 360,
+        "x": 1221.5,
+        "y": 726,
+        "next_step": 7
+      },
+      "span_mm": 360,
+      "pass": 2,
+      "number": 6
+    },
+    {
+      "source": {
+        "id": "C02",
+        "kind": "C",
+        "w": 1218.5,
+        "h": 360,
+        "x": 1221.5,
+        "y": 726,
+        "next_step": 7
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 690.5,
+      "first": {
+        "id": "P06",
+        "kind": "P",
+        "w": 690.5,
+        "h": 360,
+        "x": 1221.5,
+        "y": 726,
+        "code": "shelf_01_02",
+        "unit": "full_sheet",
+        "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_shelf_01_02",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "C03",
+        "kind": "C",
+        "w": 525.0,
+        "h": 360,
+        "x": 1915.0,
+        "y": 726,
+        "next_step": 8
+      },
+      "span_mm": 360,
+      "pass": 2,
+      "number": 7
+    },
+    {
+      "source": {
+        "id": "C03",
+        "kind": "C",
+        "w": 525.0,
+        "h": 360,
+        "x": 1915.0,
+        "y": 726,
+        "next_step": 8
+      },
+      "axis": "x",
+      "sheet": "S01",
+      "stock": 12,
+      "blank": "B01",
+      "kerf_mm": 3,
+      "stage": "CNC",
+      "at": 492.0,
+      "first": {
+        "id": "P07",
+        "kind": "P",
+        "w": 492.0,
+        "h": 360,
+        "x": 1915.0,
+        "y": 726,
+        "code": "shelf_01_01",
+        "unit": "full_sheet",
+        "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_shelf_01_01",
+        "stock": 12,
+        "sheet": "S01",
+        "blank": "B01"
+      },
+      "second": {
+        "id": "K01",
+        "kind": "K",
+        "w": 30.0,
+        "h": 360,
+        "x": 2410.0,
+        "y": 726
+      },
+      "span_mm": 360,
+      "pass": 2,
+      "number": 8
+    }
+  ],
+  "finished": [
+    {
+      "id": "P01",
+      "kind": "P",
+      "w": 1218.5,
+      "h": 360,
+      "x": 0,
+      "y": 0,
+      "code": "bottom",
+      "unit": "full_sheet",
+      "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_bottom",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": null
+    },
+    {
+      "id": "P02",
+      "kind": "P",
+      "w": 1218.5,
+      "h": 360,
+      "x": 1221.5,
+      "y": 0,
+      "code": "top",
+      "unit": "full_sheet",
+      "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_top",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": null
+    },
+    {
+      "id": "P03",
+      "kind": "P",
+      "w": 1218.5,
+      "h": 360,
+      "x": 0,
+      "y": 363,
+      "code": "upright_01",
+      "unit": "full_sheet",
+      "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_upright_01",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": null
+    },
+    {
+      "id": "P04",
+      "kind": "P",
+      "w": 1218.5,
+      "h": 360,
+      "x": 1221.5,
+      "y": 363,
+      "code": "upright_02",
+      "unit": "full_sheet",
+      "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_upright_02",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": null
+    },
+    {
+      "id": "P05",
+      "kind": "P",
+      "w": 1218.5,
+      "h": 360,
+      "x": 0,
+      "y": 726,
+      "code": "upright_03",
+      "unit": "full_sheet",
+      "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_upright_03",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P06",
+      "kind": "P",
+      "w": 690.5,
+      "h": 360,
+      "x": 1221.5,
+      "y": 726,
+      "code": "shelf_01_02",
+      "unit": "full_sheet",
+      "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_shelf_01_02",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    },
+    {
+      "id": "P07",
+      "kind": "P",
+      "w": 492.0,
+      "h": 360,
+      "x": 1915.0,
+      "y": 726,
+      "code": "shelf_01_01",
+      "unit": "full_sheet",
+      "part_id": "oobb_part_organize_shelf_unit_full_sheet_cubbies_1218d5_mm_width_1242d5_mm_height_360_mm_depth/plywood_shelf_01_01",
+      "stock": 12,
+      "sheet": "S01",
+      "blank": "B01"
+    }
+  ],
+  "excluded": [],
+  "pages": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "stock",
+      "index": 0
+    },
+    {
+      "kind": "details"
+    },
+    {
+      "kind": "parts"
+    },
+    {
+      "kind": "instructions",
+      "group": 0
+    },
+    {
+      "kind": "instructions",
+      "group": 1
+    },
+    {
+      "kind": "summary",
+      "number": 9
+    },
+    {
+      "kind": "back",
+      "index": 0
+    }
+  ],
+  "labels": [
+    {
+      "page": 1,
+      "id": "R01",
+      "sheet": "S01"
+    },
+    {
+      "page": 2,
+      "id": "R02",
+      "sheet": "S01"
+    },
+    {
+      "page": 3,
+      "id": "R03",
+      "sheet": "S01"
+    },
+    {
+      "page": 4,
+      "id": "B01",
+      "sheet": "S01"
+    },
+    {
+      "page": 5,
+      "id": "P01",
+      "sheet": "S01"
+    },
+    {
+      "page": 6,
+      "id": "P02",
+      "sheet": "S01"
+    },
+    {
+      "page": 7,
+      "id": "P03",
+      "sheet": "S01"
+    },
+    {
+      "page": 8,
+      "id": "P04",
+      "sheet": "S01"
+    },
+    {
+      "page": 9,
+      "id": "C01",
+      "sheet": "S01"
+    },
+    {
+      "page": 10,
+      "id": "K02",
+      "sheet": "S01"
+    },
+    {
+      "page": 11,
+      "id": "P05",
+      "sheet": "S01"
+    },
+    {
+      "page": 12,
+      "id": "C02",
+      "sheet": "S01"
+    },
+    {
+      "page": 13,
+      "id": "P06",
+      "sheet": "S01"
+    },
+    {
+      "page": 14,
+      "id": "C03",
+      "sheet": "S01"
+    },
+    {
+      "page": 15,
+      "id": "P07",
+      "sheet": "S01"
+    },
+    {
+      "page": 16,
+      "id": "K01",
+      "sheet": "S01"
+    }
+  ]
+}
