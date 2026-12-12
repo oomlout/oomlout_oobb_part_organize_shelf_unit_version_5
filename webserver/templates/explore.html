@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}Explore | {{ app_title }}{% endblock %}
+
+{% block content %}
+  {% set token = csrf_token() if csrf_token is defined else none %}
+  <section class="hero-panel">
+    <div class="hero-panel__copy">
+      <h1 class="page-title">Explore parts</h1>
+      <p class="catalogue-total">{{ icon('package') }} {{ all_parts|length }} {{ 'part' if all_parts|length == 1 else 'parts' }} in catalogue</p>
+    </div>
+    <div class="plate-drawing" aria-hidden="true"><i></i><b></b></div>
+  </section>
+  <section class="filter-panel" aria-label="Search and filters">
+    <form class="explore-toolbar" method="get" action="{{ url_for('explore.explore') }}">
+      <div class="explore-toolbar__search">
+        {% for pair in navigation.selected %}
+          <input type="hidden" name="{{ pair.key }}" value="{{ pair.value }}">
+        {% endfor %}
+        {{ icon('search') }}
+        <input
+          id="explore-search"
+          aria-label="Search parts"
+          class="input input--strong"
+          type="search"
+          name="q"
+          value="{{ query }}"
+          placeholder="Search parts in this path"
+          autocomplete="off"
+        >
+      </div>
+      <fieldset class="search-field-selector" id="search-field-selector">
+        <legend class="search-field-selector__legend">Search in</legend>
+        {% for field in search_field_options %}
+          <label class="search-field-chip">
+            <input
+              class="search-field-chip__input"
+              type="checkbox"
+              name="search_fields"
+              value="{{ field.name }}"
+              data-default-checked="{% if field.name in ui_config.search_fields.default_selected %}true{% else %}false{% endif %}"
+              {% if field.name in selected_search_fields %}checked{% endif %}
+            >
+            <span class="search-field-chip__label">{{ field.label }}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+      <div class="explore-toolbar__footer">
+        <label class="field field--sort">
+          <span class="field__label">Sort</span>
+          <select class="input input--compact" name="sort">
+            {% for option in sort_options %}
+              <option value="{{ option.name }}"{% if option.name == sort_name %} selected{% endif %}>{{ option.label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <div class="toolbar toolbar--compact">
+          <button class="button" type="submit">Apply</button>
+          <a class="button button--ghost" href="{{ url_for('explore.explore') }}">Reset</a>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="taxonomy-panel">
+    <button
+      id="taxonomy-toggle"
+      class="taxonomy-toggle"
+      type="button"
+      aria-expanded="true"
+      aria-controls="taxonomy-panel-body"
+    >
+      <span>{{ icon('layers') }} Taxonomy</span>
+      {{ icon('chevron-down') }}
+    </button>
+
+    <div id="taxonomy-panel-body" class="taxonomy-panel__body">
+      {% if navigation.selected %}
+        <div class="chip-row chip-row--dense taxonomy-panel__selected">
+          {% for pair in navigation.selected %}
+            <span class="taxonomy-selection">
+              <a class="chip chip--active" href="{{ pair.url }}">{{ pair.label }}</a>
+              <a class="taxonomy-selection__remove" href="{{ pair.remove_url }}"
+                 aria-label="Remove {{ pair.label }} and return to the parent level"
+                 title="Remove {{ pair.label }} and return to the parent level">{{ icon('x') }}</a>
+            </span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if navigation.options %}
+        <div class="taxonomy-option-row">
+          {% for option in navigation.options %}
+            <a class="taxonomy-option taxonomy-option--depth-{{ option.key.split('_')[-1] }}" href="{{ option.url }}">
+              <span class="taxonomy-option__label">{{ option.label }}</span>
+              <span class="taxonomy-option__meta">{{ option.count }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% elif navigation.selected %}
+        <p class="empty-state">No deeper branch from this selection.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if cache_errors %}
+    <section class="panel panel--dense">
+      <h2 class="section-title">Cache warnings</h2>
+      <ul class="list-reset">
+        {% for error in cache_errors %}
+          <li class="message message--error">{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section class="results-shell">
+    <div class="results-heading">
+      <h2 class="section-title">Catalogue results</h2>
+      <span class="result-count" id="visible-count" aria-live="polite">{{ parts|length }}</span>
+      {% if token and print_shortcuts and parts|selectattr('print_designs')|first %}
+        <details class="print-key">
+          <summary>{{ icon('printer') }} Print key {{ icon('chevron-down') }}</summary>
+          <div class="print-key__body">
+            <dl>
+              {% for code, label in print_shortcuts %}
+                <div><dt>{{ code }}</dt><dd>{{ label.removeprefix('Print ') }}</dd></div>
+              {% endfor %}
+            </dl>
+            <p>PP uses the OOMP postcard when available. All other jobs use the OOMP label, including PP when a postcard is missing.</p>
+          </div>
+        </details>
+      {% endif %}
+    </div>
+    <div id="explore-empty" class="empty-state{% if parts %} is-hidden{% endif %}">
+      No parts match the current taxonomy path and search query.
+    </div>
+
+    <div class="results-list" id="parts-list">
+      {% for part in parts %}
+        <article
+          class="result-row part-card" data-print-scope
+          {% for field in search_field_options %}
+            data-search-{{ field.name.replace('_', '-') }}="{{ part.search_index_by_field.get(field.name, '') }}"
+          {% endfor %}
+        >
+          <div class="result-row__preview">
+            {% if part.preview_file %}
+              <a
+                class="result-row__preview-link"
+                href="{{ url_for('parts.part_file', part_id=part.id, relative_path=part.preview_file) }}"
+                data-image-viewer-trigger="true"
+                data-part-id="{{ part.id }}"
+                data-image-index="{{ part.preview_file_index }}"
+                data-image-viewer-url="{{ url_for('parts.part_image_viewer_data', part_id=part.id) }}"
+              >
+                <img
+                  class="result-row__image"
+                  src="{{ part_image_url(part.id, part.preview_file, preset='explore_thumb') }}"
+                  srcset="{{ part_image_url(part.id, part.preview_file, width=108, height=108) }} 1x, {{ part_image_url(part.id, part.preview_file, width=216, height=216) }} 2x"
+                  sizes="54px"
+                  alt="{{ part.name }}"
+                  width="108"
+                  height="108"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+            {% else %}
+              <div class="result-row__image result-row__image--empty">No Preview</div>
+            {% endif %}
+          </div>
+
+          <div class="result-row__identity">
+            <h3 class="result-row__title">
+              <a href="{{ url_for('parts.part_detail', part_id=part.id) }}">{{ part.name }}</a>
+            </h3>
+            <p class="result-row__id">{{ part.id }}</p>
+            <p class="result-row__taxonomy">{{ part.taxonomy_breadcrumb or "No taxonomy path yet" }}</p>
+            <div class="meta-pill-row result-row__meta">
+              <span class="meta-pill meta-pill--images">{{ part.image_count }} image{{ '' if part.image_count == 1 else 's' }}</span>
+              <span class="meta-pill meta-pill--files">{{ part.file_count }} file{{ '' if part.file_count == 1 else 's' }}</span>
+              <span class="meta-pill">{{ part.source_label }}</span>
+            </div>
+          </div>
+
+          <div class="result-row__tools">
+            {% if token and part.print_designs %}
+              <div class="quick-print" role="group" aria-label="Print {{ part.name }}">
+                {{ icon('printer') }}
+                {% for code, label in print_shortcuts %}
+                  {% set design = shortcut_design(part.print_designs, code) %}
+                  {% if design %}
+                    <form method="post" action="{{ url_for('parts.quick_print', part_id=part.id, code=code) }}"
+                          data-print-action data-print-label="{{ code }}">
+                      <input type="hidden" name="csrf_token" value="{{ token }}">
+                      <button class="print-code" type="submit" title="{{ label }} · {{ design }}"
+                              aria-label="{{ code }} — {{ label }} · {{ design }} for {{ part.name }}">{{ code }}</button>
+                    </form>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+            <div class="result-row__actions">
+              <a class="button button--ghost button--small" href="{{ url_for('parts.part_detail', part_id=part.id) }}">Open {{ icon('arrow-up-right') }}</a>
+              {% if part.preview_file %}
+                <a
+                  class="button button--ghost button--small"
+                  href="{{ url_for('parts.part_file', part_id=part.id, relative_path=part.preview_file) }}"
+                  data-image-viewer-trigger="true"
+                  data-part-id="{{ part.id }}"
+                  data-image-index="{{ part.preview_file_index }}"
+                  data-image-viewer-url="{{ url_for('parts.part_image_viewer_data', part_id=part.id) }}"
+                >{{ icon('image') }} Image</a>
+              {% endif %}
+            </div>
+          </div>
+          {% if token and part.print_designs %}
+            <ul class="print-feedback list-reset" data-print-feedback aria-live="polite" aria-label="Print jobs"></ul>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='print_jobs.js') }}"></script>
+  <script src="{{ url_for('static', filename='explore.js') }}"></script>
+{% endblock %}

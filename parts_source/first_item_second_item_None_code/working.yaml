@@ -1,0 +1,40 @@
+depth: 3
+height: 1
+name: test
+oobb_details:
+  depth: 3
+  height: 1
+  name: test
+  oobb_details:
+    depth: 3
+    height: 1
+    oobb_name: plate
+    oobb_type: plate
+    run_scad: true
+    run_solidcraft: working_scad
+    width: 1
+  oobb_name: plate
+  oobb_type: plate
+  run_scad: true
+  run_solidcraft: working_scad
+  taxonomy_1: first_item
+  taxonomy_2: second_item
+  taxonomy_3: None_code
+  width: 1
+oobb_type: plate
+taxonomy_1: first_item
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: second_item
+taxonomy_3: None_code
+taxonomy_4: ''
+taxonomy_5: ''
+taxonomy_6: ''
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+width: 1

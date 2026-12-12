@@ -1,0 +1,21 @@
+units:
+  - id: workshop
+    name: Workshop organiser
+    width_mm: 300
+    height_mm: 250
+    depth_mm: 150
+    thickness_mm: 3
+    clearance_mm: 0.15
+    m6_t_slots: true
+    open_m6_holes: false
+    shelf_heights_mm: [105, 165]
+    full_height_dividers_mm: [105]
+    dividers:
+      - {row: 2, x_mm: 195}
+    items:
+      - {name: Hand tools, width_mm: 140, height_mm: 63, depth_mm: 138}
+      - {name: Cable ties, width_mm: 82, height_mm: 54, depth_mm: 130}
+      - {name: M6 bolts, width_mm: 62, height_mm: 44, depth_mm: 130}
+      - {name: Washers, cube_mm: 46}
+      - {name: Bearings, width_mm: 61, height_mm: 42, depth_mm: 120}
+      - {name: Test leads, width_mm: 155, height_mm: 48, depth_mm: 132}

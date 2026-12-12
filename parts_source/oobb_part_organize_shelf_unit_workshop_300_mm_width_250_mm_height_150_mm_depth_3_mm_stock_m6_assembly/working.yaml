@@ -1,0 +1,167 @@
+assembly:
+  bolt_count: 8
+  bolt_length_mm: 30
+  cells:
+  - d: 150
+    h: 82
+    id: '1.1'
+    w: 146.5
+    x: 32
+    y: 16.5
+  - d: 150
+    h: 82
+    id: '1.2'
+    w: 86.5
+    x: 181.5
+    y: 16.5
+  - d: 150
+    h: 62
+    id: '2.1'
+    w: 66.5
+    x: 32
+    y: 101.5
+  - d: 150
+    h: 62
+    id: '2.2'
+    w: 97.0
+    x: 101.5
+    y: 101.5
+  - d: 150
+    h: 62
+    id: '2.3'
+    w: 66.5
+    x: 201.5
+    y: 101.5
+  - d: 150
+    h: 67
+    id: '3.1'
+    w: 66.5
+    x: 32
+    y: 166.5
+  - d: 150
+    h: 67
+    id: '3.2'
+    w: 166.5
+    x: 101.5
+    y: 166.5
+  hardware_inset_mm: 29
+  levels:
+  - 15
+  - 100
+  - 165
+  - 235
+  oobb: &id001
+    depth: 10.0
+    height: 16.666667
+    width: 20.0
+  pitch_mm: 15
+  placed:
+  - cell: '3.2'
+    index: 0
+    x: 114.75
+    y: 166.5
+    z: 4
+  - cell: '2.2'
+    index: 1
+    x: 109.0
+    y: 101.5
+    z: 4
+  - cell: '2.1'
+    index: 2
+    x: 34.25
+    y: 101.5
+    z: 4
+  - cell: '2.3'
+    index: 4
+    x: 204.25
+    y: 101.5
+    z: 4
+  - cell: '3.1'
+    index: 3
+    x: 42.25
+    y: 166.5
+    z: 4
+  unit:
+    clearance_mm: 0.15
+    depth_mm: 150
+    dividers:
+    - row: 1
+      x_mm: 180
+    - row: 2
+      x_mm: 100
+    - row: 2
+      x_mm: 200
+    - row: 3
+      x_mm: 100
+    height_mm: 250
+    id: workshop
+    items:
+    - depth_mm: 138
+      height_mm: 63
+      name: Hand tools
+      width_mm: 140
+    - depth_mm: 130
+      height_mm: 58
+      name: Cable ties
+      width_mm: 82
+    - depth_mm: 130
+      height_mm: 44
+      name: M6 bolts
+      width_mm: 62
+    - depth_mm: 46
+      height_mm: 46
+      name: Washers
+      width_mm: 46
+    - depth_mm: 120
+      height_mm: 42
+      name: Bearings
+      width_mm: 61
+    - depth_mm: 132
+      height_mm: 48
+      name: Test leads
+      width_mm: 155
+    m6_t_slots: true
+    name: Workshop organiser
+    shelf_heights_mm:
+    - 100
+    - 165
+    thickness_mm: 3
+    width_mm: 300
+  unplaced:
+  - index: 5
+    reason: No space in this layout
+id: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_assembly
+oobb_details:
+  oobb_type: shelf_unit_assembly
+  pitch_mm: 15
+  run_dxf: true
+  run_scad: false
+  run_solidcraft: false
+  unit_oobb: *id001
+oobb_type: shelf_unit_assembly
+panel_ids:
+- oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_left
+- oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_right
+- oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_01
+- oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_02
+- oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_03
+- oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_shelf_04
+- oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_01
+- oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_02
+- oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_03
+- oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_04
+taxonomy_1: oobb
+taxonomy_10: 3_mm_stock
+taxonomy_11: m6
+taxonomy_12: assembly
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: organize
+taxonomy_4: shelf
+taxonomy_5: unit
+taxonomy_6: workshop
+taxonomy_7: 300_mm_width
+taxonomy_8: 250_mm_height
+taxonomy_9: 150_mm_depth

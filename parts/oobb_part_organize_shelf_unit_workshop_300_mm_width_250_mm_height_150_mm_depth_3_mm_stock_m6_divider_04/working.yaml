@@ -1,0 +1,85 @@
+assembly_id: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_assembly
+id: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_04
+oobb_details:
+  oobb_type: shelf_unit_divider
+  pitch_mm: 15
+  run_dxf: true
+  run_scad: false
+  run_solidcraft: false
+  unit_oobb:
+    depth: 10.0
+    height: 16.666667
+    width: 20.0
+oobb_type: shelf_unit_divider
+panel:
+  circles: []
+  code: divider_04
+  depth: 150
+  holes: []
+  length: 73
+  origin:
+  - 98.5
+  - 163.5
+  outline:
+  - - 3.0
+    - 19.0
+  - - 0.0
+    - 19.0
+  - - 0.0
+    - 31.0
+  - - 3.0
+    - 31.0
+  - - 3.0
+    - 94.0
+  - - 0.0
+    - 94.0
+  - - 0.0
+    - 106.0
+  - - 3.0
+    - 106.0
+  - - 3.0
+    - 150.0
+  - - 70.0
+    - 150.0
+  - - 70.0
+    - 106.0
+  - - 73.0
+    - 106.0
+  - - 73.0
+    - 94.0
+  - - 70.0
+    - 94.0
+  - - 70.0
+    - 31.0
+  - - 73.0
+    - 31.0
+  - - 73.0
+    - 19.0
+  - - 70.0
+    - 19.0
+  - - 70.0
+    - 0.0
+  - - 3.0
+    - 0.0
+  role: divider
+  thickness: 3
+taxonomy_1: oobb
+taxonomy_10: 3_mm_stock
+taxonomy_11: m6
+taxonomy_12: divider_04
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: organize
+taxonomy_4: shelf
+taxonomy_5: unit
+taxonomy_6: workshop
+taxonomy_7: 300_mm_width
+taxonomy_8: 250_mm_height
+taxonomy_9: 150_mm_depth
+name: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_04
+name_proper: Oobb Part Organize Shelf Unit Workshop 300 Mm Width 250 Mm Height 150
+  Mm Depth 3 Mm Stock M6 Divider 04
+directory: parts/oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_04
+oomp_id: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_divider_04

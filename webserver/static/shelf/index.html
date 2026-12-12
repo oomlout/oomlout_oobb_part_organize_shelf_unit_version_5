@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shelf planner · OOBB</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 38" width="35" aria-hidden="true"><path fill="#00B1B7" d="M1 9 18 0 35 9 18 18Z"/><path fill="#17272b" d="M1 12 16.5 20 16.5 37 1 29Z"/><path fill="#008588" d="M19.5 20 35 12 35 29 19.5 37Z"/><ellipse cx="18" cy="9" rx="5" ry="2.8" fill="white"/></svg>OOBB<span>Shelf planner</span></div>
+  <select id="units" aria-label="Current design"></select>
+  <nav><button id="new">＋ New</button><button id="save">Save &amp; build</button><button id="download" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export DXF</button></nav>
+</header>
+<main>
+<aside class="left">
+<section><div class="heading"><h2>Dimensions</h2><span class="muted">mm</span></div>
+<div class="fields triple">
+<label>Width<input type="number" id="width_mm" step="any"></label>
+<label>Height<input type="number" id="height_mm" step="any"></label>
+<label>Depth<input type="number" id="depth_mm" step="any"></label>
+</div>
+<div id="pitch"></div>
+<div class="fields"><label>Sheet thickness<input type="number" id="thickness_mm" min="3" step=".1"></label>
+<label>Slot clearance<input type="number" id="clearance_mm" min="0" step=".05"></label></div></section>
+<section><h2>Joinery</h2>
+<div class="switchrow"><label for="m6_t_slots">M6 bolt &amp; nut traps</label><input type="checkbox" id="m6_t_slots" role="switch"></div>
+<div class="switchrow"><label for="open_m6_holes">Open M6 holes</label><input type="checkbox" role="switch" id="open_m6_holes"></div>
+<p id="joinery"></p></section>
+<section><div class="heading"><h2>Shelves</h2><button class="add" id="addShelf">＋ Add</button></div>
+<p>Centre heights from the base, in mm</p><div id="shelves"></div></section>
+<section><div class="heading"><h2>Vertical dividers</h2><button class="add" id="addDivider">＋ Add</button></div>
+<p>Centres from the left, in mm</p><div id="dividers"></div></section>
+</aside>
+<article>
+<div class="toolbar">
+<div class="segment"><button data-view="3d" class="active">3D view</button><button data-view="front">Front</button><button data-view="cut">Cut layout</button></div>
+<button id="boxes" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Boxes</button>
+</div>
+<div id="stage"><div id="canvas"></div><svg id="drawing" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="notice" role="alert" hidden></div>
+<div class="bottom"><span id="hint"></span><div class="segment"><button id="out" aria-label="Zoom out">−</button><button id="fit" title="Fit to view">100%</button><button id="in" aria-label="Zoom in">＋</button></div></div>
+<footer><span id="stats"></span><span id="status" role="status"></span></footer>
+</article>
+<aside class="right">
+<section><div class="heading"><h2>Contents</h2><button class="add" id="addItem">＋ Add box</button></div>
+<div class="summary"><span id="count"></span><span id="pins"></span></div>
+<div id="items"></div>
+<button id="pack" class="wide"><svg viewBox="0 0 24 24"><path d="m4 20 12-12m-9 9 2 2M5 3v6M2 6h6m10-4v5m-2.5-2.5h5M18 14v7m-3.5-3.5h7"/></svg>Auto-arrange</button>
+<p>Choose a cell to pin a box, or drag it in Front view. Auto-arrange clears pins.</p></section>
+<section id="details"></section>
+</aside>
+</main>
+<dialog id="modal"><form id="form"><div class="heading"><h2 id="modalTitle"></h2><button type="button" id="cancel" aria-label="Close">×</button></div>
+<div id="inputs"></div><div class="actions"><button type="button" id="remove">Remove</button><button class="primary" id="confirm">Apply</button></div></form></dialog>
+<script type="module" src="/assets/planner.js"></script></body></html>

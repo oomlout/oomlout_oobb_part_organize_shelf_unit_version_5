@@ -1,0 +1,129 @@
+assembly_id: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_9_mm_stock_m6_assembly
+id: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_9_mm_stock_m6_left
+oobb_details:
+  oobb_type: shelf_unit_side
+  pitch_mm: 15
+  run_dxf: true
+  run_scad: false
+  run_solidcraft: false
+  unit_oobb:
+    depth: 10.0
+    height: 16.666667
+    width: 20.0
+oobb_type: shelf_unit_side
+panel:
+  circles:
+  - r: 3.3
+    x: 15
+    y: 75.0
+  - r: 3.3
+    x: 100
+    y: 75.0
+  - r: 3.3
+    x: 165
+    y: 75.0
+  - r: 3.3
+    x: 235
+    y: 75.0
+  code: left
+  depth: 150
+  holes:
+  - - - 10.425
+      - 43.575
+    - - 10.425
+      - 31.425
+    - - 19.575
+      - 31.425
+    - - 19.575
+      - 43.575
+  - - - 95.425
+      - 43.575
+    - - 95.425
+      - 31.425
+    - - 104.575
+      - 31.425
+    - - 104.575
+      - 43.575
+  - - - 160.425
+      - 43.575
+    - - 160.425
+      - 31.425
+    - - 169.575
+      - 31.425
+    - - 169.575
+      - 43.575
+  - - - 230.425
+      - 43.575
+    - - 230.425
+      - 31.425
+    - - 239.575
+      - 31.425
+    - - 239.575
+      - 43.575
+  - - - 10.425
+      - 118.575
+    - - 10.425
+      - 106.425
+    - - 19.575
+      - 106.425
+    - - 19.575
+      - 118.575
+  - - - 95.425
+      - 118.575
+    - - 95.425
+      - 106.425
+    - - 104.575
+      - 106.425
+    - - 104.575
+      - 118.575
+  - - - 160.425
+      - 118.575
+    - - 160.425
+      - 106.425
+    - - 169.575
+      - 106.425
+    - - 169.575
+      - 118.575
+  - - - 230.425
+      - 118.575
+    - - 230.425
+      - 106.425
+    - - 239.575
+      - 106.425
+    - - 239.575
+      - 118.575
+  length: 250
+  origin:
+  - 0
+  - 0
+  outline:
+  - - 0.0
+    - 0.0
+  - - 0.0
+    - 150.0
+  - - 250.0
+    - 150.0
+  - - 250.0
+    - 0.0
+  role: side
+  thickness: 9
+taxonomy_1: oobb
+taxonomy_10: 9_mm_stock
+taxonomy_11: m6
+taxonomy_12: left
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: organize
+taxonomy_4: shelf
+taxonomy_5: unit
+taxonomy_6: workshop
+taxonomy_7: 300_mm_width
+taxonomy_8: 250_mm_height
+taxonomy_9: 150_mm_depth
+name: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_9_mm_stock_m6_left
+name_proper: Oobb Part Organize Shelf Unit Workshop 300 Mm Width 250 Mm Height 150
+  Mm Depth 9 Mm Stock M6 Left
+directory: parts/oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_9_mm_stock_m6_left
+oomp_id: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_9_mm_stock_m6_left

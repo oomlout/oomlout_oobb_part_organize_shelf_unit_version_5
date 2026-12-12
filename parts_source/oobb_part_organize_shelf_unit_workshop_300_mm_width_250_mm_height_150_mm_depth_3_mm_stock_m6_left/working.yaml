@@ -1,0 +1,124 @@
+assembly_id: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_assembly
+id: oobb_part_organize_shelf_unit_workshop_300_mm_width_250_mm_height_150_mm_depth_3_mm_stock_m6_left
+oobb_details:
+  oobb_type: shelf_unit_side
+  pitch_mm: 15
+  run_dxf: true
+  run_scad: false
+  run_solidcraft: false
+  unit_oobb:
+    depth: 10.0
+    height: 16.666667
+    width: 20.0
+oobb_type: shelf_unit_side
+panel:
+  circles:
+  - r: 3.3
+    x: 15
+    y: 75.0
+  - r: 3.3
+    x: 100
+    y: 75.0
+  - r: 3.3
+    x: 165
+    y: 75.0
+  - r: 3.3
+    x: 235
+    y: 75.0
+  code: left
+  depth: 150
+  holes:
+  - - - 13.425
+      - 43.575
+    - - 13.425
+      - 31.425
+    - - 16.575
+      - 31.425
+    - - 16.575
+      - 43.575
+  - - - 98.425
+      - 43.575
+    - - 98.425
+      - 31.425
+    - - 101.575
+      - 31.425
+    - - 101.575
+      - 43.575
+  - - - 163.425
+      - 43.575
+    - - 163.425
+      - 31.425
+    - - 166.575
+      - 31.425
+    - - 166.575
+      - 43.575
+  - - - 233.425
+      - 43.575
+    - - 233.425
+      - 31.425
+    - - 236.575
+      - 31.425
+    - - 236.575
+      - 43.575
+  - - - 13.425
+      - 118.575
+    - - 13.425
+      - 106.425
+    - - 16.575
+      - 106.425
+    - - 16.575
+      - 118.575
+  - - - 98.425
+      - 118.575
+    - - 98.425
+      - 106.425
+    - - 101.575
+      - 106.425
+    - - 101.575
+      - 118.575
+  - - - 163.425
+      - 118.575
+    - - 163.425
+      - 106.425
+    - - 166.575
+      - 106.425
+    - - 166.575
+      - 118.575
+  - - - 233.425
+      - 118.575
+    - - 233.425
+      - 106.425
+    - - 236.575
+      - 106.425
+    - - 236.575
+      - 118.575
+  length: 250
+  origin:
+  - 0
+  - 0
+  outline:
+  - - 0.0
+    - 0.0
+  - - 0.0
+    - 150.0
+  - - 250.0
+    - 150.0
+  - - 250.0
+    - 0.0
+  role: side
+  thickness: 3
+taxonomy_1: oobb
+taxonomy_10: 3_mm_stock
+taxonomy_11: m6
+taxonomy_12: left
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: organize
+taxonomy_4: shelf
+taxonomy_5: unit
+taxonomy_6: workshop
+taxonomy_7: 300_mm_width
+taxonomy_8: 250_mm_height
+taxonomy_9: 150_mm_depth

@@ -1,0 +1,113 @@
+{% from "components/icon.html" import icon %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121212">
+    <title>{% block title %}{{ app_title }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head_extra %}{% endblock %}
+  </head>
+  <body>
+    {% set endpoint = request.endpoint or '' %}
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="{{ url_for('explore.explore') }}">
+          <span class="brand__plate" aria-hidden="true"></span>
+          <strong>oomlout</strong><span class="brand__app">{{ app_title }}</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          {% for target, label, glyph, active in [
+            ('explore.explore', 'Explore', 'panels-top-left', endpoint.startswith(('explore.', 'parts.'))),
+            ('short_names.short_names', 'Short names', 'tags', endpoint.startswith('short_names.')),
+            ('manual.add_item', 'Add item', 'plus', endpoint.startswith('manual.'))
+          ] %}
+            <a href="{{ url_for(target) }}"{% if active %} aria-current="page"{% endif %}>{{ icon(glyph) }} {{ label }}</a>
+          {% endfor %}
+        </nav>
+        <details class="tools-menu">
+          <summary>{{ icon('settings-2') }} Tools {{ icon('chevron-down') }}</summary>
+          <div class="tools-menu__items">
+            {% for target, label in [('actions.reload_fast', 'Reload fast'), ('actions.reload_all', 'Reload all'),
+                                     ('actions.run_generation', 'Run generation'), ('actions.run_git', 'Git update')] %}
+              <form method="post" action="{{ url_for(target) }}"><button type="submit">{{ label }}</button></form>
+            {% endfor %}
+          </div>
+        </details>
+      </header>
+
+      <main id="main-content" class="content-shell">
+        <div class="page-content">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <section class="message-stack">
+                {% for category, message in messages %}
+                  <div class="message message--{{ category }}">{{ message }}</div>
+                {% endfor %}
+              </section>
+            {% endif %}
+          {% endwith %}
+
+          {% block content %}{% endblock %}
+
+          {% if image_viewer_enabled|default(false) %}
+            <dialog id="image-viewer" class="image-viewer" aria-labelledby="image-viewer-title">
+              <div class="image-viewer__surface">
+                <button
+                  id="image-viewer-close"
+                  class="image-viewer__close"
+                  type="button"
+                  aria-label="Close image viewer"
+                >Close</button>
+                <div class="image-viewer__stage">
+                  <img
+                    id="image-viewer-image"
+                    class="image-viewer__image"
+                    alt=""
+                    decoding="async"
+                  >
+                  <pre id="image-viewer-code-block" class="code-block image-viewer__code-block is-hidden"><code id="image-viewer-code" class="image-viewer__code"></code></pre>
+                  <canvas id="image-viewer-stl-canvas" class="image-viewer__stl-canvas is-hidden"></canvas>
+                </div>
+                <div class="image-viewer__meta">
+                  <div class="image-viewer__caption">
+                    <h2 id="image-viewer-title" class="section-title">Image Viewer</h2>
+                    <p id="image-viewer-path" class="section-copy"></p>
+                  </div>
+                  <div class="image-viewer__actions">
+                    <span id="image-viewer-count" class="meta-pill"></span>
+                    <button id="image-viewer-prev" class="button button--accent" type="button">Previous</button>
+                    <button id="image-viewer-next" class="button button--accent" type="button">Next</button>
+                    <a
+                      id="image-viewer-original"
+                      class="button button--accent"
+                      href="#"
+                      target="_blank"
+                      rel="noreferrer"
+                    >Open Original</a>
+                  </div>
+                </div>
+              </div>
+            </dialog>
+          {% endif %}
+        </div>
+      </main>
+    </div>
+
+    {% if image_viewer_enabled|default(false) %}
+      <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+        }
+      }
+      </script>
+      <script type="module" src="{{ url_for('static', filename='stl_viewer.js') }}"></script>
+      <script src="{{ url_for('static', filename='image_viewer.js') }}"></script>
+    {% endif %}
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
